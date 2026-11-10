@@ -88,6 +88,8 @@ def predict(model, tokenizer, rows, examples=(), max_new_tokens=40):
     """Greedy generation for each row with an SPTokenizer; returns one prediction dict per row."""
     import torch
 
+    # A transformers tokenizer also has encode/decode, but gives broken results for TildeOpen
+    assert isinstance(tokenizer, SPTokenizer), f"Expected SPTokenizer, got {type(tokenizer).__name__}; run the tokenizer cell"
     preds = []
     for row in rows:
         input_ids = torch.tensor([tokenizer.encode(build_prompt(row["ziņa"], examples))], device=model.device)

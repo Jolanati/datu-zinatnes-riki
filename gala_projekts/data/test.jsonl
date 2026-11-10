@@ -1,0 +1,20 @@
+{"id": "te-001", "ziņa": "Atvestajam gultas rāmim trūkst skrūvju un viens sānu dēlis ir ielūzis. Gaidīju to veselu mēnesi!", "kategorija": "sūdzība", "prioritāte": "vidēja"}
+{"id": "te-002", "ziņa": "Mājaslapā bija rakstīts \"ir noliktavā\", bet pēc apmaksas paziņojāt, ka preces nav. Tas ir negodīgi.", "kategorija": "sūdzība", "prioritāte": "vidēja"}
+{"id": "te-003", "ziņa": "elektriskā tējkanna pēc pirmās lietošanas sāka dzirksteļot pie vada. tas taču ir bīstami!!", "kategorija": "sūdzība", "prioritāte": "augsta"}
+{"id": "te-004", "ziņa": "Kurjers bija ļoti nelaipns un pieprasīja, lai veļas mašīnu uz trešo stāvu nesu pats.", "kategorija": "sūdzība", "prioritāte": "vidēja"}
+{"id": "te-005", "ziņa": "Vai jums ir pieejami arī lietoti vai atjaunoti telefoni?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "te-006", "ziņa": "Kāds būs jūsu darba laiks Ziemassvētku brīvdienās?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "te-007", "ziņa": "Vai preci, kas nopirkta akcijā, arī drīkst atgriezt?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "te-008", "ziņa": "Vai var pieteikt piegādi vakarā pēc 18:00?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "te-009", "ziņa": "Pasūtījums 463210: lūdzu pievienojiet arī dāvanu iesaiņojumu, ja tas vēl nav izsūtīts.", "kategorija": "pasūtījums", "prioritāte": "vidēja"}
+{"id": "te-010", "ziņa": "Kad tiks piegādāts mans pasūtījums 462875? Man tas vajadzīgs līdz rītdienai, jo dodos prom.", "kategorija": "pasūtījums", "prioritāte": "augsta"}
+{"id": "te-011", "ziņa": "Gribam pasūtīt 20 portatīvos datorus skolai. Vai varat sagatavot piedāvājumu ar PVN?", "kategorija": "pasūtījums", "prioritāte": "vidēja"}
+{"id": "te-012", "ziņa": "Lūdzu atcelt pasūtījumu 463001, kamēr tas vēl nav nosūtīts. Pārdomāju.", "kategorija": "atteikums", "prioritāte": "vidēja"}
+{"id": "te-013", "ziņa": "Gribu atgriezt kafijas automātu, nopirku pirms 10 dienām un neesmu lietojis.", "kategorija": "atteikums", "prioritāte": "vidēja"}
+{"id": "te-014", "ziņa": "Izslēdziet mani, lūdzu, no jūsu SMS akciju paziņojumiem.", "kategorija": "atteikums", "prioritāte": "zema"}
+{"id": "te-015", "ziņa": "Nevaru apmaksāt ar internetbanku – pēc pāradresācijas lapa ir balta. Akcija beidzas pēc stundas!", "kategorija": "tehniska_problēma", "prioritāte": "augsta"}
+{"id": "te-016", "ziņa": "Mājaslapā nerādās neviena preces bilde, tikai tukši kvadrātiņi visās lapās.", "kategorija": "tehniska_problēma", "prioritāte": "augsta"}
+{"id": "te-017", "ziņa": "Lietotne mani katru reizi izlogo ārā pēc vienas minūtes.", "kategorija": "tehniska_problēma", "prioritāte": "zema"}
+{"id": "te-018", "ziņa": "Paldies par ātro palīdzību vakar, problēma atrisināta!", "kategorija": "cits", "prioritāte": "zema"}
+{"id": "te-019", "ziņa": "Jūsu konts ir bloķēts, apstipriniet savus datus šeit: http://bit.ly/xxxx", "kategorija": "cits", "prioritāte": "zema"}
+{"id": "te-020", "ziņa": "Vēlos piedāvāt savus fotogrāfa pakalpojumus jūsu preču katalogam.", "kategorija": "cits", "prioritāte": "zema"}

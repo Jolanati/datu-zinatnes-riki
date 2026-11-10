@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.key
+secrets*
+
+# Model weights and training outputs (store these on Google Drive, not in Git)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+outputs/
+checkpoints/
+lora_adapter*/
+models/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

@@ -57,21 +57,50 @@ def parse_answer(text):
     return (cat if cat in CATEGORIES else None, pri if pri in PRIORITIES else None, True)
 
 
+class SPTokenizer:
+    """TildeOpen's original SentencePiece tokenizer (tokenizer.model), used instead of the transformers one.
+
+    transformers 5.x builds a tokenizer for this model that inserts an extra " " token between
+    words, so decoding gives double spaces. No BOS token is added, matching add_bos_token=false
+    in the model's tokenizer_config.json. BOS = EOS = PAD = <|endoftext|> (id 48).
+    """
+
+    def __init__(self, model_file, eos_token_id):
+        import sentencepiece as spm
+
+        self.sp = spm.SentencePieceProcessor(model_file=model_file)
+        self.eos_token_id = eos_token_id
+
+    @classmethod
+    def from_hub(cls, model_id, eos_token_id):
+        from huggingface_hub import hf_hub_download
+
+        return cls(hf_hub_download(model_id, "tokenizer.model"), eos_token_id)
+
+    def encode(self, text):
+        return self.sp.encode(text)
+
+    def decode(self, ids):
+        return self.sp.decode([int(i) for i in ids if int(i) != self.eos_token_id])
+
+
 def predict(model, tokenizer, rows, examples=(), max_new_tokens=40):
-    """Greedy generation for each row; returns one prediction dict per row."""
+    """Greedy generation for each row with an SPTokenizer; returns one prediction dict per row."""
     import torch
 
     preds = []
     for row in rows:
-        inputs = tokenizer(build_prompt(row["ziņa"], examples), return_tensors="pt").to(model.device)
+        input_ids = torch.tensor([tokenizer.encode(build_prompt(row["ziņa"], examples))], device=model.device)
         with torch.no_grad():
             out = model.generate(
-                **inputs,
+                input_ids=input_ids,
+                attention_mask=torch.ones_like(input_ids),
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
-                pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+                eos_token_id=tokenizer.eos_token_id,
+                pad_token_id=tokenizer.eos_token_id,
             )
-        text = tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        text = tokenizer.decode(out[0, input_ids.shape[1]:].tolist())
         text = text.split("###")[0].strip()  # base models keep going and invent the next message
         cat, pri, valid = parse_answer(text)
         preds.append({"id": row["id"], "raw": text, "kategorija": cat, "prioritāte": pri, "valid_json": valid})

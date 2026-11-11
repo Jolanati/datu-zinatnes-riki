@@ -77,16 +77,22 @@ Kategorijas ir līdzsvarotas. Prioritātes nav līdzsvarotas apzināti, jo arī 
 - Marķējumu veidoja viens cilvēks, tāpēc robežgadījumos ir iespējama subjektivitāte.
 
 ## Apmācība
-Notiek Google Colab GPU, piezīmju grāmatiņa tiek rediģēta VS Code ar Google Colab paplašinājumu.
+Notiek Google Colab GPU, piezīmju grāmatiņa tiek rediģēta VS Code ar Google Colab paplašinājumu: [02_finetune.ipynb](02_finetune.ipynb).
+
+Datu sadalījums: 68 apmācības + 12 validācijas piemēri (2 no katras kategorijas no `train.jsonl`, `SEED = 3407`); 20 testa ziņas apmācībā netiek izmantotas. Zaudējums tiek rēķināts tikai atbildes tokeniem.
 
 | Hiperparametrs | Vērtība |
 |---|---|
-| LoRA rank (r) | TBD |
-| LoRA alpha | TBD |
-| Learning rate | TBD |
-| Epochs | TBD |
-| Batch size | TBD |
-| Max seq length | TBD |
+| Metode | QLoRA (4 bitu NF4 bāzes modelis + LoRA adapteri), Unsloth |
+| LoRA rank (r) / alpha / dropout | 16 / 16 / 0 |
+| Target modules | q, k, v, o, gate, up, down proj |
+| Apmācāmie parametri | ~117 milj. (~0,4 %) |
+| Learning rate | 2e-4, lineārs samazinājums, 3 iesildīšanās soļi |
+| Epohas | 3 |
+| Efektīvais batch | 8 (2 × 4 uz A100; 1 × 8 uz L4) |
+| Optimizators | adamw_8bit |
+| Max seq length | 512 |
+| Seed | 3407 |
 
 ## Novērtēšana (pirms vs. pēc)
 

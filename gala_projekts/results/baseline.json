@@ -1,0 +1,308 @@
+{
+  "model": "TildeAI/TildeOpen-30b",
+  "gpu": "NVIDIA L4 22 GB",
+  "date": "2026-11-11",
+  "source": "01_baseline.ipynb outputs",
+  "metrics": {
+    "zero_shot": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 70.0,
+      "Kategorija macro-F1 %": 70.28138528138528,
+      "Prioritāte accuracy %": 55.00000000000001,
+      "Abi pareizi %": 30.0
+    },
+    "few_shot_3": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 85.0,
+      "Kategorija macro-F1 %": 83.54497354497354,
+      "Prioritāte accuracy %": 65.0,
+      "Abi pareizi %": 55.0
+    }
+  },
+  "predictions": {
+    "zero_shot": [
+      {
+        "id": "te-001",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-002",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-003",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-004",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-005",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-006",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-007",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-008",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-009",
+        "raw": "{\"kategorija\": \"pasūtījums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "pasūtījums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-010",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-011",
+        "raw": "{\"kategorija\": \"pasūtījums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "pasūtījums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-012",
+        "raw": "{\"kategorija\": \"atteikums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "atteikums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-013",
+        "raw": "{\"kategorija\": \"atteikums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "atteikums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-014",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-015",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "cits",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-016",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-017",
+        "raw": "{\"kategorija\": \"tehniska_problēma\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-018",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-019",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-020",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      }
+    ],
+    "few_shot_3": [
+      {
+        "id": "te-001",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-002",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-003",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-004",
+        "raw": "{\"kategorija\": \"sūdzība\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-005",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-006",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-007",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-008",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-009",
+        "raw": "{\"kategorija\": \"pasūtījums\", \"prioritāte\": \"zema\"}",
+        "kategorija": "pasūtījums",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-010",
+        "raw": "{\"kategorija\": \"jautājums\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "jautājums",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-011",
+        "raw": "{\"kategorija\": \"pasūtījums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "pasūtījums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-012",
+        "raw": "{\"kategorija\": \"atteikums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-013",
+        "raw": "{\"kategorija\": \"atteikums\", \"prioritāte\": \"vidēja\"}",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja",
+        "valid_json": true
+      },
+      {
+        "id": "te-014",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-015",
+        "raw": "{\"kategorija\": \"tehniska_problēma\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-016",
+        "raw": "{\"kategorija\": \"tehniska_problēma\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-017",
+        "raw": "{\"kategorija\": \"tehniska_problēma\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-018",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      },
+      {
+        "id": "te-019",
+        "raw": "{\"kategorija\": \"tehniska_problēma\", \"prioritāte\": \"augsta\"}",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta",
+        "valid_json": true
+      },
+      {
+        "id": "te-020",
+        "raw": "{\"kategorija\": \"cits\", \"prioritāte\": \"zema\"}",
+        "kategorija": "cits",
+        "prioritāte": "zema",
+        "valid_json": true
+      }
+    ]
+  }
+}

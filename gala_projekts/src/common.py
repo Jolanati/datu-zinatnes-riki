@@ -84,6 +84,31 @@ class SPTokenizer:
         return self.sp.decode([int(i) for i in ids if int(i) != self.eos_token_id])
 
 
+def tokenize_example(tokenizer, row, max_len=512):
+    """Training example: prompt + answer + EOS. Loss only on the answer, so prompt tokens get label -100."""
+    prompt_ids = tokenizer.encode(build_prompt(row["ziņa"]))
+    full_ids = tokenizer.encode(build_prompt(row["ziņa"]) + format_answer(row)) + [tokenizer.eos_token_id]
+    # Encoding the joined text must keep the prompt tokens unchanged, otherwise the -100 mask would be misaligned
+    if full_ids[:len(prompt_ids)] != prompt_ids:
+        raise ValueError(f"{row['id']}: prompt tokens change when the answer is appended")
+    if len(full_ids) > max_len:
+        raise ValueError(f"{row['id']}: {len(full_ids)} tokens > max_len {max_len}")
+    return {"input_ids": full_ids, "labels": [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]}
+
+
+def collate(batch, pad_id):
+    """Right-pad a list of tokenize_example() dicts into tensors for the Trainer."""
+    import torch
+
+    width = max(len(ex["input_ids"]) for ex in batch)
+    pad = lambda seq, value: seq + [value] * (width - len(seq))
+    return {
+        "input_ids": torch.tensor([pad(ex["input_ids"], pad_id) for ex in batch]),
+        "labels": torch.tensor([pad(ex["labels"], -100) for ex in batch]),
+        "attention_mask": torch.tensor([pad([1] * len(ex["input_ids"]), 0) for ex in batch]),
+    }
+
+
 def predict(model, tokenizer, rows, examples=(), max_new_tokens=40):
     """Greedy generation for each row with an SPTokenizer; returns one prediction dict per row."""
     import torch

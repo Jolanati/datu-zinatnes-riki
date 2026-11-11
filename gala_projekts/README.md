@@ -112,4 +112,6 @@ Bāzes modelis labi ievēro formātu un saprot ziņu nozīmi, bet kļūdās prio
 Pielāgotais modelis bez piemēriem promptā pārspēj bāzes modeli ar 3 piemēriem: visas kategorijas ir pareizas, un izlabotas sūdzību prioritātes un robežgadījumi (pasūtījuma statuss, SMS atteikums, pikšķerēšanas ziņa). Palikušas 4 prioritāšu kļūdas, katra par vienu līmeni. Svarīgākā no tām: 2 no 4 steidzamām (`augsta`) ziņām novērtētas kā `vidēja` (termiņš "līdz rītdienai", nestrādājoša mājaslapa). Apmācība: 8,6 min uz NVIDIA L4, 18,8 GB GPU atmiņas, validācijas zaudējums 0,153 → 0,048 ([results/loss_curve.png](results/loss_curve.png)). Detalizēta analīze: [02_finetune.ipynb](02_finetune.ipynb), sadaļa "Secinājumi"; rezultāti: [results/finetuned.json](results/finetuned.json).
 
 ## Demo
+[03_demo.ipynb](03_demo.ipynb): adapteris tiek ielādēts no privātā Hugging Face repozitorija `Jolanati/tildeopen-klientu-zinas-lora`, testa rezultāti tiek pārbaudīti atkārtoti, jaunām ziņām salīdzināts bāzes un pielāgotais modelis, un ir Gradio saskarne.
+
 _TBD: saite uz ierakstu._

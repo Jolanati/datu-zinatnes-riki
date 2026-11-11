@@ -1,6 +1,6 @@
 # Noslēguma projekts: pielāgots lokāls LLM biznesa uzdevumam (B iespēja)
 
-> Status: datu kopa gatava; apmācība vēl nav veikta.
+> Status: datu kopa gatava, modelis pielāgots un novērtēts; demo vēl nav izveidots.
 
 ## Biznesa uzdevums
 Latviešu valodā rakstītu klientu ziņu automātiska šķirošana elektronikas un mājsaimniecības preču interneta veikalam. Modelis nolasa klienta e-pastu vai čata ziņu un atgriež kategoriju un prioritāti JSON formātā:
@@ -89,7 +89,7 @@ Datu sadalījums: 68 apmācības + 12 validācijas piemēri (2 no katras kategor
 | Apmācāmie parametri | ~117 milj. (~0,4 %) |
 | Learning rate | 2e-4, lineārs samazinājums, 3 iesildīšanās soļi |
 | Epohas | 3 |
-| Efektīvais batch | 8 (2 × 4 uz A100; 1 × 8 uz L4) |
+| Efektīvais batch | 8 (1 × 8 uz L4, izmantots; 2 × 4 uz A100) |
 | Optimizators | adamw_8bit |
 | Max seq length | 512 |
 | Seed | 3407 |
@@ -100,13 +100,16 @@ Testa kopa: 20 ziņas (`data/test.jsonl`), greedy decoding, vienāds prompta for
 
 | Metrika | Bāzes zero-shot | Bāzes 3-shot | Pielāgots (zero-shot) |
 |---|---|---|---|
-| JSON derīgs % | 100 | 100 | TBD |
-| Kategorija accuracy % | 70 | 85 | TBD |
-| Kategorija macro-F1 % | 70,3 | 83,5 | TBD |
-| Prioritāte accuracy % | 55 | 65 | TBD |
-| Abi pareizi % | 30 | 55 | TBD |
+| JSON derīgs % | 100 | 100 | 100 |
+| Kategorija accuracy % | 70 | 85 | **100** |
+| Kategorija macro-F1 % | 70,3 | 83,5 | **100** |
+| Prioritāte accuracy % | 55 | 65 | **80** |
+| Abi pareizi % | 30 | 55 | **80** |
+| Laiks 20 ziņām | 80 s | 98 s | 45 s |
 
 Bāzes modelis labi ievēro formātu un saprot ziņu nozīmi, bet kļūdās prioritātēs (visas sūdzības atzīmē kā `augsta`) un robežgadījumos, kur izšķir uzņēmuma definīcijas (jaunumu atteikums, pasūtījuma statusa jautājums, mēstules). Detalizēta analīze: [01_baseline.ipynb](01_baseline.ipynb), sadaļa "Secinājumi".
+
+Pielāgotais modelis bez piemēriem promptā pārspēj bāzes modeli ar 3 piemēriem: visas kategorijas ir pareizas, un izlabotas sūdzību prioritātes un robežgadījumi (pasūtījuma statuss, SMS atteikums, pikšķerēšanas ziņa). Palikušas 4 prioritāšu kļūdas, katra par vienu līmeni. Svarīgākā no tām: 2 no 4 steidzamām (`augsta`) ziņām novērtētas kā `vidēja` (termiņš "līdz rītdienai", nestrādājoša mājaslapa). Apmācība: 8,6 min uz NVIDIA L4, 18,8 GB GPU atmiņas, validācijas zaudējums 0,153 → 0,048 ([results/loss_curve.png](results/loss_curve.png)). Detalizēta analīze: [02_finetune.ipynb](02_finetune.ipynb), sadaļa "Secinājumi"; rezultāti: [results/finetuned.json](results/finetuned.json).
 
 ## Demo
 _TBD: saite uz ierakstu._

@@ -89,7 +89,18 @@ Notiek Google Colab GPU, piezīmju grāmatiņa tiek rediģēta VS Code ar Google
 | Max seq length | TBD |
 
 ## Novērtēšana (pirms vs. pēc)
-_TBD_
+
+Testa kopa: 20 ziņas (`data/test.jsonl`), greedy decoding, vienāds prompta formāts (`src/common.py`).
+
+| Metrika | Bāzes zero-shot | Bāzes 3-shot | Pielāgots (zero-shot) |
+|---|---|---|---|
+| JSON derīgs % | 100 | 100 | TBD |
+| Kategorija accuracy % | 70 | 85 | TBD |
+| Kategorija macro-F1 % | 70,3 | 83,5 | TBD |
+| Prioritāte accuracy % | 55 | 65 | TBD |
+| Abi pareizi % | 30 | 55 | TBD |
+
+Bāzes modelis labi ievēro formātu un saprot ziņu nozīmi, bet kļūdās prioritātēs (visas sūdzības atzīmē kā `augsta`) un robežgadījumos, kur izšķir uzņēmuma definīcijas (jaunumu atteikums, pasūtījuma statusa jautājums, mēstules). Detalizēta analīze: [01_baseline.ipynb](01_baseline.ipynb), sadaļa "Secinājumi".
 
 ## Demo
 _TBD: saite uz ierakstu._

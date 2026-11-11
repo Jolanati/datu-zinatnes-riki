@@ -9,7 +9,35 @@ Latviešu valodā rakstītu klientu ziņu automātiska šķirošana elektronikas
 {"kategorija": "sūdzība", "prioritāte": "augsta"}
 ```
 
-_TBD: detalizēts biznesa pamatojums (laika ietaupījums, GDPR, kāpēc lokāls modelis)._
+### Biznesa pamatojums
+
+**Kas izmanto un kāds ir pašreizējais process.** Ziņas, kas pienāk kopējā e-pastā vai čatā, lasa klientu apkalpošanas komanda. Darbinieks katru ziņu izlasa, nosaka, kas tā ir un cik steidzama, un pārsūta atbildīgajai komandai: pasūtījumu nodaļai, atgriešanai, IT atbalstam vai klientu apkalpošanai. Steidzamās ziņas (bīstama prece, kļūdaini noņemta nauda, nestrādājoša apmaksa) var stundām gaidīt kopējā rindā starp pateicībām un mēstulēm.
+
+**Ko dara modelis.** Katrai ziņai uzreiz piešķir kategoriju un prioritāti. Ziņa automātiski nonāk pareizās komandas rindā, un steidzamās ziņas parādās rindas augšā. Demo ([03_demo.ipynb](03_demo.ipynb)) parāda arī ieteicamo rindu katrai kategorijai.
+
+**Vērtības novērtējums.** Skaitļi ir pieņēmumi, nevis mērījumi:
+
+| Rādītājs | Pieņēmums / mērījums |
+|---|---|
+| Ziņu skaits dienā | 500 (pieņēmums vidējam interneta veikalam) |
+| Cilvēka laiks vienas ziņas šķirošanai | ~30 s (pieņēmums: izlasīt, izlemt, pārsūtīt) |
+| Šķirošanas darbs dienā bez modeļa | 500 × 30 s ≈ **4,2 stundas** |
+| Modeļa apstrādes laiks | ~2,3 s ziņai uz viena NVIDIA L4 GPU (mērīts: 45 s 20 ziņām), 500 ziņas ≈ 19 min GPU laika |
+| Precizitāte testa kopā | kategorija 100 %, prioritāte 80 %, abi pareizi 80 % |
+
+Pat ja darbinieks pārbauda modeļa atbildi, pārbaudīt gatavu ieteikumu ir ātrāk nekā šķirot no nulles. Ja ietaupījums ir puse no šķirošanas laika, tas ir ~2 stundas darba dienā. Svarīgāks par laiku ir ātrums: steidzama ziņa tiek pamanīta minūtēs, nevis tad, kad līdz tai nonāk rindā.
+
+**Kāpēc lokāls modelis, nevis ChatGPT vai cits mākoņa API:**
+- **GDPR.** Klientu ziņās ir personas dati: vārdi, adreses, tālruņi, pasūtījumu numuri, dažreiz arī veselības vai finanšu informācija. Lokāli darbināts modelis apstrādā tos uzņēmuma infrastruktūrā. Nav jānodod dati ārējam apstrādātājam, nav jāslēdz datu apstrādes līgums ar ārvalstu AI piegādātāju, un dati nepamet ES.
+- **Latviešu valoda.** TildeOpen ir apmācīts Eiropas valodām, ieskaitot latviešu. Bāzes modelis jau bez apmācības saprata ziņu nozīmi (kategorija 70–85 %).
+- **Kontrole un izmaksas.** Atvērtā licence CC-BY-4.0 ļauj izmantot modeli komerciāli. Nav maksas par katru pieprasījumu, un modeļa versija nemainās bez brīdinājuma, kā tas var notikt ar API. Izmaksas ir viena GPU servera noma vai iegāde, un tās nav atkarīgas no ziņu skaita.
+- **Uzņēmuma noteikumi.** Prioritāte ir atkarīga no uzņēmuma iekšējiem noteikumiem. Pielāgošana iemāca tos tieši modelim, un modelis pārspēja bāzes modeli ar piemēriem promptā (abi pareizi 55 % → 80 %).
+
+**Riski un kā tos mazināt:**
+- **Steidzamas ziņas var tikt palaistas garām.** Testā 2 no 4 `augsta` ziņām novērtētas kā `vidēja`. Tāpēc modelis ir ieteikums, nevis gala lēmums: cilvēks pārskata visas `vidēja` ziņas, un vienkāršs noteikums paaugstina prioritāti, ja ziņā ir vārdi "šodien", "rīt", "bīstami" vai "nedarbojas". Kļūdas jāuzskaita un jāpievieno nākamajai apmācības kopai.
+- **Sintētiski dati.** Pirms ieviešanas modelis jāpārbauda uz vairākiem simtiem reālu, anonimizētu ziņu, un tad jāapmāca no jauna ar reāliem piemēriem.
+- **Ziņas citās valodās** (krievu, angļu) un ziņas ar vairākām tēmām nav pārbaudītas.
+- **GPU izmaksas.** 30 mljrd. parametru modelim vajag ~17 GB GPU atmiņas. Ja slodze ir maza, var izvērtēt mazāku modeli vai ziņu apstrādi partijās.
 
 ## Modelis
 TildeAI/TildeOpen-30b (30,7 mljrd. parametru, Llama arhitektūra, CC-BY-4.0), pielāgots ar QLoRA (4 bitu kvantizācija).

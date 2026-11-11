@@ -1,6 +1,6 @@
 # Noslēguma projekts: pielāgots lokāls LLM biznesa uzdevumam (B iespēja)
 
-> Status: datu kopa gatava, modelis pielāgots un novērtēts; demo vēl nav izveidots.
+> Status: datu kopa gatava, modelis pielāgots un novērtēts, demo palaists; vēl jāsagatavo video ieraksts.
 
 ## Biznesa uzdevums
 Latviešu valodā rakstītu klientu ziņu automātiska šķirošana elektronikas un mājsaimniecības preču interneta veikalam. Modelis nolasa klienta e-pastu vai čata ziņu un atgriež kategoriju un prioritāti JSON formātā:
@@ -22,7 +22,7 @@ Latviešu valodā rakstītu klientu ziņu automātiska šķirošana elektronikas
 | Ziņu skaits dienā | 500 (pieņēmums vidējam interneta veikalam) |
 | Cilvēka laiks vienas ziņas šķirošanai | ~30 s (pieņēmums: izlasīt, izlemt, pārsūtīt) |
 | Šķirošanas darbs dienā bez modeļa | 500 × 30 s ≈ **4,2 stundas** |
-| Modeļa apstrādes laiks | ~2,3 s ziņai uz viena NVIDIA L4 GPU (mērīts: 45 s 20 ziņām), 500 ziņas ≈ 19 min GPU laika |
+| Modeļa apstrādes laiks | ~2,3–4,4 s ziņai uz viena NVIDIA L4 GPU (mērīts: 45 s 20 ziņām ar Unsloth, 88 s ar standarta `transformers` + `peft`), 500 ziņas ≈ 19–37 min GPU laika |
 | Precizitāte testa kopā | kategorija 100 %, prioritāte 80 %, abi pareizi 80 % |
 
 Pat ja darbinieks pārbauda modeļa atbildi, pārbaudīt gatavu ieteikumu ir ātrāk nekā šķirot no nulles. Ja ietaupījums ir puse no šķirošanas laika, tas ir ~2 stundas darba dienā. Svarīgāks par laiku ir ātrums: steidzama ziņa tiek pamanīta minūtēs, nevis tad, kad līdz tai nonāk rindā.
@@ -138,6 +138,8 @@ Testa kopa: 20 ziņas (`data/test.jsonl`), greedy decoding, vienāds prompta for
 Bāzes modelis labi ievēro formātu un saprot ziņu nozīmi, bet kļūdās prioritātēs (visas sūdzības atzīmē kā `augsta`) un robežgadījumos, kur izšķir uzņēmuma definīcijas (jaunumu atteikums, pasūtījuma statusa jautājums, mēstules). Detalizēta analīze: [01_baseline.ipynb](01_baseline.ipynb), sadaļa "Secinājumi".
 
 Pielāgotais modelis bez piemēriem promptā pārspēj bāzes modeli ar 3 piemēriem: visas kategorijas ir pareizas, un izlabotas sūdzību prioritātes un robežgadījumi (pasūtījuma statuss, SMS atteikums, pikšķerēšanas ziņa). Palikušas 4 prioritāšu kļūdas, katra par vienu līmeni. Svarīgākā no tām: 2 no 4 steidzamām (`augsta`) ziņām novērtētas kā `vidēja` (termiņš "līdz rītdienai", nestrādājoša mājaslapa). Apmācība: 8,6 min uz NVIDIA L4, 18,8 GB GPU atmiņas, validācijas zaudējums 0,153 → 0,048 ([results/loss_curve.png](results/loss_curve.png)). Detalizēta analīze: [02_finetune.ipynb](02_finetune.ipynb), sadaļa "Secinājumi"; rezultāti: [results/finetuned.json](results/finetuned.json).
+
+Demo ([03_demo.ipynb](03_demo.ipynb)) apstiprina, ka adapteris no Hugging Face dod tās pašas atbildes (20/20). Uz 5 jaunām ziņām pielāgotais modelis kategorijas nosaka labi, bet divos gadījumos ar termiņu vai nestrādājošu apmaksu dod `vidēja`, nevis `augsta`. Tas apstiprina, ka galvenā vājā vieta ir steidzamu ziņu nenovērtēšana.
 
 ## Demo
 [03_demo.ipynb](03_demo.ipynb): adapteris tiek ielādēts no privātā Hugging Face repozitorija `Jolanati/tildeopen-klientu-zinas-lora`, testa rezultāti tiek pārbaudīti atkārtoti, jaunām ziņām salīdzināts bāzes un pielāgotais modelis, un ir Gradio saskarne.

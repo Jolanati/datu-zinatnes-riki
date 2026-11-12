@@ -48,7 +48,9 @@ TildeAI/TildeOpen-30b (30,7 mljrd. parametru, Llama arhitektūra, CC-BY-4.0), pi
 |---|---|---|
 | `data/train.jsonl` | 80 | Apmācība |
 | `data/test.jsonl` | 20 | Novērtēšana pirms un pēc pielāgošanas (apmācībā netiek izmantota) |
-| `data/validate_data.py` | – | Formāta, marķējumu, dublikātu, train/test pārklāšanās un klašu sadalījuma pārbaude |
+| `data/train_extra.jsonl` | 20 | v2 papildu apmācības piemēri: 16 steidzamas (`augsta`) ziņas un 4 pretpiemēri ([04_finetune_v2.ipynb](04_finetune_v2.ipynb)) |
+| `data/holdout.jsonl` | 17 | Atsevišķa pārbaudes kopa, uzrakstīta pirms v2 apmācības; v1 un v2 godīgam salīdzinājumam ([05_salidzinajums.ipynb](05_salidzinajums.ipynb)) |
+| `data/validate_data.py` | – | Formāta, marķējumu, dublikātu, pārklāšanās starp visiem failiem un klašu sadalījuma pārbaude |
 
 Formāts (viens JSON objekts katrā rindā):
 ```json
@@ -140,6 +142,12 @@ Bāzes modelis labi ievēro formātu un saprot ziņu nozīmi, bet kļūdās prio
 Pielāgotais modelis bez piemēriem promptā pārspēj bāzes modeli ar 3 piemēriem: visas kategorijas ir pareizas, un izlabotas sūdzību prioritātes un robežgadījumi (pasūtījuma statuss, SMS atteikums, pikšķerēšanas ziņa). Palikušas 4 prioritāšu kļūdas, katra par vienu līmeni. Svarīgākā no tām: 2 no 4 steidzamām (`augsta`) ziņām novērtētas kā `vidēja` (termiņš "līdz rītdienai", nestrādājoša mājaslapa). Apmācība: 8,6 min uz NVIDIA L4, 18,8 GB GPU atmiņas, validācijas zaudējums 0,153 → 0,048 ([results/loss_curve.png](results/loss_curve.png)). Detalizēta analīze: [02_finetune.ipynb](02_finetune.ipynb), sadaļa "Secinājumi"; rezultāti: [results/finetuned.json](results/finetuned.json).
 
 Demo ([03_demo.ipynb](03_demo.ipynb)) apstiprina, ka adapteris no Hugging Face dod tās pašas atbildes (20/20). Uz 5 jaunām ziņām pielāgotais modelis kategorijas nosaka labi, bet divos gadījumos ar termiņu vai nestrādājošu apmaksu dod `vidēja`, nevis `augsta`. Tas apstiprina, ka galvenā vājā vieta ir steidzamu ziņu nenovērtēšana.
+
+## v2: papildu steidzamo ziņu piemēri
+
+v1 kļūdu analīze parādīja, ka modelis sistemātiski nenovērtē steidzamas ziņas (`augsta` apmācībā tikai 16 %). v2 apmācībā pievienoti 20 piemēri (`augsta` daļa 29 %), visi pārējie iestatījumi nemainīti ([04_finetune_v2.ipynb](04_finetune_v2.ipynb)). Tā kā papildu dati izvēlēti pēc testa kopas kļūdām, v1 un v2 tiek salīdzināti arī uz atsevišķas pārbaudes kopas, kas uzrakstīta pirms v2 apmācības ([05_salidzinajums.ipynb](05_salidzinajums.ipynb)).
+
+_TBD: rezultāti._
 
 ## Demo
 [03_demo.ipynb](03_demo.ipynb): adapteris tiek ielādēts no privātā Hugging Face repozitorija `Jolanati/tildeopen-klientu-zinas-lora`, testa rezultāti tiek pārbaudīti atkārtoti, jaunām ziņām salīdzināts bāzes un pielāgotais modelis, un ir Gradio saskarne.

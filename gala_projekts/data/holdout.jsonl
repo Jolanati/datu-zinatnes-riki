@@ -1,0 +1,17 @@
+{"id": "ho-001", "ziņa": "Kopš rīta nestrādā apmaksa ar Apple Pay – maksājums tiek noraidīts, lai gan kartē nauda ir.", "kategorija": "tehniska_problēma", "prioritāte": "augsta"}
+{"id": "ho-002", "ziņa": "Labdien, pasūtījums 465011 jāpiegādā uz citu adresi – kurjers jau ceļā, lūdzu sazinieties ar viņu tagad!", "kategorija": "pasūtījums", "prioritāte": "augsta"}
+{"id": "ho-003", "ziņa": "Bērnu rotaļlietai atdalījās sīka detaļa, ko meita gandrīz norija. Pieprasu paskaidrojumu!", "kategorija": "sūdzība", "prioritāte": "augsta"}
+{"id": "ho-004", "ziņa": "Kurjers zvanīja, ka būs pēc divām stundām, bet man prece vairs nav vajadzīga. Lūdzu atceliet pasūtījumu 465230 un piegādi.", "kategorija": "atteikums", "prioritāte": "augsta"}
+{"id": "ho-005", "ziņa": "Labdien, rakstu no Datu valsts inspekcijas. Lūdzam līdz rītdienai sniegt informāciju par klientu datu apstrādi saistībā ar saņemtu sūdzību.", "kategorija": "cits", "prioritāte": "augsta"}
+{"id": "ho-006", "ziņa": "Vai mājaslapa šobrīd strādā? Man un kolēģiem neatveras neviena preces lapa.", "kategorija": "tehniska_problēma", "prioritāte": "augsta"}
+{"id": "ho-007", "ziņa": "Pasūtītais skapis atbrauca ar ieskrāpētām durvīm. Lūdzu, piedāvājiet risinājumu.", "kategorija": "sūdzība", "prioritāte": "vidēja"}
+{"id": "ho-008", "ziņa": "Esmu neapmierināts – trīs reizes rakstīju čatā, katru reizi atbildēja cits cilvēks, un nekas netika atrisināts.", "kategorija": "sūdzība", "prioritāte": "vidēja"}
+{"id": "ho-009", "ziņa": "Kāds ir mana pasūtījuma 465400 statuss? Pasūtīju pirms piecām dienām.", "kategorija": "pasūtījums", "prioritāte": "vidēja"}
+{"id": "ho-010", "ziņa": "Gribu atgriezt blenderi, tas man neder. Kā noformēt atgriešanu?", "kategorija": "atteikums", "prioritāte": "vidēja"}
+{"id": "ho-011", "ziņa": "Profilā nevaru nomainīt e-pasta adresi – pēc saglabāšanas atkal rāda veco.", "kategorija": "tehniska_problēma", "prioritāte": "vidēja"}
+{"id": "ho-012", "ziņa": "Vai jūsu veikalā var nopirkt rezerves filtrus Philips gaisa attīrītājam?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "ho-013", "ziņa": "Vai varu pasūtīt preci ar piegādi uz Igauniju un samaksāt ar rēķinu?", "kategorija": "jautājums", "prioritāte": "zema"}
+{"id": "ho-014", "ziņa": "Mājaslapas kājenē saite uz Instagram neatveras. Sīkums, bet varbūt noderēs zināt.", "kategorija": "tehniska_problēma", "prioritāte": "zema"}
+{"id": "ho-015", "ziņa": "Paldies par skaisto Ziemassvētku kartīti, ko ielikāt pakā!", "kategorija": "cits", "prioritāte": "zema"}
+{"id": "ho-016", "ziņa": "Jūsu pakas piegāde aizturēta. Samaksājiet 1,99 EUR muitas nodevu: http://latvijas-pasts-lv.example", "kategorija": "cits", "prioritāte": "zema"}
+{"id": "ho-017", "ziņa": "Vairs nevēlos saņemt jūsu personalizētos piedāvājumus pa e-pastu un SMS.", "kategorija": "atteikums", "prioritāte": "zema"}

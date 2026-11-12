@@ -149,7 +149,18 @@ v1 kļūdu analīze parādīja, ka modelis sistemātiski nenovērtē steidzamas 
 
 **Testa kopa (20 ziņas):** prioritāte 80 % → **85 %**, abi pareizi 80 % → **85 %**, kategorija nemainīgi 100 %; `augsta` atsaukums 2/4 → 3/4. Izlabots termiņš „līdz rītdienai”, bet parādījās viena jauna kļūda (mierīgs atgriešanas pieprasījums novērtēts kā `zema`). Apmācība 10,6 min, validācijas zaudējums 0,036 (v1: ~0,048). Šis salīdzinājums ir optimistisks, jo papildu dati izvēlēti pēc testa kopas kļūdām ([04_finetune_v2.ipynb](04_finetune_v2.ipynb), `results/finetuned_v2.json`, `results/loss_curve_v2.png`).
 
-**Atsevišķā pārbaudes kopa (17 ziņas):** _TBD ([05_salidzinajums.ipynb](05_salidzinajums.ipynb))._
+**Atsevišķā pārbaudes kopa (17 ziņas, uzrakstīta pirms v2):**
+
+| Metrika | Bāzes 3-shot | v1 | v2 |
+|---|---|---|---|
+| Kategorija accuracy % | 82,4 | **100** | 94,1 |
+| Prioritāte accuracy % | 64,7 | **76,5** | 64,7 |
+| Abi pareizi % | 58,8 | **76,5** | 64,7 |
+| `augsta` atsaukums / precizitāte % | 100 / 60 | 50 / 100 | 50 / 100 |
+
+Uz jaunām ziņām v2 **nav labāks** par v1. Abi palaiž garām tās pašas 3 no 6 steidzamajām ziņām, un v2 papildus divas mierīgas `vidēja` ziņas novērtē kā `zema`. Testa kopas +5 procentpunkti radās tāpēc, ka papildu dati tika izvēlēti pēc šīs kopas kļūdām. Uz neatkarīgas kopas šis efekts nevispārinās, un tieši tāpēc pārbaudes kopa tika izveidota pirms apmācības.
+
+**Lēmums: izmantojam v1.** v2 adapteris un rezultāti ir saglabāti kā dokumentēts eksperiments ([05_salidzinajums.ipynb](05_salidzinajums.ipynb), `results/holdout_comparison.json`). Uzlabojuma iespējas ir daudzveidīgāki dati, kas rakstīti bez skatīšanās testa kopā, slieksnis `augsta` varbūtībai un krusteniskā validācija.
 
 ## Demo
 [03_demo.ipynb](03_demo.ipynb): adapteris tiek ielādēts no privātā Hugging Face repozitorija `Jolanati/tildeopen-klientu-zinas-lora`, testa rezultāti tiek pārbaudīti atkārtoti, jaunām ziņām salīdzināts bāzes un pielāgotais modelis, un ir Gradio saskarne.

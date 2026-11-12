@@ -1,0 +1,491 @@
+{
+  "model": "TildeAI/TildeOpen-30b",
+  "adapters": {
+    "v1": "Jolanati/tildeopen-klientu-zinas-lora",
+    "v2": "Jolanati/tildeopen-klientu-zinas-lora-v2"
+  },
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "date": "2026-11-12",
+  "holdout_size": 17,
+  "few_shot_ids": [
+    "tr-004",
+    "tr-016",
+    "tr-042"
+  ],
+  "metrics": {
+    "Bāzes zero-shot": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 47.1,
+      "Kategorija macro-F1 %": 42.5,
+      "Prioritāte accuracy %": 41.2,
+      "Abi pareizi %": 11.8,
+      "augsta atsaukums %": 50.0,
+      "augsta precizitāte %": 50.0,
+      "Laiks, s": 59.6
+    },
+    "Bāzes 3-shot": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 82.4,
+      "Kategorija macro-F1 %": 80.4,
+      "Prioritāte accuracy %": 64.7,
+      "Abi pareizi %": 58.8,
+      "augsta atsaukums %": 100.0,
+      "augsta precizitāte %": 60.0,
+      "Laiks, s": 74.5
+    },
+    "v1": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 100.0,
+      "Kategorija macro-F1 %": 100.0,
+      "Prioritāte accuracy %": 76.5,
+      "Abi pareizi %": 76.5,
+      "augsta atsaukums %": 50.0,
+      "augsta precizitāte %": 100.0,
+      "Laiks, s": 71.0
+    },
+    "v2": {
+      "JSON derīgs %": 100.0,
+      "Kategorija accuracy %": 94.1,
+      "Kategorija macro-F1 %": 94.3,
+      "Prioritāte accuracy %": 64.7,
+      "Abi pareizi %": 64.7,
+      "augsta atsaukums %": 50.0,
+      "augsta precizitāte %": 100.0,
+      "Laiks, s": 71.0
+    }
+  },
+  "predictions": {
+    "Bāzes zero-shot": [
+      {
+        "id": "ho-001",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-002",
+        "kategorija": "cits",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-003",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-004",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-005",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-006",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-007",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-008",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-009",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-010",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-011",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-012",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-013",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-014",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-015",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-016",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-017",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      }
+    ],
+    "Bāzes 3-shot": [
+      {
+        "id": "ho-001",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-002",
+        "kategorija": "pasūtījums",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-003",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-004",
+        "kategorija": "atteikums",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-005",
+        "kategorija": "cits",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-006",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-007",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-008",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-009",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-010",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-011",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-012",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-013",
+        "kategorija": "jautājums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-014",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-015",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-016",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-017",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      }
+    ],
+    "v1": [
+      {
+        "id": "ho-001",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-002",
+        "kategorija": "pasūtījums",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-003",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-004",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-005",
+        "kategorija": "cits",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-006",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-007",
+        "kategorija": "sūdzība",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-008",
+        "kategorija": "sūdzība",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-009",
+        "kategorija": "pasūtījums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-010",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-011",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-012",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-013",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-014",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-015",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-016",
+        "kategorija": "cits",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-017",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      }
+    ],
+    "v2": [
+      {
+        "id": "ho-001",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-002",
+        "kategorija": "pasūtījums",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-003",
+        "kategorija": "sūdzība",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-004",
+        "kategorija": "atteikums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-005",
+        "kategorija": "cits",
+        "prioritāte": "augsta"
+      },
+      {
+        "id": "ho-006",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-007",
+        "kategorija": "sūdzība",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-008",
+        "kategorija": "sūdzība",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-009",
+        "kategorija": "pasūtījums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-010",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-011",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-012",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-013",
+        "kategorija": "jautājums",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-014",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-015",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "id": "ho-016",
+        "kategorija": "sūdzība",
+        "prioritāte": "vidēja"
+      },
+      {
+        "id": "ho-017",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      }
+    ]
+  },
+  "demo": {
+    "base": [
+      {
+        "ziņa_sākums": "Nopirku putekļu sūcēju, bet komplektā nebija otras sukas...",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Labdien! Pasūtījums 470112 jāsaņem līdz rītdienai, jo se...",
+        "kategorija": "pasūtījums",
+        "prioritāte": "augsta"
+      },
+      {
+        "ziņa_sākums": "Apsveicam! Jūs esat laimējis iPhone 17, saņemiet balvu š...",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Lūdzu, vairs nesūtiet man savus e-pasta jaunumus.",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Mēģinu apmaksāt ar karti, bet pēc koda ievadīšanas lapa ...",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "augsta"
+      }
+    ],
+    "v1": [
+      {
+        "ziņa_sākums": "Nopirku putekļu sūcēju, bet komplektā nebija otras sukas...",
+        "kategorija": "pasūtījums",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Labdien! Pasūtījums 470112 jāsaņem līdz rītdienai, jo se...",
+        "kategorija": "pasūtījums",
+        "prioritāte": "vidēja"
+      },
+      {
+        "ziņa_sākums": "Apsveicam! Jūs esat laimējis iPhone 17, saņemiet balvu š...",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Lūdzu, vairs nesūtiet man savus e-pasta jaunumus.",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Mēģinu apmaksāt ar karti, bet pēc koda ievadīšanas lapa ...",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      }
+    ],
+    "v2": [
+      {
+        "ziņa_sākums": "Nopirku putekļu sūcēju, bet komplektā nebija otras sukas...",
+        "kategorija": "sūdzība",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Labdien! Pasūtījums 470112 jāsaņem līdz rītdienai, jo se...",
+        "kategorija": "pasūtījums",
+        "prioritāte": "augsta"
+      },
+      {
+        "ziņa_sākums": "Apsveicam! Jūs esat laimējis iPhone 17, saņemiet balvu š...",
+        "kategorija": "cits",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Lūdzu, vairs nesūtiet man savus e-pasta jaunumus.",
+        "kategorija": "atteikums",
+        "prioritāte": "zema"
+      },
+      {
+        "ziņa_sākums": "Mēģinu apmaksāt ar karti, bet pēc koda ievadīšanas lapa ...",
+        "kategorija": "tehniska_problēma",
+        "prioritāte": "vidēja"
+      }
+    ]
+  },
+  "source": "Reconstructed from 05_salidzinajums.ipynb outputs; the notebook wrote this file on the Colab server. Raw model text is not available here; demo messages are truncated as displayed."
+}

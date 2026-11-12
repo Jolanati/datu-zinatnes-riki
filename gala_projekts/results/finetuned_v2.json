@@ -1,0 +1,288 @@
+{
+  "model": "TildeAI/TildeOpen-30b",
+  "version": "v2",
+  "adapter": "Jolanati/tildeopen-klientu-zinas-lora-v2",
+  "backend": "unsloth",
+  "gpu": "NVIDIA L4 22 GB",
+  "date": "2026-11-12",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.17.0",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "unsloth": "2026.11.3"
+  },
+  "hyperparameters": {
+    "learning_rate": 0.0002,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 3,
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "optim": "adamw_8bit",
+    "weight_decay": 0.0,
+    "seed": 3407,
+    "r": 16,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "effective_batch": 8,
+    "max_seq_len": 512
+  },
+  "trainable_params": 116981760,
+  "data": {
+    "train": 88,
+    "train_extra": 20,
+    "validation": [
+      "tr-001",
+      "tr-007",
+      "tr-017",
+      "tr-020",
+      "tr-032",
+      "tr-035",
+      "tr-046",
+      "tr-051",
+      "tr-058",
+      "tr-060",
+      "tr-075",
+      "tr-080"
+    ],
+    "test": 20
+  },
+  "train_minutes": 10.6,
+  "peak_gpu_gb": 18.8,
+  "inference_seconds_20": 44,
+  "loss_history": {
+    "note": "train loss at evaluation steps (from the notebook training table)",
+    "train": [
+      [
+        3,
+        0.226126
+      ],
+      [
+        6,
+        0.076243
+      ],
+      [
+        9,
+        0.065618
+      ],
+      [
+        12,
+        0.027245
+      ],
+      [
+        15,
+        0.04155
+      ],
+      [
+        18,
+        0.032375
+      ],
+      [
+        21,
+        0.046741
+      ],
+      [
+        24,
+        0.013335
+      ],
+      [
+        27,
+        0.014825
+      ],
+      [
+        30,
+        0.034586
+      ],
+      [
+        33,
+        0.018218
+      ]
+    ],
+    "validation": [
+      [
+        3,
+        0.155333
+      ],
+      [
+        6,
+        0.060844
+      ],
+      [
+        9,
+        0.095052
+      ],
+      [
+        12,
+        0.06382
+      ],
+      [
+        15,
+        0.04662
+      ],
+      [
+        18,
+        0.056836
+      ],
+      [
+        21,
+        0.042557
+      ],
+      [
+        24,
+        0.036267
+      ],
+      [
+        27,
+        0.036086
+      ],
+      [
+        30,
+        0.03643
+      ],
+      [
+        33,
+        0.037876
+      ]
+    ]
+  },
+  "metrics": {
+    "JSON derīgs %": 100.0,
+    "Kategorija accuracy %": 100.0,
+    "Kategorija macro-F1 %": 100.0,
+    "Prioritāte accuracy %": 85.0,
+    "Abi pareizi %": 85.0
+  },
+  "predictions": [
+    {
+      "id": "te-001",
+      "kategorija": "sūdzība",
+      "prioritāte": "augsta",
+      "valid_json": true
+    },
+    {
+      "id": "te-002",
+      "kategorija": "sūdzība",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-003",
+      "kategorija": "sūdzība",
+      "prioritāte": "augsta",
+      "valid_json": true
+    },
+    {
+      "id": "te-004",
+      "kategorija": "sūdzība",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-005",
+      "kategorija": "jautājums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-006",
+      "kategorija": "jautājums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-007",
+      "kategorija": "jautājums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-008",
+      "kategorija": "jautājums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-009",
+      "kategorija": "pasūtījums",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-010",
+      "kategorija": "pasūtījums",
+      "prioritāte": "augsta",
+      "valid_json": true
+    },
+    {
+      "id": "te-011",
+      "kategorija": "pasūtījums",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-012",
+      "kategorija": "atteikums",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-013",
+      "kategorija": "atteikums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-014",
+      "kategorija": "atteikums",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-015",
+      "kategorija": "tehniska_problēma",
+      "prioritāte": "augsta",
+      "valid_json": true
+    },
+    {
+      "id": "te-016",
+      "kategorija": "tehniska_problēma",
+      "prioritāte": "vidēja",
+      "valid_json": true
+    },
+    {
+      "id": "te-017",
+      "kategorija": "tehniska_problēma",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-018",
+      "kategorija": "cits",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-019",
+      "kategorija": "cits",
+      "prioritāte": "zema",
+      "valid_json": true
+    },
+    {
+      "id": "te-020",
+      "kategorija": "cits",
+      "prioritāte": "zema",
+      "valid_json": true
+    }
+  ],
+  "source": "Reconstructed from 04_finetune_v2.ipynb outputs; the notebook wrote this file on the Colab server. Raw model text is not available here."
+}

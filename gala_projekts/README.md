@@ -147,7 +147,9 @@ Demo ([03_demo.ipynb](03_demo.ipynb)) apstiprina, ka adapteris no Hugging Face d
 
 v1 kļūdu analīze parādīja, ka modelis sistemātiski nenovērtē steidzamas ziņas (`augsta` apmācībā tikai 16 %). v2 apmācībā pievienoti 20 piemēri (`augsta` daļa 29 %), visi pārējie iestatījumi nemainīti ([04_finetune_v2.ipynb](04_finetune_v2.ipynb)). Tā kā papildu dati izvēlēti pēc testa kopas kļūdām, v1 un v2 tiek salīdzināti arī uz atsevišķas pārbaudes kopas, kas uzrakstīta pirms v2 apmācības ([05_salidzinajums.ipynb](05_salidzinajums.ipynb)).
 
-_TBD: rezultāti._
+**Testa kopa (20 ziņas):** prioritāte 80 % → **85 %**, abi pareizi 80 % → **85 %**, kategorija nemainīgi 100 %; `augsta` atsaukums 2/4 → 3/4. Izlabots termiņš „līdz rītdienai”, bet parādījās viena jauna kļūda (mierīgs atgriešanas pieprasījums novērtēts kā `zema`). Apmācība 10,6 min, validācijas zaudējums 0,036 (v1: ~0,048). Šis salīdzinājums ir optimistisks, jo papildu dati izvēlēti pēc testa kopas kļūdām ([04_finetune_v2.ipynb](04_finetune_v2.ipynb), `results/finetuned_v2.json`, `results/loss_curve_v2.png`).
+
+**Atsevišķā pārbaudes kopa (17 ziņas):** _TBD ([05_salidzinajums.ipynb](05_salidzinajums.ipynb))._
 
 ## Demo
 [03_demo.ipynb](03_demo.ipynb): adapteris tiek ielādēts no privātā Hugging Face repozitorija `Jolanati/tildeopen-klientu-zinas-lora`, testa rezultāti tiek pārbaudīti atkārtoti, jaunām ziņām salīdzināts bāzes un pielāgotais modelis, un ir Gradio saskarne.

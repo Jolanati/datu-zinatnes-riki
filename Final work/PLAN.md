@@ -6,9 +6,9 @@ Deadline: **Friday, 11 December 2026, 23:59** (RSU e-studijas)
 
 | Decision | Choice | Why |
 |---|---|---|
-| Model | **TildeAI/TildeOpen-30b** (30.7B, Llama architecture, CC-BY-4.0) | Required for the top-grade 10 points. Llama architecture means Unsloth supports it |
+| Model | ~~TildeAI/TildeOpen-30b~~ → **TildeOpen 15B or 8B** (Tilde's own compressed versions, decided 16.11.2026, see `EKSPERIMENTU_ZURNALS.md`) | The top-grade requirement is "a Tilde open-source model or one analogous in parameters/weights"; it does **not** name 30B (earlier assumption, corrected). 30B does not work on a free T4 |
 | Model type | Base model (not instruction-tuned) | Good for us: the "before" model barely follows the task, so the "after" improvement is large and easy to show |
-| GPU | Colab **A100 40 GB** (Colab Pro or compute units) | 30B in 4-bit ≈ 17–18 GB VRAM plus training overhead. T4 (15 GB) cannot fit it, and L4 (24 GB) is a fallback only |
+| GPU | **Free Colab T4 15 GB** (the lecturer does not allow paid GPUs, 13.11.2026) | ~~Colab A100/L4~~ was used for the first runs, which no longer count |
 | Method | QLoRA with Unsloth (4-bit base + LoRA adapters) | Required by the assignment |
 | Workflow | Write in VS Code → run on the Colab kernel → push to GitHub | Nothing runs on the local PC |
 | Use case | **Latvian customer message classification** (recommended, see section 2) | Gives clean, measurable before/after numbers |

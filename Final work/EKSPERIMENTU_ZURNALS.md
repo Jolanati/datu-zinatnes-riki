@@ -1,8 +1,11 @@
 # Eksperimentu žurnāls
 
 Hronoloģisks pieraksts par to, ko mēģināju, kas nedarbojās un kāpēc, un kā nonācu līdz galīgajam risinājumam.
+Visi minētie posmu 1–4 faili atrodas mapē [arhivs/](arhivs/).
 
 ## Posms 1: TildeOpen-30b uz maksas Colab GPU (10.–12.11.2026)
+
+Faili: [arhivs/1_tildeopen30b_maksas_gpu/](arhivs/1_tildeopen30b_maksas_gpu/).
 
 | Datums | Eksperiments | Rezultāts | Secinājums |
 |---|---|---|---|
@@ -24,7 +27,7 @@ Pasniedzējs neatļauj izmantot maksas Colab GPU („pay to win”). Atļauts ti
 
 ## Posms 3: TildeOpen-30b uz bezmaksas T4 (14.–16.11.2026)
 
-Ideja: saspiest modeli vairāk, bet ne vienādi. Uzmanības slāņi 4 bitos, MLP slāņi (~80 % parametru) 2 bitos (HQQ), `lm_head` 4 bitos, embedding CPU atmiņā. Aprēķinātais izmērs ~11 GB. Piezīmju grāmatiņa: `06_free_t4_check.ipynb`.
+Ideja: saspiest modeli vairāk, bet ne vienādi. Uzmanības slāņi 4 bitos, MLP slāņi (~80 % parametru) 2 bitos (HQQ), `lm_head` 4 bitos, embedding CPU atmiņā. Aprēķinātais izmērs ~11 GB. Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/06_free_t4_check.ipynb](arhivs/2_bezmaksas_t4_testi/06_free_t4_check.ipynb).
 
 | # | Mēģinājums | Rezultāts | Cēlonis un nākamais solis |
 |---|---|---|---|
@@ -49,7 +52,7 @@ Ideja: saspiest modeli vairāk, bet ne vienādi. Uzmanības slāņi 4 bitos, MLP
 | 2 bitos zaudē kvalitāti | perplexity 143, 0 % derīga JSON |
 | fp16 pārplūde | NaN 25. slāņa MLP; T4 nav bf16 |
 
-**Lēmums (16.11.2026):** pāriet uz mazāku atvērtu modeli, kas apmācīts ES valodām un ietilpst T4 ar standarta QLoRA (Unsloth, 4 biti).
+**Lēmums (16.11.2026):** pāriet uz mazāku modeli, kas ietilpst T4 ar standarta QLoRA (Unsloth, 4 biti).
 
 ### Ko iemācījos šajā posmā
 
@@ -58,11 +61,40 @@ Ideja: saspiest modeli vairāk, bet ne vienādi. Uzmanības slāņi 4 bitos, MLP
 - Ar 2 bitu saspiešanu bez kalibrācijas 30B modelis ir neizmantojams. Kvalitātes zudums pieaug ļoti strauji zem 3–4 bitiem.
 - Ģenerēšanas ātrumu ar saspiestiem svariem nosaka svaru atspiešana, nevis aprēķini, tāpēc partiju apstrāde dod gandrīz lineāru paātrinājumu.
 
-## Posms 4: nākamie soļi
+## Posms 4: Tildes saspiestie modeļi TildeOpen 15B un 8B (16.11.2026)
 
-_Tiks papildināts._
+Uzdevuma desmitnieka prasība ir „Tildes atvērtā koda modelis vai parametru/svaru ziņā analogs”, un tajā **nav minēts 30B** (agrāk tas bija mans pieņēmums, `PLAN.md` izlabots).
+Tildei ir arī 2026. gada jūlijā publicētas saspiestas TildeOpen versijas WMT26 modeļu saspiešanas uzdevumam (čehu–vācu tulkošana): tie paši 60 slāņi un tā pati vārdnīca, bet šaurāki slāņi.
+Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb](arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb).
 
-- [x] Apmācības tests (atmiņas pīķis, sākuma loss) ar pašreizējo konfigurāciju
-- [x] Vairāk bitu nav iespējams: 3 bitos modelis aizņem ~13,4 GB, tāpēc apmācībai nepaliek vietas
-- [ ] Mazāks modelis ar Unsloth uz T4 (kandidāts: EuroLLM-9B)
-- [ ] Jautājums pasniedzējam par desmitnieka prasību, ar šī žurnāla pierādījumiem
+| Mērījums | TildeOpen 15B | TildeOpen 8B | Atsauce: 30B 4 biti (L4) |
+|---|---|---|---|
+| Parametri / slāņa platums | 15,2 mljrd. / 4096 | 8,2 mljrd. / 2816 | 30,7 mljrd. / 6144 |
+| Vārdnīca tāda pati kā 30B | ✓ | ✓ | – |
+| Ielāde (Unsloth, 4 biti) | ✓ 8,8 GB | ✗ Unsloth: GPU vēl aizņēma 15B atliekas (6,1 GB brīvi); ielādēts ar `transformers` + `peft` | 17,0 GB |
+| Perplexity LV / EN / DE / CS | **3,0** / 3,2 / 3,2 / 3,0 | **2,9** / 3,7 / 3,5 / 3,1 | – |
+| Teksta turpinājums „Latvijas galvaspilsēta ir” | „Rīga. Rīga ir Baltijas valstu lielākā pilsēta. Rīgā dzīvo vairāk nekā 600 000” | „Rīga. Rīga ir Latvijas galvaspilsēta. …” | – |
+| 3-shot: derīgs JSON / kategorija / abi pareizi | 15 % / 10 % / 10 % | **100 %** / 45 % / 30 % | 100 % / 85 % / 55 % |
+| Apmācība: loss pa soļiem | 0,0 / 0,0 / 0,135 (NaN, ko `Trainer` aizstāj ar vidējo) | **0,652 → 0,269 → 0,180** | – |
+| Apmācība: s/piemērs, maks. GPU | 3,3 s, 9,6 GB | **1,2 s, 6,8 GB** | – |
+
+**Secinājumi:**
+- **Latviešu valoda saspiešanā nav cietusi.** Abiem modeļiem latviešu perplexity ir tikpat zema kā čehu un vācu, kam tie veidoti, un teksta turpinājums ir jēgpilns.
+- **8B darbojas stabili:** vienmēr derīgs JSON ar 3 piemēriem, apmācība mācās (loss krīt), un tā ir ātra. Bāzes rezultāts ir zemāks nekā 30B, bet tas ir mērījums pirms apmācības.
+- **15B ir skaitliska problēma** (NaN apmācībā, maz derīga JSON), visticamāk, tā pati fp16 pārplūde kā 30B, jo T4 nav bf16. Nav pārbaudīts, vai tas ir saistīts ar Unsloth.
+- Unsloth 8B neielādēja tikai tāpēc, ka abi modeļi tika pārbaudīti vienā kernel. Tīrā kernel tas jāpārbauda vēlreiz.
+
+## Posms 5: projekta sakārtošana (16.11.2026)
+
+- Visi iepriekšējie faili pārvietoti uz [arhivs/](arhivs/), nemainīti.
+- Jaunais biznesa gadījums: **IT atbalsta pieteikumu triāža** (7 kategorijas, prioritāte P1–P4 pēc ITIL).
+- Galīgais iesniegums: viens galvenais notebook (vide → dati → modelis → pirms → apmācība → pēc → analīze → secinājumi) un atsevišķs demo notebook.
+
+## Nākamie soļi
+
+- [x] Apmācības tests un vairāk bitu iespēja ar 30B: nav iespējams (posms 3)
+- [x] TildeOpen 15B un 8B pārbaude (posms 4)
+- [ ] IT pieteikumu datu kopa, `src/common.py` jaunajam uzdevumam
+- [ ] Galvenais notebook un demo notebook
+- [ ] Galīgā modeļa izvēle: 8B (stabils) vai 15B (ja NaN izdodas novērst)
+- [ ] Jautājums pasniedzējam par desmitnieka prasību, ja vajadzīgs

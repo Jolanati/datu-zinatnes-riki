@@ -1,4 +1,47 @@
-# Eksperimentu žurnāls
+# Uzdevuma izpilde un logs
+
+Noslēguma projekts, B iespēja: pielāgots lokāls LLM biznesa uzdevumam. Termiņš: **2026. gada 11. decembris, 23:59**.
+Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
+
+## 1. Galvenie lēmumi
+
+| Lēmums | Izvēle | Pamatojums |
+|---|---|---|
+| Biznesa gadījums | **IT atbalsta pieteikumu triāža**: kategorija (7) + prioritāte P1–P4 (ITIL) | Objektīvi izmērāms, reāls IT pakalpojumu darbs, pieteikumos ir konfidenciāla informācija, tāpēc vajag lokālu modeli |
+| Modelis | **TildeOpen 8B** (Tildes saspiestā TildeOpen versija, CC-BY-4.0); 15B, ja izdodas novērst NaN | Desmitnieka prasība: „Tildes atvērtā koda modelis”. 30B nedarbojas uz bezmaksas T4 (sk. logu, posmi 3–4) |
+| GPU | **Bezmaksas Colab T4, 15 GB** | Pasniedzējs neatļauj maksas GPU (13.11.2026) |
+| Metode | QLoRA ar Unsloth (4 bitu bāzes modelis + LoRA adapteri) | Uzdevuma prasība |
+| Dati | Sintētiski IT pieteikumi latviešu valodā: 120 train, 30 test, 30 holdout | Reālu pieteikumu nav; holdout tiek veidots atsevišķi godīgam novērtējumam |
+| Iesniegums | Viens galvenais notebook + atsevišķs demo notebook | Bezmaksas T4: modelis tiek ielādēts vienu reizi; pasniedzējam viens fails no sākuma līdz beigām |
+
+## 2. Izpildes plāns un statuss
+
+| # | Solis | Rezultāts | Statuss |
+|---|---|---|---|
+| 1 | Marķēšanas noteikumi: kategorijas, prioritātes, robežgadījumi | [data/README.md](data/README.md) | ✅ |
+| 2 | Datu kopa: train / test / holdout + validācijas skripts | `data/*.jsonl`, `data/validate_data.py` | ⏳ |
+| 3 | `src/common.py` jaunajam uzdevumam | prompts, etiķetes, metrikas | ⬜ |
+| 4 | Galvenais notebook, 1. daļa: vide → dati → modelis → **pirms** | `IT_pieteikumu_triaza.ipynb` | ⬜ |
+| 5 | 2. daļa: **apmācība** (QLoRA), adapteris uz Hugging Face | | ⬜ |
+| 6 | 3. daļa: **pēc** (test + holdout), analīze, secinājumi | | ⬜ |
+| 7 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
+| 8 | README (biznesa pamatojums, dokumentācija), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
+
+## 3. Vērtēšanas kritēriji (B iespēja) un kur tie izpildīti
+
+| Kritērijs | Punkti | Kur |
+|---|---|---|
+| Datu kopas kvalitāte un sagatavošana | 15 | `data/` (noteikumi, validācija, holdout) |
+| Pielāgošanas implementācija | 15 | galvenais notebook, 5. solis |
+| Novērtēšana (pirms vs. pēc) | 10 | galvenais notebook, 4. un 6. solis |
+| Biznesa atbilstība | 10 | `README.md`, prezentācija |
+| Koda dokumentācija (apraksts) | 10 | `README.md`, apraksti pirms katras šūnas |
+| Desmitnieka prasība (Tildes modelis) | 10 | TildeOpen 8B/15B |
+| Stratēģiskā prezentācija | 30 | `prezentacija/`, ieraksts ar demo |
+
+---
+
+# Logs
 
 Hronoloģisks pieraksts par to, ko mēģināju, kas nedarbojās un kāpēc, un kā nonācu līdz galīgajam risinājumam.
 Visi minētie posmu 1–4 faili atrodas mapē [arhivs/](arhivs/).
@@ -63,7 +106,7 @@ Ideja: saspiest modeli vairāk, bet ne vienādi. Uzmanības slāņi 4 bitos, MLP
 
 ## Posms 4: Tildes saspiestie modeļi TildeOpen 15B un 8B (16.11.2026)
 
-Uzdevuma desmitnieka prasība ir „Tildes atvērtā koda modelis vai parametru/svaru ziņā analogs”, un tajā **nav minēts 30B** (agrāk tas bija mans pieņēmums, `PLAN.md` izlabots).
+Uzdevuma desmitnieka prasība ir „Tildes atvērtā koda modelis vai parametru/svaru ziņā analogs”, un tajā **nav minēts 30B** (agrāk tas bija mans pieņēmums sākotnējā plānā).
 Tildei ir arī 2026. gada jūlijā publicētas saspiestas TildeOpen versijas WMT26 modeļu saspiešanas uzdevumam (čehu–vācu tulkošana): tie paši 60 slāņi un tā pati vārdnīca, bet šaurāki slāņi.
 Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb](arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb).
 
@@ -89,12 +132,3 @@ Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb](
 - Visi iepriekšējie faili pārvietoti uz [arhivs/](arhivs/), nemainīti.
 - Jaunais biznesa gadījums: **IT atbalsta pieteikumu triāža** (7 kategorijas, prioritāte P1–P4 pēc ITIL).
 - Galīgais iesniegums: viens galvenais notebook (vide → dati → modelis → pirms → apmācība → pēc → analīze → secinājumi) un atsevišķs demo notebook.
-
-## Nākamie soļi
-
-- [x] Apmācības tests un vairāk bitu iespēja ar 30B: nav iespējams (posms 3)
-- [x] TildeOpen 15B un 8B pārbaude (posms 4)
-- [ ] IT pieteikumu datu kopa, `src/common.py` jaunajam uzdevumam
-- [ ] Galvenais notebook un demo notebook
-- [ ] Galīgā modeļa izvēle: 8B (stabils) vai 15B (ja NaN izdodas novērst)
-- [ ] Jautājums pasniedzējam par desmitnieka prasību, ja vajadzīgs

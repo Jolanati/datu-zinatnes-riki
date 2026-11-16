@@ -1,6 +1,6 @@
 # Arhīvs
 
-Iepriekšējie posmi, saglabāti nemainīti kā pierādījumi. Šos failus vairs nav paredzēts palaist. Pilns ceļš un lēmumu pamatojumi ir aprakstīti [../EKSPERIMENTU_ZURNALS.md](../EKSPERIMENTU_ZURNALS.md).
+Iepriekšējie posmi, saglabāti nemainīti kā pierādījumi. Šos failus vairs nav paredzēts palaist. Pilns ceļš un lēmumu pamatojumi ir aprakstīti [../UZDEVUMA_IZPILDE.md](../UZDEVUMA_IZPILDE.md).
 
 ## 1_tildeopen30b_maksas_gpu (10.–12.11.2026)
 

@@ -106,19 +106,21 @@ The alternative is customer-service tone rewriting (curt reply → polite Latvia
 
 ## 4. Repository structure
 
+Updated 16.11.2026 (the first structure is in `arhivs/1_tildeopen30b_maksas_gpu/`):
+
 ```
-gala_projekts/
-├── PLAN.md                 ← this file
-├── README.md               ← final documentation
-├── data/
-│   ├── train.jsonl         ← 80 examples
-│   ├── test.jsonl          ← 20 examples
-│   └── validate_data.py    ← format and balance checks
-├── 00_colab_check.ipynb    ← GPU / connection check
-├── 01_baseline.ipynb       ← "before" evaluation
-├── 02_finetune.ipynb       ← QLoRA training
-├── 03_demo.ipynb           ← evaluation "after" + Gradio demo
-└── results/                ← metrics tables, charts (small files only)
+03_Gala_projekts/
+├── PLAN.md                        ← this file
+├── README.md                      ← final documentation (to be written)
+├── EKSPERIMENTU_ZURNALS.md        ← experiment log, including failed attempts
+├── uzdevums.pdf                   ← assignment text
+├── data/                          ← IT support tickets: train / test / holdout + validate_data.py
+├── src/common.py                  ← prompt, labels, prediction, metrics
+├── IT_pieteikumu_triaza.ipynb     ← main notebook: data → before → training → after → analysis
+├── IT_pieteikumu_triaza_demo.ipynb← Gradio demo (loads the adapter from Hugging Face)
+├── results/                       ← metrics, charts (small files only)
+├── prezentacija/                  ← slides and recording script
+└── arhivs/                        ← earlier stages, kept as evidence
 ```
 
 ## 5. Timeline

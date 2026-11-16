@@ -17,7 +17,7 @@ Pirmā versija: TildeOpen-30b, interneta veikala klientu ziņu klasifikācija, a
 | `data/`, `results/`, `prezentacija/`, `README.md` | šīs versijas dati, rezultāti, slaidi un apraksts |
 | `src/common.py` | `src/common.py` kopija 16.11 stāvoklī |
 
-Notebook ceļi norāda uz `gala_projekts/`, kas bija šīs mapes vecais nosaukums.
+Notebook ceļi norāda uz `gala_projekts/`, kas bija projekta mapes vecais nosaukums (vēlāk `Final work/`, tagad `03_Gala_projekts/`).
 
 ## 2_bezmaksas_t4_testi (14.–16.11.2026)
 

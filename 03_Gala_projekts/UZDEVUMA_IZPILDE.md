@@ -27,8 +27,8 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3D | 5. **Pirms:** bāzes modelis (palaiž uz T4) | `parse_answer()`, `predict()`, `compute_metrics()` | ⬜ |
 | 3E | 6. Apmācība, adapteris uz Hugging Face (palaiž uz T4) | `tokenize_example()`, `collate()` | ⬜ |
 | 3F | 7. **Pēc** (test + holdout), 8. Analīze un secinājumi | kļūdu matrica, P1 un drošības atsaukums | ⬜ |
-| 7 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
-| 8 | README (biznesa pamatojums, dokumentācija), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
+| 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
+| 5 | README (biznesa pamatojums, dokumentācija), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
 
 ## 3. Vērtēšanas kritēriji (B iespēja) un kur tie izpildīti
 

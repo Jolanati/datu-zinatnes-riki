@@ -7,6 +7,7 @@ Funkcijas tiek pievienotas pa soļiem tajā secībā, kādā tās vajag notebook
   1. Dati: etiķetes un datu ielāde
   2. Modelis un tokenizators
   3. Prompts
+  4. Novērtēšana: atbildes nolasīšana, klasificēšana, metrikas
 """
 import json
 from pathlib import Path
@@ -156,4 +157,117 @@ def build_prompt(ticket, examples=()):
         parts.append(f"### Pieteikums\n{ex['pieteikums']}\n\n### Atbilde\n{format_answer(ex)}\n\n")
     parts.append(f"### Pieteikums\n{ticket}\n\n### Atbilde\n")
     return "".join(parts)
+
+
+# ============================================================================
+# 4. Novērtēšana
+# ============================================================================
+
+def parse_answer(text):
+    """Nolasa modeļa atbildi. Atgriež (kategorija, prioritāte, derīgs_json).
+
+    - Meklē pirmo {...} bloku tekstā (bāzes modelis dažreiz pirms vai pēc tā raksta vēl kaut ko).
+    - Ja JSON nav vai tas ir bojāts: (None, None, False).
+    - Ja JSON ir derīgs, bet etiķete nav atļauta (piemēram "kritiska" vai "P5"): šī etiķete ir None.
+    """
+    import re
+
+    match = re.search(r"\{.*?\}", text, re.S)
+    if not match:
+        return None, None, False
+    try:
+        obj = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return None, None, False
+    cat, pri = obj.get("kategorija"), obj.get("prioritāte")
+    return (cat if cat in CATEGORIES else None, pri if pri in PRIORITIES else None, True)
+
+
+def predict(model, tokenizer, rows, examples=(), batch_size=10, max_new_tokens=30):
+    """Modelis klasificē pieteikumus. Atgriež vienu prognozi (dict) katram pieteikumam.
+
+    - batch_size: cik pieteikumus apstrādā vienlaikus. Uz mazas GPU ar saspiestu modeli laiku
+      galvenokārt aizņem svaru nolasīšana katram tokenam, tāpēc 10 pieteikumi maksā gandrīz tikpat,
+      cik viens.
+    - Promptiem ir dažāds garums, tāpēc īsākie tiek papildināti ar tukšiem tokeniem kreisajā pusē
+      (attention_mask = 0 nozīmē "šo neskaitīt"), lai visas atbildes sāktos vienā pozīcijā.
+    - Katrs pieteikums apstājas, tiklīdz atbildē parādās "}" (JSON beigas), un greedy ģenerēšana
+      (do_sample=False) dod vienādu rezultātu katru reizi.
+    """
+    import torch
+    from transformers import StoppingCriteria, StoppingCriteriaList
+
+    class StopAtBrace(StoppingCriteria):
+        def __init__(self, prompt_len):
+            self.prompt_len = prompt_len
+
+        def __call__(self, input_ids, scores, **kwargs):
+            done = ["}" in tokenizer.decode(row[self.prompt_len:].tolist()) for row in input_ids]
+            return torch.tensor(done, device=input_ids.device)
+
+    pad = tokenizer.eos_token_id
+    preds = []
+    for i in range(0, len(rows), batch_size):
+        batch = rows[i:i + batch_size]
+        encoded = [tokenizer.encode(build_prompt(r["pieteikums"], examples)) for r in batch]
+        width = max(len(e) for e in encoded)
+        input_ids = torch.tensor([[pad] * (width - len(e)) + e for e in encoded], device=model.device)
+        attention_mask = torch.tensor([[0] * (width - len(e)) + [1] * len(e) for e in encoded], device=model.device)
+        with torch.no_grad():
+            out = model.generate(
+                input_ids=input_ids,
+                attention_mask=attention_mask,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                eos_token_id=pad,
+                pad_token_id=pad,
+                stopping_criteria=StoppingCriteriaList([StopAtBrace(width)]),
+            )
+        for row, seq in zip(batch, out):
+            raw = tokenizer.decode(seq[width:].tolist()).split("###")[0].strip()  # bāzes modelis var turpināt ar nākamo "### Pieteikums"
+            cat, pri, valid = parse_answer(raw)
+            preds.append({"id": row["id"], "raw": raw, "kategorija": cat, "prioritāte": pri, "valid_json": valid})
+    return preds
+
+
+def compute_metrics(rows, preds):
+    """Salīdzina prognozes ar pareizajām etiķetēm. Visas vērtības ir procentos (0-100).
+
+    - JSON derīgs: cik atbildēs vispār bija nolasāms JSON.
+    - Kategorija / Prioritāte: precizitāte (accuracy), cik procentos etiķete ir pareiza.
+    - Kategorija macro-F1: F1 katrai kategorijai atsevišķi un tad vidējais, tāpēc katra kategorija
+      sver vienādi (F1 apvieno precizitāti un atsaukumu, sk. zemāk).
+    - Abi pareizi: gan kategorija, gan prioritāte pareiza; tā ir galvenā metrika.
+    - P1 atsaukums (recall): no visiem patiesajiem P1 pieteikumiem, cik modelis atzīmēja kā P1.
+      Biznesā tas ir svarīgākais: kritisku pieteikumu nedrīkst palaist garām.
+    - P1 precizitāte (precision): no visiem, ko modelis atzīmēja kā P1, cik tiešām ir P1
+      (cik bieži "viltus trauksme").
+    - Drošības atsaukums: no visiem patiesajiem drošības pieteikumiem, cik modelis atpazina kā drošību.
+    """
+    n = len(rows)
+    pairs = list(zip(rows, preds))
+
+    def pct(count, total):
+        return 100 * count / total if total else 0.0
+
+    def f1(label):
+        tp = sum(r["kategorija"] == label and p["kategorija"] == label for r, p in pairs)
+        predicted = sum(p["kategorija"] == label for _, p in pairs)
+        actual = sum(r["kategorija"] == label for r, _ in pairs)
+        precision, recall = pct(tp, predicted), pct(tp, actual)
+        return 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+
+    true_p1 = [p for r, p in pairs if r["prioritāte"] == "P1"]
+    pred_p1 = [r for r, p in pairs if p["prioritāte"] == "P1"]
+    true_sec = [p for r, p in pairs if r["kategorija"] == "drošība"]
+    return {
+        "JSON derīgs %": pct(sum(p["valid_json"] for p in preds), n),
+        "Kategorija %": pct(sum(r["kategorija"] == p["kategorija"] for r, p in pairs), n),
+        "Kategorija macro-F1 %": sum(f1(c) for c in CATEGORIES) / len(CATEGORIES),
+        "Prioritāte %": pct(sum(r["prioritāte"] == p["prioritāte"] for r, p in pairs), n),
+        "Abi pareizi %": pct(sum(r["kategorija"] == p["kategorija"] and r["prioritāte"] == p["prioritāte"] for r, p in pairs), n),
+        "P1 atsaukums %": pct(sum(p["prioritāte"] == "P1" for p in true_p1), len(true_p1)),
+        "P1 precizitāte %": pct(sum(r["prioritāte"] == "P1" for r in pred_p1), len(pred_p1)),
+        "Drošības atsaukums %": pct(sum(p["kategorija"] == "drošība" for p in true_sec), len(true_sec)),
+    }
 

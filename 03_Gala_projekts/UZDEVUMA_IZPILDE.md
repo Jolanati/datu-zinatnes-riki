@@ -20,10 +20,13 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 |---|---|---|---|
 | 1 | Marķēšanas noteikumi: kategorijas, prioritātes, robežgadījumi | [data/README.md](data/README.md) | ✅ |
 | 2 | Datu kopa: train / validation / test / holdout + validācijas skripts | `data/*.jsonl`, `data/validate_data.py` | ✅ |
-| 3 | `src/common.py` jaunajam uzdevumam | prompts, etiķetes, metrikas | ⏳ |
-| 4 | Galvenais notebook, 1. daļa: vide → dati → modelis → **pirms** | `IT_pieteikumu_triaza.ipynb` | ⬜ |
-| 5 | 2. daļa: **apmācība** (QLoRA), adapteris uz Hugging Face | | ⬜ |
-| 6 | 3. daļa: **pēc** (test + holdout), analīze, secinājumi | | ⬜ |
+| 3 | Galvenais notebook un `functions.py`, rakstīti **kopā pa sadaļām** (funkcija tiek pievienota tad, kad notebook to pirmo reizi izmanto) | `IT_pieteikumu_triaza.ipynb`, `functions.py` | ⏳ |
+| 3A | 0. Ievads, 1. Vide, 2. Dati | `CATEGORIES`, `PRIORITIES`, `load_jsonl()` | ✅ |
+| 3B | 3. Modelis un tokenizators | `SPTokenizer`, `load_model()` | ⬜ |
+| 3C | 4. Prompts | `build_prompt()`, `format_answer()` | ⬜ |
+| 3D | 5. **Pirms:** bāzes modelis (palaiž uz T4) | `parse_answer()`, `predict()`, `compute_metrics()` | ⬜ |
+| 3E | 6. Apmācība, adapteris uz Hugging Face (palaiž uz T4) | `tokenize_example()`, `collate()` | ⬜ |
+| 3F | 7. **Pēc** (test + holdout), 8. Analīze un secinājumi | kļūdu matrica, P1 un drošības atsaukums | ⬜ |
 | 7 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
 | 8 | README (biznesa pamatojums, dokumentācija), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
 

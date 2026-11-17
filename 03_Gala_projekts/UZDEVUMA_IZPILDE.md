@@ -24,7 +24,7 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3A | 0. Ievads, 1. Vide, 2. Dati | `CATEGORIES`, `PRIORITIES`, `load_jsonl()` | ✅ |
 | 3B | 3. Modelis un tokenizators (palaists: 4,9 GB GPU, modelis runā latviski) | `SPTokenizer`, `load_model()`, `generate_text()` | ✅ |
 | 3C | 4. Prompts (zero-shot ~165 tokeni, few-shot ar 4 piemēriem ~435) | `INSTRUCTION`, `FEW_SHOT_IDS`, `build_prompt()`, `format_answer()` | ✅ |
-| 3D | 5. **Pirms:** bāzes modelis (palaiž uz T4) | `parse_answer()`, `predict()`, `compute_metrics()` | ⬜ |
+| 3D | 5. **Pirms:** bāzes modelis (palaists: zero-shot 0 %, few-shot 22 % abi pareizi) | `parse_answer()`, `predict()`, `compute_metrics()` | ✅ |
 | 3E | 6. Apmācība, adapteris uz Hugging Face (palaiž uz T4) | `tokenize_example()`, `collate()` | ⬜ |
 | 3F | 7. **Pēc** (test + holdout), 8. Analīze un secinājumi | kļūdu matrica, P1 un drošības atsaukums | ⬜ |
 | 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
@@ -142,4 +142,23 @@ Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb](
 - Plānots mācīšanās līknes eksperiments (60 / 120 / 210 apmācības piemēri), lai ar mērījumu pārbaudītu, vai datu pietiek.
 - Marķēšanas noteikumi [data/README.md](data/README.md) papildināti ar 3 robežgadījumiem, kas parādījās, rakstot datus (salūzusi vs. jauna ierīce, pieprasījumu prioritāte, jautājumi par noteikumiem).
 - `data/validate_data.py`: formāts, etiķetes, ID, garums, dublikāti un tuvi dublikāti starp failiem (līdzība > 0,85), minimālais skaits katrā kategorijā, visas prioritātes katrā failā. Rezultāts: OK.
+
+## Posms 7: bāzes modelis uz jaunās datu kopas (17.11.2026)
+
+TildeOpen 8B, Unsloth 4 biti, bezmaksas T4 (4,9 GB GPU). 50 testa pieteikumi, partijās pa 10 (pārbaudīts: 10/10 atbildes tādas pašas kā pa vienam, 3× ātrāk).
+
+| Metrika | Zero-shot | Few-shot (4 piemēri) |
+|---|---|---|
+| JSON derīgs | 0 % | 100 % |
+| Kategorija | 0 % | 52 % |
+| Prioritāte | 0 % | 44 % |
+| **Abi pareizi** | **0 %** | **22 %** |
+| P1 atsaukums / precizitāte | 0 / 0 % | 100 / 35 % |
+| Drošības atsaukums | 0 % | 100 % |
+| Laiks 50 pieteikumiem | 25 s | 31 s |
+
+**Novērojumi:**
+- Zero-shot modelis uzdevumu nesaprot: atbild kā atbalsta darbinieks („Paldies par jūsu ziņojumu…”), dod padomus vai atkārto instrukciju.
+- Few-shot modelis formātu ievēro vienmēr, bet **kopē pirmo piemēru** („drošība / P1”): ~20 no 50 pieteikumiem atzīmēti kā P1, arī e-pasta problēma, Wi-Fi jautājums un bloķēts konts. P1 un drošības atsaukums 100 % ir šīs pārmērīgās trauksmes sekas, nevis izpratne.
+- Secinājums: piemēri promptā iemāca formātu, bet ne organizācijas noteikumus. Tas ir atskaites punkts apmācībai.
 

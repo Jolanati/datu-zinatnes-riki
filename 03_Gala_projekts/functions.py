@@ -6,6 +6,7 @@ lai abos būtu tieši tie paši noteikumi, prompts un novērtēšana.
 Funkcijas tiek pievienotas pa soļiem tajā secībā, kādā tās vajag notebook:
   1. Dati: etiķetes un datu ielāde
   2. Modelis un tokenizators
+  3. Prompts
 """
 import json
 from pathlib import Path
@@ -112,3 +113,47 @@ def generate_text(model, tokenizer, prompt, max_new_tokens=30):
             pad_token_id=tokenizer.eos_token_id,
         )
     return tokenizer.decode(out[0, input_ids.shape[1]:].tolist())
+
+
+# ============================================================================
+# 3. Prompts
+# ============================================================================
+
+# Instrukcija modelim. TildeOpen ir bāzes modelis bez "čata" formāta, tāpēc prompts ir vienkāršs teksts
+# ar skaidrām sadaļām. Īsās prioritāšu definīcijas palīdz bāzes modelim pirms apmācības; tas pats
+# prompts tiek izmantots arī pēc apmācības, lai salīdzinājums būtu godīgs.
+INSTRUCTION = (
+    "Klasificē IT atbalsta pieteikumu. Atbildi tikai ar vienu JSON rindu formā "
+    '{"kategorija": "...", "prioritāte": "..."}.\n'
+    f"Kategorijas: {', '.join(CATEGORIES)}.\n"
+    "Prioritātes: P1 – daudziem nestrādā svarīgs pakalpojums vai aktīvs drošības incidents; "
+    "P2 – viens lietotājs nevar strādāt vai grupai būtiski traucējumi; "
+    "P3 – traucējums, bet var strādāt; P4 – pieprasījums vai jautājums."
+)
+
+# Piemēri "few-shot" promptam (sadaļa 5): pa vienam katrai prioritātei, katrs no citas kategorijas.
+# Tie ņemti no train kopas, tāpēc nekad nav testa vai holdout kopā.
+FEW_SHOT_IDS = ["tr-194", "tr-210", "tr-142", "tr-126"]  # drošība P1, aparatūra P2, e-pasts P3, pieprasījums P4
+
+
+def format_answer(row):
+    """Pareizā atbilde JSON formātā, piemēram {"kategorija": "tīkls", "prioritāte": "P2"}.
+
+    Apmācībā (sadaļa 6) modelis mācās uzrakstīt tieši šo tekstu.
+    ensure_ascii=False: garumzīmes paliek kā burti ("tīkls"), nevis kodi ("t\\u012bkls").
+    """
+    return json.dumps({"kategorija": row["kategorija"], "prioritāte": row["prioritāte"]}, ensure_ascii=False)
+
+
+def build_prompt(ticket, examples=()):
+    """Izveido promptu modelim: uzdevums, (neobligāti) atrisināti piemēri, pieteikums, vieta atbildei.
+
+    examples: train pieteikumi, kas tiek parādīti ar pareizo atbildi (few-shot). Bez tiem: zero-shot.
+    Prompts beidzas ar "### Atbilde" un jaunu rindu, tāpēc modeļa nākamais teksts ir atbilde.
+    """
+    parts = [f"### Uzdevums\n{INSTRUCTION}\n\n"]
+    for ex in examples:
+        parts.append(f"### Pieteikums\n{ex['pieteikums']}\n\n### Atbilde\n{format_answer(ex)}\n\n")
+    parts.append(f"### Pieteikums\n{ticket}\n\n### Atbilde\n")
+    return "".join(parts)
+

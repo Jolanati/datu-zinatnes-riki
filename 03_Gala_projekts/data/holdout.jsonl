@@ -1,0 +1,50 @@
+{"id": "ho-001", "pieteikums": "Pārlūkā pēkšņi parādījās paziņojums 'Your computer is infected, call Microsoft support +1-800...'. Aizvēru pārlūku, un vairs neparādās. Nekur nezvanīju.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "ho-002", "pieteikums": "Lejupielāde no iekšējā failu servera ir ļoti lēna (200 KB/s), augšupielāde normāla. Lieli faili lādējas pusstundu.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "ho-003", "pieteikums": "Valdes priekšsēdētāja pastkaste pazudusi no Outlook – raksta, ka pastkaste nav atrasta, arī asistentei, kurai ir piekļuve. Pēc stundas akcionāru sapulce, materiāli e-pastā.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "ho-004", "pieteikums": "Vai biroja Wi-Fi tīklam drīkst pieslēgt arī savu personīgo planšeti?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "ho-005", "pieteikums": "Pēc pārcelšanās uz citu galdu mans galddators neredz tīklu – 'No internet access', lai gan kabelis rozetē. Pie iepriekšējā galda strādāja. Bez tīkla nevaru strādāt.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "ho-006", "pieteikums": "Peles kreisā poga sākusi dubultklikšķināt, kad spiežu vienreiz. Var strādāt, bet kādreiz vajadzētu nomainīt.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "ho-007", "pieteikums": "Teams kalendārā nav pievienošanās pogas sapulcēm, ko izveidojuši ārējie partneri. Pievienoties var caur saiti e-pastā.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "ho-008", "pieteikums": "Lūdzu nomainīt manu datoru, jo tas ir 6 gadus vecs un lēns. Vadītājs atbalsta.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "ho-009", "pieteikums": "Outlook sadala e-pastus 'Fokusētie' un 'Citi', un svarīgi e-pasti nonāk 'Citi'. Kā to izslēgt?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "ho-010", "pieteikums": "Esmu ārzemēs konferencē, un sistēma bloķē ielogošanos – 'Sign-in blocked due to location policy'. Man šodien jānosūta piedāvājums no iekšējās sistēmas.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "ho-011", "pieteikums": "Kad zvanu Teams no biroja virtuves, savienojums pazūd – tur laikam vājš Wi-Fi. Pie galda viss labi.", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "ho-012", "pieteikums": "Statistikas programma SPSS pēc Windows atjauninājuma neatveras – 'The application was unable to start correctly (0xc000007b)'. Pētījuma dati jāapstrādā līdz rītdienai.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "ho-013", "pieteikums": "SharePoint lapā 'Personāls' redzu dokumentus, bet nevaru tos lejupielādēt – poga neaktīva. Atvērt pārlūkā var.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "ho-014", "pieteikums": "Lūdzu uzinstalēt Power BI Desktop.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "ho-015", "pieteikums": "Vai Excel noklusējuma valūtas formātu var nomainīt no dolāriem uz eiro? Katru reizi jālabo ar roku.", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "ho-016", "pieteikums": "Kolēģei Laurai no 1. marta vajadzēs manas tiesības sistēmā Konts, jo es pārņemšu citu amatu. Kā to pieteikt?", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "ho-017", "pieteikums": "Vai varu pieteikties jaunās iekšējās mobilās lietotnes izmēģinājumam, ja tāds ir?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "ho-018", "pieteikums": "Dokumentu vadības sistēmā meklēšana atrod tikai dokumentus līdz oktobrim, jaunākos ne. Pēc reģistrācijas numura atrast var.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "ho-019", "pieteikums": "Uzņēmuma telefons pēc atjauninājuma iestrēdzis uz logo un restartējas atkal un atkal. Esmu kurjers, visi maršruti telefonā.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "ho-020", "pieteikums": "Dokstacija ik pa laikam atslēdz USB ierīces – pele un tastatūra uz sekundi pazūd. Pieslēdzot tieši klēpjdatoram, strādā lieliski.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "ho-021", "pieteikums": "Klēpjdatora skaļruņi sprakšķ uz lielāka skaļuma. Ar austiņām viss normāli.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "ho-022", "pieteikums": "Nākamajā mēnesī organizējam semināru 80 dalībniekiem – vai IT var nodrošināt viesu Wi-Fi un projektoru zālē?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "ho-023", "pieteikums": "Pēc elektrības pārtraukuma serveru telpā neieslēdzās divi serveri, un kopš tā laika visam birojam nestrādā tīkla diski un iekšējais portāls.", "kategorija": "aparatūra", "prioritāte": "P1"}
+{"id": "ho-024", "pieteikums": "Visas 3 kases mūsu filiālē kopš 9:00 ir bezsaistē – maksājumu termināļi raksta 'No connection to host'. Klienti var maksāt tikai skaidrā naudā.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "ho-025", "pieteikums": "Kā Outlook ieslēgt e-pastu rādīšanu sarunu skatā?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "ho-026", "pieteikums": "Valmieras birojā nestrādā ne internets, ne IP telefoni – visā ēkā. Wi-Fi tīkls arī pazudis. Ap 35 cilvēku.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "ho-027", "pieteikums": "E-pastu pielikumi .msg formātā neatveras – rāda 'cannot open file'. Sūtītājs var pārsūtīt kā parastu e-pastu.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "ho-028", "pieteikums": "Jaunajam sezonas darbiniekam, kurš sāk pēc 2 dienām, vajag kontu un planšeti ar piekļuvi noliktavas sistēmai.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "ho-029", "pieteikums": "Neviens no attālinātajiem darbiniekiem (vairāk nekā 100) šorīt nevar ielogoties – MFA lietotne visiem rāda 'Request timed out', kods nepienāk.", "kategorija": "piekļuve", "prioritāte": "P1"}
+{"id": "ho-030", "pieteikums": "Ārējais auditors jau ir atbraucis un sēž birojā, audits sākas tagad un ilgs 3 dienas – vadītāja steidzami lūdz izveidot viņam kontu šodien.", "kategorija": "pieprasījums", "prioritāte": "P2"}
+{"id": "ho-031", "pieteikums": "Sapulču telpas 'Venta' kamera rāda nedaudz izplūdušu attēlu. Nākamā videosapulce tur būs pēc 2 nedēļām.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "ho-032", "pieteikums": "Pēc 2 dienām pie mums uz mēnesi ierodas kolēģis no Lietuvas filiāles – vajag kontu un darba vietu ar datoru.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "ho-033", "pieteikums": "Teams kanālā 'Iepirkumi' nevaru publicēt ziņas, tikai lasīt. Kolēģi var. Rakstu viņiem privāti, lai ieliek.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "ho-034", "pieteikums": "Pēc datora nomaiņas jaunajā klēpjdatorā nevaru ielogoties ar savu kontu – raksta 'The user name or password is incorrect', vecajā ar to pašu paroli strādāja. Vecais jau nodots.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "ho-035", "pieteikums": "Pēc Office atjauninājuma Word katru reizi atverot rāda 'Microsoft Word has stopped working' un aizveras. Līdz pusdienlaikam jāiesniedz līguma projekts.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "ho-036", "pieteikums": "Visām kopīgajām pastkastēm (info@, rekini@, atbalsts@) kopš nakts nepienāk e-pasti – klienti un piegādātāji raksta, viņiem nekas neatgriežas, bet mēs neko nesaņemam.", "kategorija": "e-pasts", "prioritāte": "P1"}
+{"id": "ho-037", "pieteikums": "Ārzemju kolēģiem Somijā sapulču ielūgumos laiks parādās par stundu nepareizs. Viņi nāk uz sapulcēm par vēlu.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "ho-038", "pieteikums": "Kopīgajā tīkla diskā visās mapēs pēkšņi parādījies fails 'README_RESTORE.txt', un daudziem failiem paplašinājums '.crypt'. Vairāki kolēģi vairs nevar atvērt dokumentus.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "ho-039", "pieteikums": "Pazaudēju ID karti ar sertifikātu, ar kuru ieeju birojā un ielogojos datorā. Laikam izkrita veikalā.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "ho-040", "pieteikums": "VPN strādā, bet tīkla disks S: pēc pieslēgšanās atveras tikai pēc vairākām minūtēm, līdz tam rāda sarkanu krustiņu.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "ho-041", "pieteikums": "Kolēģa konts šorīt nosūtīja ~500 e-pastus visiem mūsu klientiem ar saiti uz 'rēķinu'. Viņš saka, ka to nedarīja. Klienti jau zvana.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "ho-042", "pieteikums": "Vai darba e-pastu drīkst pārsūtīt uz savu Gmail, lai varu lasīt atvaļinājumā?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "ho-043", "pieteikums": "LinkedIn saņēmu ziņu no 'mūsu IT direktora' ar lūgumu aizpildīt anketu par sistēmām. Neatvēru, bet profils izskatās īsts.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "ho-044", "pieteikums": "Interneta veikala administrēšanas panelī un pasūtījumu sistēmā kopš 9:00 visiem darbiniekiem rāda 'Internal server error'. Pasūtījumus nevar apstrādāt.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "ho-045", "pieteikums": "Kad no 1. aprīļa mainīsies mans amats, vai vecās sistēmu tiesības tiks noņemtas automātiski?", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "ho-046", "pieteikums": "Kolēģi atstāj datorus neaizslēgtus, kad iet pusdienās, un ekrānā redzami klientu dati. Vai to var iestatīt automātiski?", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "ho-047", "pieteikums": "Vai lielajā zālē var uzstādīt otru projektoru, lai vienlaikus rādītu divas prezentācijas?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "ho-048", "pieteikums": "Mana Outlook iesūtne vakar vakarā pati iztukšojās – visas vēstules pazudušas, arī telefonā. Tur bija aktīvo projektu sarakste.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "ho-049", "pieteikums": "Vai Excel var iestatīt, lai pēc noklusējuma saglabā OneDrive, nevis datorā?", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "ho-050", "pieteikums": "Klēpjdatora ekrāns saplaisāja (nokrita), redzama tikai augšējā trešdaļa. Ārēja monitora man nav, strādāju mājās.", "kategorija": "aparatūra", "prioritāte": "P2"}

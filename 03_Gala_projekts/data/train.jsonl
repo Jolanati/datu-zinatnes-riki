@@ -1,0 +1,210 @@
+{"id": "tr-001", "pieteikums": "nav interneta tikai manam datoram, telefonam caur to pašu wifi viss ok. restartēju, nepalīdz. nevaru strādāt", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-002", "pieteikums": "Dokumentu vadības sistēmā (DVS) neredzu pogu 'Apstiprināt', lai gan kā nodaļas vadītājam tai būtu jābūt. Pagaidām apstiprināšanu dara mans vietnieks.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-003", "pieteikums": "Pēc mēneša pāriešu uz IT nodaļu – vai man vajag kaut ko pieteikt saistībā ar piekļuvēm, vai tas notiks automātiski?", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-004", "pieteikums": "Klēpjdatora tastatūra pēc ūdens izliešanas raksta pati – nepārtraukti spiež 'j' burtu. Ārējas tastatūras man mājās nav.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-005", "pieteikums": "Biroja projektors sapulču telpā 'Daugava' rāda bālas krāsas. Nākamā prezentācija tur ir tikai pēc nedēļas.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-006", "pieteikums": "Dators nepārtraukti restartējas ik pēc 2–3 minūtēm, pirms tam ventilators griežas ļoti skaļi. Nevaru neko pabeigt.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-007", "pieteikums": "Dators pēkšņi parādīja ziņu, ka visi faili ir šifrēti un jāmaksā bitkoinos. Failu nosaukumi beidzas ar .locked. Arī tīkla diska kopīgajā mapē daži faili tādi!", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-008", "pieteikums": "Nevaru pieslēgties datoram ar savu ID karti, lasītājs rāda 'kartes sertifikāts nederīgs'. Ar paroli arī neļauj, jo prasa karti. Sēžu pie tumša ekrāna.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-009", "pieteikums": "Outlook kalendārā atkārtotās sapulces pēc laika maiņas rāda par stundu agrāk. Kolēģiem pareizi.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-010", "pieteikums": "Darba telefons vairs neuzlādējas, šobrīd 3%. Esmu dežurējošais inženieris, un man jābūt sazvanāmam visu nakti.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-011", "pieteikums": "Outlook ielāde iestrēgst pie 'Processing...' jau stundu. Restartēju, nepalīdz. Visi mani pasūtījumi nāk e-pastā.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-012", "pieteikums": "Sveiki, lūdzu piešķirt man lasīšanas tiesības uz koplietoto pastkasti pasutijumi@uznemums.lv, jo no nākamā mēneša aizvietošu kolēģi atvaļinājuma laikā.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-013", "pieteikums": "Galddators rāda zilo ekrānu ar 'INACCESSIBLE_BOOT_DEVICE' un restartējas pa riņķi. Nevaru tikt līdz Windows.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-014", "pieteikums": "VPN ik pa stundai atslēdzas un jāpieslēdzas no jauna. Strādāt var, bet sapulcēs izmet ārā.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-015", "pieteikums": "Pēc šīs nakts atjauninājuma visiem darbiniekiem Teams, Word un Excel neatveras – izlec kļūda 'Something went wrong [1001]'. Visā uzņēmumā neviens nevar normāli strādāt.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "tr-016", "pieteikums": "Vai no mājām drīkstu izmantot savu personīgo maršrutētāju ar VPN, vai ir kādas prasības?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-017", "pieteikums": "Mūsu nodaļai vajadzētu kopīgu kalendāru 'Atvaļinājumi', lai visi var redzēt un pievienot.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-018", "pieteikums": "Daļa e-pastu no iekšējā portāla (paziņojumi par apstiprināšanu) nonāk mēstulēs. Tos var atrast, bet viegli palaist garām.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-019", "pieteikums": "Wi-Fi sapulču telpā 'Gauja' ļoti vājš, video zvani raustās. Pārējā birojā normāli.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-020", "pieteikums": "VPN pieslēdzas, bet pēc 30 sekundēm atslēdzas ar kļūdu 809. Mēģināju 10 reizes. Šodien jāstrādā ar klientu datubāzi.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-021", "pieteikums": "Rīgas birojā visiem ļoti lēns internets, un daudzi savienojumi beidzas ar timeout – CRM, e-pasts, Teams. Neviens nevar normāli strādāt, klienti gaida rindā.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "tr-022", "pieteikums": "Mana konta pēdējo pieteikšanos sarakstā ir ieraksts no Nīderlandes vakar naktī. Es tur nebiju. Parole nav mainīta, un MFA neprasīja.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-023", "pieteikums": "Strādāju no mājām, un man beidzās parole. VPN neļauj pieslēgties ar veco, bet jauno nevaru iestatīt, jo tas jādara biroja tīklā. Apburtais loks, nevaru strādāt.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-024", "pieteikums": "Aizmirsu paroli pēc atvaļinājuma 🙈 paroles atjaunošanas lapa sūta kodu uz veco telefona numuru, kura man vairs nav. Nevaru ne epastu, ne neko.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-025", "pieteikums": "Alga24 atskaišu sadaļā PDF eksports veido tukšu failu. Excel eksports strādā, tāpēc pagaidām lietoju to.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-026", "pieteikums": "Printeris pie manas istabas drukā ar svītrām un blāvi. Var izdrukāt citā stāvā, bet tas ir tālu.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-027", "pieteikums": "jautajums - cik bieži jamaina parole? man tikko paradijas pazinojums ka pec 14 dienam beigsies", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-028", "pieteikums": "Skeneris skenē tikai pa vienai lapai, automātiskais padevējs ievelk vairākas uzreiz un iestrēgst. Pa vienai var, bet man jānoskenē 200 lapas.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-029", "pieteikums": "Ko es nosūtu, tas paliek mapē 'Izsūtne' un neaiziet. Kopš rīta tur ir 15 neaizgājuši e-pasti klientiem.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-030", "pieteikums": "Iekšējā portāla lapa no mājām caur VPN atveras ļoti lēni (1–2 min), birojā ātri.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-031", "pieteikums": "Gribētu instalēt Zoom, jo viens no mūsu partneriem izmanto tikai to.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-032", "pieteikums": "Tastatūrai nestrādā burts 'ē' un vēl dažas garumzīmes – nospiežot neko nedara. Pagaidām lietoju ekrāna tastatūru.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-033", "pieteikums": "Vai var nopirkt dokstaciju mājām, lai attālinātajās dienās varētu pieslēgt divus monitorus?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-034", "pieteikums": "Kopš paroles maiņas Outlook telefonā katru stundu prasa jauno paroli, lai gan esmu to ievadījusi. Datorā viss strādā.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-035", "pieteikums": "Vajadzētu otru monitoru, jo strādāju ar lielām tabulām. Vadītājs apstiprināja.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-036", "pieteikums": "DVS sistēmā dokumenta priekšskatījums ielādējas ļoti ilgi (1–2 min). Var lejupielādēt un atvērt datorā.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-037", "pieteikums": "Rīt no rīta praktikants sāk darbu uz 2 mēnešiem – vajag vismaz pagaidu kontu un kādu klēpjdatoru.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-038", "pieteikums": "Daži e-pasti no piegādātāja @piegade.lv nonāk mēstuļu mapē, lai gan tie ir svarīgi. Atradu tos nejauši.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-039", "pieteikums": "Kāds ir viesu Wi-Fi tīkla nosaukums Valmieras birojā? Rīt tur būšu pirmo reizi.", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-040", "pieteikums": "Lūdzu izveidot dalīšanas sarakstu 'projekts-ziema@uznemums.lv' ar 6 dalībniekiem (saraksts pielikumā).", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-041", "pieteikums": "Visā Liepājas birojā nav interneta kopš 10:15 – ne vadu, ne Wi-Fi. Strādā ap 40 cilvēku, nevaram piekļūt nevienai sistēmai.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "tr-042", "pieteikums": "Kolēģe pārgāja uz citu nodaļu, un viņai joprojām ir piekļuve mūsu nodaļas mapēm ar personāla dokumentiem. Lūdzu noņemt. Viņas vārds Ilze Kalēja.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-043", "pieteikums": "Mūsu mājaslapā kāds nomainījis sākumlapu – tur tagad ir uzraksts svešā valodā un attēls. Klienti jau raksta sociālajos tīklos.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-044", "pieteikums": "Lūdzu izsniegt man darba mobilo telefonu, jo no nākamā mēneša jaunajā amatā būs daudz izbraukumu.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-045", "pieteikums": "Datora ventilators ik pa laikam skaļi rūc. Darbu tas netraucē, gribēju, lai kāds paskatās, kad būs laiks.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-046", "pieteikums": "Pēc nakts atjauninājuma neviens no 2. stāva (juridiskā un finanšu nodaļa, ~40 cilvēku) nevar ielogoties datoros – parādās 'We can't sign you in to your account'. Mēs vispār nevaram sākt darbu.", "kategorija": "piekļuve", "prioritāte": "P1"}
+{"id": "tr-047", "pieteikums": "Ražošanas plānošanas sistēma visās trīs maiņās rāda 'License expired' un neļauj atvērt plānus. Rūpnīcas līnija stāv.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "tr-048", "pieteikums": "Vai varētu saņemt austiņas ar mikrofonu Teams zvaniem? Pašreizējās ir no telefona, un kolēģi slikti dzird.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-049", "pieteikums": "Kāda ir procedūra, lai iegūtu Power BI licenci? Gribētu iemācīties veidot pārskatus.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-050", "pieteikums": "Vai ir iespējams nomainīt manu lietotājvārdu? Pēc laulībām mainījās uzvārds – tagad esmu Liepiņa, nevis Kalniņa. Nav steidzami.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-051", "pieteikums": "Labdien, man jāsagatavo atskaite līdz 12:00, bet sistēma Konts saka 'Jums nav tiesību skatīt šo pārskatu'. Vakar viss bija. Bez tā nevaru pabeigt darbu.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-052", "pieteikums": "Word ik pa laikam uzkaras uz 10–20 sekundēm, kad rakstu garus dokumentus. Pēc tam turpina strādāt.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-053", "pieteikums": "Mana vienīgā darba ierīce ir planšete noliktavā, un tā vairs neuzlādējas – lādētājs uzsilst, bet procenti nekāpj, palikuši 5%. Bez tās nevaru skenēt preces.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-054", "pieteikums": "Teams video zvanos no mājām attēls raustās, bet audio ok. Mājas internets citām lietām ir ātrs. Varbūt VPN dēļ?", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-055", "pieteikums": "Saņēmu aizdomīgu e-pastu no 'DHL' par paku ar pielikumu 'invoice.zip'. Neko neatvēru, pārsūtu jums pārbaudei.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-056", "pieteikums": "Pamanīju, ka printera atmiņā saglabājas visu skenēto dokumentu kopijas, ko var apskatīt jebkurš. Tur ir arī personāla dokumenti.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-057", "pieteikums": "Faili no kopīgās mapes birojā atveras ļoti lēni – 1 MB Word fails atveras minūti. Datorā saglabāti atveras ātri.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-058", "pieteikums": "Nodaļas tīkla printeris un tīkla disks nav pieejami tikai no mana datora, citiem viss strādā. Dators raksta 'Unidentified network'. Kabelis ir.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-059", "pieteikums": "Klientu sapulcei ceturtdien vajag pārnēsājamu projektoru un HDMI adapteri uz USB-C. Vai var izsniegt?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-060", "pieteikums": "Kases sistēma visos 4 filiāles termināļos uzkārās pēc šīrīta atjauninājuma, nevaram pieņemt klientu maksājumus. Pie kasēm rindas.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "tr-061", "pieteikums": "Kopš 8:30 neviens no klientu apkalpošanas nodaļas (22 cilvēki) nevar ielogoties CRM sistēmā – raksta 'Invalid credentials', lai gan paroles nav mainītas. Klienti zvana, mēs neko nevaram apskatīt!", "kategorija": "piekļuve", "prioritāte": "P1"}
+{"id": "tr-062", "pieteikums": "Nākammēnes dodos 2 nedēļu komandējumā uz Vāciju – vai vajag kaut ko iestatīt datorā vai telefonā (viesabonēšana, VPN)?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-063", "pieteikums": "Visai pārdošanas nodaļai (15 cilvēki) Outlook kopš 9:00 rāda 'Disconnected', nevar ne sūtīt, ne saņemt. Šodien termiņš piedāvājumu iesniegšanai iepirkumā!", "kategorija": "e-pasts", "prioritāte": "P1"}
+{"id": "tr-064", "pieteikums": "Excel makross, kas katru mēnesi veido atskaiti, pēc Office atjauninājuma rāda 'Compile error'. Atskaite jāiesniedz mēneša beigās, līdz tam vēl 2 nedēļas.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-065", "pieteikums": "Sveiki, pie datora ieslēgšanas prasa ievadīt BitLocker atkopšanas atslēgu, kuras man nav. Bez tās dators neielādējas.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-066", "pieteikums": "Monitorā parādījusies vertikāla zaļa līnija pa vidu. Strādāt var, bet traucē, īpaši tabulās.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-067", "pieteikums": "Personāla sistēmā nevaru apskatīt savas komandas atvaļinājumu pieteikumus, kopš mani iecēla par komandas vadītāju. Pagaidām lūdzu iepriekšējo vadītāju.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-068", "pieteikums": "Antivīruss rāda 'Trojan:Win32/Emotet' – atrasts, bet nav izdzēsts, un dators pats sūta e-pastus maniem kontaktiem! Kolēģi zvana, ka saņēmuši dīvainus e-pastus no manis.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-069", "pieteikums": "Apmeklētāju rindas termināļi visās 5 klientu apkalpošanas zālēs vienlaicīgi izslēdzās un vairs neieslēdzas. Klienti nevar saņemt rindas numurus, zālēs pūlis.", "kategorija": "aparatūra", "prioritāte": "P1"}
+{"id": "tr-070", "pieteikums": "Viesis atstāja USB zibatmiņu sapulču telpā. Nevienam datoram to neesmu pieslēdzis. Kur nodot?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "tr-071", "pieteikums": "Lūdzu pievienot manu jauno darba telefonu uzņēmuma mobilo ierīču pārvaldībai (Intune), lai varētu lietot Outlook.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-072", "pieteikums": "Atgriezos no bērna kopšanas atvaļinājuma, un mans konts ir deaktivizēts. Šodien pirmā darba diena, nevaru ielogoties nevienā sistēmā.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-073", "pieteikums": "E-pasta paraksta logo ārējiem adresātiem pienāk kā pielikums 'image001.png'. Iekšēji izskatās normāli.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-074", "pieteikums": "Galda telefona aparāts – dzirdu otru pusi, bet mani dzird ļoti klusi. Zvanu no mobilā, bet klienti zvana uz galda numuru.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-075", "pieteikums": "Saņēmu SMS kodu MFA apstiprināšanai, lai gan pati neielogojos. Pēc minūtes vēl vienu. Un tagad e-pastā redzu, ka mana parole ir nomainīta – to es nedarīju!", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-076", "pieteikums": "Saņēmu e-pastu 'jūsu paroles termiņš beidzas' ar saiti uz lapu, kas izskatās pēc mūsu ielogošanās lapas, bet adrese ir uznemums-login.co. Neko neievadīju.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-077", "pieteikums": "Mana pastkaste ir pilna (100%), Outlook neļauj nosūtīt nevienu e-pastu. Izdzēsu daudz, bet joprojām pilna. Šodien jāatbild klientiem.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-078", "pieteikums": "Darbiniece pa telefonu 'IT atbalstam' iedeva savu paroli un MFA kodu. Tikai tagad saprata, ka zvanītājs nebija no mums. Tas bija pirms 10 minūtēm.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-079", "pieteikums": "Uz klēpjdatora korpusa nodilusi uzlīme ar inventāra numuru – vai vajag jaunu?", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-080", "pieteikums": "Kopš vakardienas daži kolēģi saka, ka mani e-pasti viņiem pienāk divreiz.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-081", "pieteikums": "Pēc 3 dienām, pirmdien, pie mums sāk strādāt jauna grāmatvedības speciāliste Anna Bērziņa. Vajag datoru, e-pastu, piekļuvi sistēmai Konts un tīkla diskam.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-082", "pieteikums": "Monitora statīvs ir salūzis – ekrāns pats lēnām noslīd uz leju. Esmu palicis grāmatu apakšā, tā ka nav steidzami.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-083", "pieteikums": "Atvēru pielikumu 'Rēķins_12.docm' un ieslēdzu makrosus, pēc tam dators sāka lēni strādāt un antivīruss rāda 3 brīdinājumus. Arī kolēģis, kuram pārsūtīju, to atvēra.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-084", "pieteikums": "Teams zvanos pēdējās dienās rāda 'Your network quality may affect call quality', video sastingst. Pārējais internets šķiet ok.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-085", "pieteikums": "Telefonā nāk daudz MFA pieprasījumu, ko neesmu pieprasījis – noraidīju visus, ap 10. Parole, cik zinu, nav mainīta.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-086", "pieteikums": "Pie jaunā galda klēpjdators pieslēdzas Wi-Fi tīklam 'Viesi', nevis 'Uznemums', un tāpēc neatveras tīkla disks. Ar VPN var tikt iekšā.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-087", "pieteikums": "Teams zvanos mani nedzird, lai gan mikrofons Windows iestatījumos un citās programmās strādā. Pagaidām zvanu caur telefonu.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-088", "pieteikums": "Dokumentu vadības sistēma DVS nav pieejama nevienam birojā – rāda 'Service Unavailable 503'. Juridiskajai nodaļai šodien jāiesniedz dokumenti tiesā.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "tr-089", "pieteikums": "Darba telefona ekrāna aizsargstikls saplaisājis, pats ekrāns vesels. Var nomainīt kādreiz?", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-090", "pieteikums": "Pārlūkā sāka parādīties dīvaini reklāmu logi un jauna rīkjosla, ko neinstalēju. Antivīruss neko neatrod.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-091", "pieteikums": "Kad būs pieejama jaunā CRM versija, par kuru runāja kopsapulcē?", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "tr-092", "pieteikums": "Vai var palielināt manas pastkastes izmēru? Pagaidām 85% pilna, bet drīz būs pilna.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-093", "pieteikums": "Mūsu nodaļā (5 cilvēki) Wi-Fi pazūd ik pa 5 minūtēm, nav iespējams strādāt ar sistēmām, kurām vajag pastāvīgu savienojumu. Vadu internets ir tikai vienai vietai.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-094", "pieteikums": "Bezvadu pele un tastatūra ik pa laikam uz sekundi pazūd. Nomainīju baterijas, nepalīdzēja.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-095", "pieteikums": "Pēc vakardienas Windows atjauninājuma neviena programma neatveras – klikšķinu uz Word, Excel, Teams, nekas nenotiek. Restartēju jau 3 reizes.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-096", "pieteikums": "Outlook pazudusi poga 'Teams meeting', tāpēc ielūgumos nav Teams saites. Saiti var iekopēt ar roku.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-097", "pieteikums": "Sapulču ielūgumi, ko sūtu ārējiem partneriem, viņiem pienāk kā tukšs e-pasts ar .ics pielikumu, nevis kā ielūgums. Iekšēji viss ok.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-098", "pieteikums": "OneDrive nesinhronizē – ikonai sarkans krustiņš, raksta 'sync pending'. Faili lokāli ir, tikai neaiziet mākonī.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-099", "pieteikums": "Excel pēc atjauninājuma formulās komatu vietā prasa punktu kā decimālatdalītāju. Var strādāt, bet visas vecās formulas jāpārbauda.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-100", "pieteikums": "Atradu savā pastkastē pāradresācijas kārtulu uz nezināmu Gmail adresi, ko neveidoju. Pārējais izskatās normāli.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-101", "pieteikums": "nomainīju telefonu un tagad authenticator lietotnes vairs nav, MFA kodu nevaru saņemt. nevaru ielogoties ne epastā ne teamos. ko darīt?", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-102", "pieteikums": "Parole beidzās šorīt un sistēma prasa nomainīt, bet jauno paroli nepieņem – raksta 'does not meet complexity requirements', lai gan ir 14 simboli ar cipariem un lielajiem burtiem. Esmu iestrēdzis login ekrānā.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-103", "pieteikums": "Lūdzu, vai varu dabūt jaunu peli? Esošajai ritenītis sāk iestrēgt. Nav steidzami.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-104", "pieteikums": "Uzgāzu kafiju uz klēpjdatora, tas izslēdzās un vairs neieslēdzas. Ko darīt? Man nav cita datora.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-105", "pieteikums": "Gribētu, lai manā kabinetā ierīko vēl vienu tīkla rozeti printerim. Nav steidzami.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-106", "pieteikums": "Printeris pie reģistratūras ik pa laikam saburza papīru, apmēram katru desmito lapu. Drukāt var, tikai jāpārbauda.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-107", "pieteikums": "Mans klēpjdators birojā ik pa laikam pārslēdzas uz viesu Wi-Fi, un tad tīkla disks pazūd. Pārslēdzot atpakaļ, strādā.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-108", "pieteikums": "Otrā stāva kafejnīcas zonā Wi-Fi vispār neķer. Tur bieži notiek neformālas sapulces, bet var aiziet uz telpām.", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-109", "pieteikums": "Mūsu nodaļai no nākamās nedēļas vajag jaunu koplietoto mapi 'Iepirkumi 2027' ar tiesībām 5 cilvēkiem.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-110", "pieteikums": "Jaunais grāmatvedis ir birojā jau no rīta, bet viņam vēl nav konta – nevar pat ielogoties datorā. Vadītāja pieteikumu nosūtīja vakar vakarā.", "kategorija": "pieprasījums", "prioritāte": "P2"}
+{"id": "tr-111", "pieteikums": "Kāds no nezināma numura WhatsApp raksta, uzdodoties par mūsu direktoru, un lūdz 'nelielu pakalpojumu'. Neatbildēju.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-112", "pieteikums": "Pēc pārcelšanās uz jauno datoru nav uzinstalēta CAD programma, ar kuru zīmēju rasējumus, un šodien jānodod rasējums klientam.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-113", "pieteikums": "Ceturtdien jāpārvieto 5 darba vietas uz jauno kabinetu – datori, telefoni, monitori.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-114", "pieteikums": "Dators ir tik lēns, ka nevar strādāt – e-pasta atvēršana aizņem 5 minūtes, uzdevumu pārvaldniekā redzu, ka 'SearchIndexer' aizņem 100% CPU.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-115", "pieteikums": "Klēpjdatora baterija izlādējas 40 minūtēs, agrāk turēja 5 stundas. Strādāju pie lādētāja, bet rīt jābrauc uz semināru.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-116", "pieteikums": "Teams paziņojumi neparādās, kad kāds raksta čatā – ziņas redzu tikai tad, ja atveru Teams logu.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-117", "pieteikums": "Datora cietais disks klikšķ, Windows ielāde ilgst 20 minūtes, pēc tam viss uzkaras. Svarīgi faili ir uz darbvirsmas!", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-118", "pieteikums": "PDF failiem, ko lejupielādēju no mūsu sistēmas, Chrome nosaukumā ā un ē vietā liek jautājuma zīmes. Faili atveras, tikai nosaukumi bojāti.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-119", "pieteikums": "3. stāvā nestrādā neviens printeris un arī skeneris – displejā 'Error 79'. Visam stāvam (ap 30 cilvēku) šodien jānosūta līgumi parakstīšanai līdz 15:00.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "tr-120", "pieteikums": "Vai Teams var nomainīt valodu uz latviešu? Kaut kā pārslēdzās uz angļu, un nevaru atrast, kur maina.", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "tr-121", "pieteikums": "Nejauši nosūtīju e-pastu ar klientu personas datiem (vārdi, personas kodi, ~200 ieraksti) nepareizam adresātam ārpus uzņēmuma. Vai var atsaukt? Ko darīt saskaņā ar GDPR?", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-122", "pieteikums": "Nozagta mašīna, kurā bija darba klēpjdators (šifrēts) un biroja piekļuves karte.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-123", "pieteikums": "Grāmatvedības sistēma Konts nestrādā visai finanšu nodaļai – pēc ielogošanās balta lapa. Šodien algu izmaksas diena, maksājumu fails bankai jāsūta līdz 14:00!!!", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "tr-124", "pieteikums": "Word automātiski maina 'ā' uz 'a' un citas garumzīmes, kad rakstu ātri – laikam automātiskās labošanas iestatījumi. Var izlabot ar roku.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-125", "pieteikums": "Vēlos pieteikties apmācībām par Excel padziļinātām funkcijām. Vai IT tādas organizē?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-126", "pieteikums": "Lūdzu uzinstalēt man Notepad++ – vajag rediģēt konfigurācijas failus.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-127", "pieteikums": "Vai darba telefonā drīkst instalēt personīgās lietotnes, piemēram, bankas lietotni?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "tr-128", "pieteikums": "Otrais monitors periodiski nodziest uz pāris sekundēm un tad atkal ieslēdzas. Ar vienu monitoru var strādāt, bet neērti.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-129", "pieteikums": "Dokstacijai viens no četriem USB portiem klabošs un neturas. Pārējie strādā.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-130", "pieteikums": "Kā Outlook iestatīt automātisko atbildi par atvaļinājumu? Nākamnedēļ dodos prom.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-131", "pieteikums": "Atstāju darba klēpjdatoru taksometrā, kur tas tagad ir, nezinu. Neesmu pārliecināts, vai disks ir šifrēts. Tajā ir projektu dokumenti.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-132", "pieteikums": "Kopš rīta neviens mūsu uzņēmumā nesaņem e-pastus no ārpuses – klienti zvana un saka, ka viņu vēstules atgriežas ar 'Mailbox unavailable'. Iekšējie e-pasti iet.", "kategorija": "e-pasts", "prioritāte": "P1"}
+{"id": "tr-133", "pieteikums": "Mājās internets ir, bet uzņēmuma klēpjdators neredz nevienu Wi-Fi tīklu – Wi-Fi ikona pazudusi pavisam. Strādāju attālināti, bez interneta nevaru.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-134", "pieteikums": "Vai var iegādāties licenci programmai Grammarly, lai labāk rakstītu angliski?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-135", "pieteikums": "Outlook meklēšana neatrod e-pastus, kas vecāki par mēnesi, lai gan tie ir mapē. Ritinot var atrast.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-136", "pieteikums": "Lūdzu pievienot mani Teams grupai 'Projektu vadība 2027', vadītājs teica, ka man tur jābūt.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-137", "pieteikums": "Serveru telpā pīkst UPS un mirgo sarkana lampiņa, telpā ļoti karsts – kondicionieris nestrādā. Termometrs rāda 38 grādus.", "kategorija": "aparatūra", "prioritāte": "P1"}
+{"id": "tr-138", "pieteikums": "Lūdzu uzinstalēt GIMP attēlu rediģēšanai.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-139", "pieteikums": "Vadītājs apstiprināja man klēpjdatoru, jo no nākamās nedēļas pāreju uz attālināto darbu. Pašlaik man ir tikai galddators birojā.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-140", "pieteikums": "Paraksts e-pastos pazudis pēc pārinstalēšanas, un logo vairs nerādās. Nav kritiski, bet klientiem izskatās neprofesionāli.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-141", "pieteikums": "Biroja durvju piekļuves karte pazudusi kopš vakardienas. Ar to var ieiet arī serveru telpā.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-142", "pieteikums": "Outlook datorā jaunie e-pasti parādās ar 20–30 minūšu nokavēšanos, telefonā tie ir uzreiz.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-143", "pieteikums": "Rīt 8:00 sākas konference, kurā uzstājas mūsu direktors, un viņam steidzami vajag rezerves klēpjdatoru ar PowerPoint – viņa dators ir remontā.", "kategorija": "pieprasījums", "prioritāte": "P2"}
+{"id": "tr-144", "pieteikums": "CRM sistēmā nevaru saglabāt nevienu klienta ierakstu – spiežot 'Saglabāt', izlec kļūda 'Object reference not set'. Visu dienu ievadu datus, tagad viss stāv. Kolēģiem strādā.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-145", "pieteikums": "Mans Outlook kalendārs ir tukšs – visas sapulces pazudušas, arī telefonā! Pēc 30 min ir sapulce ar valdi, un nezinu, kurā telpā un ar ko.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-146", "pieteikums": "Antivīruss bloķējis 'PUA:Win32' failu lejupielāžu mapē. Fails bija no piegādātāja e-pasta. Vai vajag kaut ko darīt?", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-147", "pieteikums": "No 1. decembra pievienosies jauns projektu vadītājs. Lūdzu sagatavot klēpjdatoru un kontus (dati pielikumā).", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-148", "pieteikums": "Kā Outlook pievienot komandas pastkasti, uz kuru man jau ir tiesības? Gribu to redzēt sānā kā mapi.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-149", "pieteikums": "Vairāki cilvēki mūsu nodaļā saņēma e-pastus 'no direktora' ar lūgumu steidzami nopirkt dāvanu kartes. Neviens neatsaucās, bet varbūt vajag brīdināt visus?", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-150", "pieteikums": "Kā atjaunot paroli pašam, ja nākotnē to aizmirstu? Dzirdēju, ka ir kāda pašapkalpošanās lapa.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-151", "pieteikums": "Koplietotajā kalendārā 'Sapulču telpas' nevaru rezervēt telpu – poga pelēka. Var palūgt kolēģi, viņam strādā.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-152", "pieteikums": "Nesaņemu e-pastus no klienta @klients.lv, viņam atgriežas ar 'rejected by recipient policy'. Šodien ar viņiem slēdzam līgumu.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-153", "pieteikums": "Vai pēc uzvārda maiņas var izveidot jaunu e-pasta adresi, saglabājot arī veco, lai klienti var turpināt rakstīt?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-154", "pieteikums": "Kādu laiku atpakaļ VPN klients piedāvāja atjauninājumu. Vai to vajag instalēt pašam, vai IT to izdarīs?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-155", "pieteikums": "Koplietotajā kalendārā 'Projektu termiņi' redzu tikai brīvs/aizņemts, nevis sapulču nosaukumus. Kolēģi redz pilnu informāciju.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-156", "pieteikums": "Biroja Wi-Fi ir pazudis visās telpās, un vadu tīkls strādā tikai 2. stāvā. Lielākā daļa strādā ar klēpjdatoriem bez kabeļa – ~70 cilvēku nevar strādāt.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "tr-157", "pieteikums": "Vai uzņēmuma klēpjdatoru var pieslēgt pie mobilā telefona tīklāja (hotspot), kad esmu ceļā?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-158", "pieteikums": "Tīkla diski P: un S: nav pieejami nevienam mūsu nodaļā, raksta 'network path not found'. Internets ir. Vajag steidzami – visi dokumenti tur.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "tr-159", "pieteikums": "Manā darba vietā nestrādā tīkla rozete – kabelis ielikts, bet dators raksta 'Network cable unplugged'. Kolēģiem blakus strādā, un Wi-Fi manam galddatoram nav.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-160", "pieteikums": "Sistēma Alga24 katru reizi pēc 10 minūtēm mani izlogo un jāievada parole no jauna. Strādāt var, bet ļoti kaitina.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-161", "pieteikums": "Grāmatvedības sistēmas klients neatveras pēc paroles ievadīšanas – logs vienkārši pazūd. Kolēģiem strādā. Mēneša slēgšana šodien.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-162", "pieteikums": "Kā Outlook iestatīt kārtulu, lai e-pasti no rekini@ automātiski iet uz atsevišķu mapi?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "tr-163", "pieteikums": "Dokstacija vairs nedod signālu monitoriem, strādāju tikai uz klēpjdatora ekrāna. Var strādāt, bet ar lielajām tabulām ļoti neērti.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-164", "pieteikums": "Zvanos caur datora telefona lietotni bieži ir atbalss un pauzes. Ar mobilo zvanīt var.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-165", "pieteikums": "Kolēģis Pēteris Lācis piektdien aiziet no uzņēmuma. Lūdzu bloķēt viņa kontus pēc 17:00 un pārsūtīt viņa e-pastus man.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-166", "pieteikums": "Pēc restarta neatveras Teams – rāda baltu logu un uzreiz aizveras. Pārinstalēju, nepalīdz. Visas sapulces un čats ir Teams, bez tā strādāt nevaru.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-167", "pieteikums": "Visām nodaļām kopš 11:00 e-pasti tiek piegādāti ar 2–3 stundu nokavēšanos, arī iekšējie. Klienti ziņo, ka atbildes nesaņem, bet šodien beidzas akcija.", "kategorija": "e-pasts", "prioritāte": "P1"}
+{"id": "tr-168", "pieteikums": "Nākamnedēļ otrdien pie mums ierodas 3 studenti praksē – vajag pagaidu kontus un datorus. Vai paspēsiet?", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "tr-169", "pieteikums": "Ielogojoties portālā, katru reizi prasa MFA kodu, lai gan esmu atzīmējis 'Remember me for 30 days'. Strādāt var, bet ļoti apnicīgi.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-170", "pieteikums": "Vai Teams var iestatīt tumšo režīmu? Neatradu iestatījumos.", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "tr-171", "pieteikums": "nevaru ielogoties sistēmā Konts, raksta ka parole nepareiza, bet windowsā ar to pašu paroli tiku iekšā. šodien jāsagatavo maksājumi", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-172", "pieteikums": "Saņēmu Teams ziņu no nepazīstama ārēja konta ar saiti uz 'atjaunināto darba grafiku'. Neatvēru.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-173", "pieteikums": "Lūdzu izveidot jaunu Teams komandu 'Klientu projekts Austrija' ar 8 dalībniekiem.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-174", "pieteikums": "Vai biroja viesu Wi-Fi parole ir mainīta? Rīt būs ārējie partneri, gribētu iepriekš zināt.", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "tr-175", "pieteikums": "VPN nekonektējas no mājām – raksta 'The remote connection was not made because the attempted VPN tunnels failed'. Strādāju attālināti, bez VPN neko nevaru.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-176", "pieteikums": "Chrome paziņo, ka pieejams atjauninājums. Vai drīkstu to uzinstalēt pats?", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "tr-177", "pieteikums": "Adobe Acrobat ik pa laikam parāda paziņojumu, ka licence beigsies pēc 30 dienām. Vai kāds to atjaunos?", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "tr-178", "pieteikums": "Esmu komandējumā Tallinā, viesnīcas Wi-Fi strādā, bet VPN klients rāda 'Certificate error' un nelaiž. Rīt prezentācija klientam ar datiem no iekšējās sistēmas.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-179", "pieteikums": "Klēpjdatora USB-C ports lādē tikai tad, ja vadu tur noteiktā leņķī. Ar otru portu var lādēt.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "tr-180", "pieteikums": "Adobe Acrobat Pro pieprasa licenci un neļauj atvērt nevienu PDF, bet visi mani darba dokumenti ir PDF līgumi. Vakar viss strādāja.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-181", "pieteikums": "Ievadīju darba e-pastu un paroli konferences reģistrācijas lapā, un tagad šaubos, vai lapa bija īsta. Nekas dīvains vēl nav noticis.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-182", "pieteikums": "15. decembrī pārcelsimies no 2. uz 4. stāvu (12 darba vietas). Lūdzu ieplānot datoru un telefonu pārvietošanu.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-183", "pieteikums": "Saņēmu e-pastu ar QR kodu 'apstipriniet MFA no jauna'. Neskenēju. Pārsūtu jums.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "tr-184", "pieteikums": "Nevaru atvērt tīkla mapi Projekti/2026, raksta 'Access denied'. Pārējās mapes atveras normāli, vakar vēl varēju. Šodien varu strādāt ar citiem projektiem, bet līdz piektdienai vajadzētu.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-185", "pieteikums": "Vakaros pēc 18:00 VPN kļūst ļoti lēns. Dienā viss ok.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "tr-186", "pieteikums": "Nevaru pieslēgties Windows ar PIN kodu, tikai ar paroli. Raksta 'Something went wrong and your PIN isn't available'.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "tr-187", "pieteikums": "Teams ekrāna kopīgošana skatītājiem rāda melnu ekrānu. Kopīgot vienu logu var, visu ekrānu ne.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-188", "pieteikums": "Lūdzu noņemt manas tiesības uz veco projektu mapi 'Projekts Dzintars', projekts beidzies un tur vairs nestrādāju.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-189", "pieteikums": "Jaunais darbinieks Mārtiņš sāka strādāt vakar, kontu izveidoja, bet viņš nevar ielogoties – raksta 'Your account has been disabled'.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-190", "pieteikums": "Darba telefons nozagts kafejnīcā. Tajā ir e-pasts un Teams, ekrāns bloķēts ar PIN.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-191", "pieteikums": "Labdien! Mans konts ir bloķēts pēc tam, kad vairākas reizes ievadīju nepareizu paroli. Nevaru ielogoties datorā, līdz ar to nevaru sākt darbu. Lūdzu atbloķēt. Jānis Ozols, grāmatvedība", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "tr-192", "pieteikums": "Excel aizveras katru reizi, kad atveru failu 'Budzets_2027.xlsx'. Citi faili atveras normāli. Kolēģei tas pats fails atveras.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "tr-193", "pieteikums": "Laboratorijā (4 darba vietas) nestrādā tīkls, kopš elektriķi strādāja koridorā. Iekārtas nevar nosūtīt rezultātus uz sistēmu.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "tr-194", "pieteikums": "Saņēmu e-pastu it kā no IT ar lūgumu atjaunot paroli, uzspiedu saiti un ievadīju savu lietotājvārdu un paroli. Tagad saprotu, ka adrese bija dīvaina. Ko darīt?!", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "tr-195", "pieteikums": "Vai ir iespējams saņemt ergonomisku tastatūru? Pēdējā laikā sāp plaukstas locītavas.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "tr-196", "pieteikums": "Outlook neatveras – 'Cannot start Microsoft Outlook. Cannot open the Outlook window'. Web versijā varu ielogoties, bet tur nav manu arhīva mapju.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-197", "pieteikums": "Šodien pēkšņi sāka strādāt jauns darbinieks (vadītājs aizmirsa paziņot), viņš sēž bez datora un kontiem. Vai var kaut ko izdarīt vēl šodien?", "kategorija": "pieprasījums", "prioritāte": "P2"}
+{"id": "tr-198", "pieteikums": "Kolēģe pēc atvaļinājuma nevar atvērt savu pastkasti – Outlook raksta, ka pastkaste nav atrasta. Viņai šodien jāatbild uz sūdzībām.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-199", "pieteikums": "Pārsūtot e-pastu, pielikumiem ar latviešu burtiem nosaukumā sabojājas nosaukumi.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-200", "pieteikums": "Neviens no mūsu 12 veikaliem nevar pieslēgties centrālajai noliktavas datubāzei – kases strādā bezsaistē, atlikumus neredzam un pasūtījumus nevar nosūtīt.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "tr-201", "pieteikums": "Outlook mapē 'Izdzēstie' nav e-pastu, kas vecāki par 30 dienām, lai gan neko neiztīrīju. Man vajadzētu vienu veco vēstuli.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-202", "pieteikums": "Vai darba datorā drīkst pieslēgt savu personīgo USB zibatmiņu, lai pārnestu prezentāciju?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "tr-203", "pieteikums": "Pazaudēju darba klēpjdatoru vilcienā Rīga–Jelgava. Disks ir šifrēts ar BitLocker, cik zinu. Ko man darīt?", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "tr-204", "pieteikums": "Peles kabelis sāk plīst pie savienojuma, pagaidām strādā. Kad būs iespēja, lūdzu nomainīt.", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "tr-205", "pieteikums": "Vai var iestatīt, lai parole nebūtu jāmaina ik pēc 90 dienām? Katru reizi to aizmirstu.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "tr-206", "pieteikums": "Kolēģis pielīmējis paroli uz monitora lapiņā. Negribu viņu nodot, bet tas laikam nav droši. Ko darīt?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "tr-207", "pieteikums": "Grāmatvedes pastkaste kopš vakardienas nesaņem e-pastus, pārējiem viss strādā. Viņai šodien jāsaņem rēķini no 30 piegādātājiem.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "tr-208", "pieteikums": "Nevaru nosūtīt e-pastus ar pielikumiem, kas lielāki par 2 MB – atgriežas ar 'message size exceeds limit'. Klientam jānosūta līgums 8 MB.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "tr-209", "pieteikums": "Datorā neatveras neviena pārlūkprogramma – Edge un Chrome uzreiz aizveras. Visas mūsu sistēmas ir pārlūkā.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "tr-210", "pieteikums": "Klēpjdators vairs neieslēdzas. Vakar strādāja, šorīt nospiežu pogu – nekas, pat lampiņa nedeg. Lādētājs pieslēgts. Pēc stundas sapulce ar klientu, visi materiāli datorā.", "kategorija": "aparatūra", "prioritāte": "P2"}

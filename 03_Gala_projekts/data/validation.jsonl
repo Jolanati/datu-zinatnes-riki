@@ -1,0 +1,30 @@
+{"id": "va-001", "pieteikums": "Kopš rīta manam datoram IP adrese sākas ar 169.254, un nekur nevaru tikt – ne internetā, ne iekšējās sistēmās. Kolēģiem strādā.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "va-002", "pieteikums": "Klientu pieteikumu portāls (ārējais, klientiem) jau 40 minūtes visiem rāda kļūdu 500 – klienti nevar iesniegt pieteikumus un zvana uz zvanu centru.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "va-003", "pieteikums": "Skenerim pazudušas krāsas – visi skenētie dokumenti melnbalti, lai gan iestatīts 'krāsa'. Lielākajai daļai dokumentu melnbalti der.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "va-004", "pieteikums": "Atverot Power BI pārskatu 'Pārdošana', raksta 'You don't have permission to view this report'. Vadītājs teica, ka man jābūt piekļuvei. Pārskatu saņemu arī PDF e-pastā katru pirmdienu.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "va-005", "pieteikums": "Lūdzu uzinstalēt man Python un VS Code datu analīzei.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "va-006", "pieteikums": "Datora ekrāns ik pa laikam uz sekundi nomirgo melns, īpaši skatoties video. Darbu lielākoties netraucē.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "va-007", "pieteikums": "Kopš rīta vairāki kolēģi saņēmuši e-pastus no manas adreses ar saiti uz 'koplietoto dokumentu', bet es neko nesūtīju. Parole bija vienkārša.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "va-008", "pieteikums": "Zvanīja 'Microsoft' par vīrusu manā datorā un lūdza instalēt programmu. Noliku klausuli, neko neinstalēju.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "va-009", "pieteikums": "Vai varu dabūt otru lādētāju, lai viens paliek birojā un otrs mājās?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "va-010", "pieteikums": "Klēpjdators neredz lādētāju – rāda 'plugged in, not charging', baterija 8%. Esmu klienta birojā, cita lādētāja nav.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "va-011", "pieteikums": "Vai mūsu Office versijā ir pieejams Copilot? Dzirdēju, ka citiem uzņēmumiem ir.", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "va-012", "pieteikums": "Darba laika uzskaites sistēmā neļauj apstiprināt kolēģu stundas – rāda 'nav tiesību', lai gan esmu viņu vadītāja kopš šī mēneša. Apstiprināt var vēl 3 dienas.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "va-013", "pieteikums": "Alga24 pēc ielogošanās rāda tikai tukšu tabulu, nevaru atvērt neviena darbinieka kartiņu. Šodien jāaprēķina atvaļinājuma nauda 3 darbiniekiem.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "va-014", "pieteikums": "Paroles maiņas laikā dators izslēdzās (beidzās baterija), un tagad ne vecā, ne jaunā parole nedarbojas. Sēžu birojā bez iespējas strādāt.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "va-015", "pieteikums": "Vai mājās drīkst izmantot darba klēpjdatoru, ja ar to spēlē bērni?", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "va-016", "pieteikums": "Iekšējā portāla lapas no Rīgas biroja atveras ātri, bet no Cēsu biroja kopš pagājušās nedēļas ļoti lēni. Strādāt var, tikai lēni.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "va-017", "pieteikums": "Vai VPN jāieslēdz arī tad, ja strādāju no biroja?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "va-018", "pieteikums": "Pēc 3 dienām sāk darbu jauns IT speciālists – vajag administratora kontu un piekļuvi serveriem, vadītājs pieteikumu apstiprinās.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "va-019", "pieteikums": "No kopīgās pastkastes 'atbalsts@' nosūtītie e-pasti saglabājas manā personīgajā 'Nosūtītie' mapē, nevis kopīgajā. Kolēģi neredz, ka klientam jau atbildēts.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "va-020", "pieteikums": "Wi-Fi tīklā 'Uznemums' reizi dienā jāievada parole no jauna, lai gan agrāk to atcerējās. Pēc ievadīšanas strādā.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "va-021", "pieteikums": "Dalīšanas saraksts 'visi-riga@' joprojām sūta e-pastus arī aizgājušiem darbiniekiem – viņu e-pasti atgriežas ar kļūdu.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "va-022", "pieteikums": "Pazaudēju darba USB zibatmiņu ar projektu dokumentiem (nešifrēta). Pēdējo reizi lietoju klienta birojā.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "va-023", "pieteikums": "Vai Outlook mobilajā lietotnē var pievienot arī komandas kalendāru?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "va-024", "pieteikums": "Kur nodot veco, nestrādājošo darba telefonu, kas palika pēc nomaiņas pagājušajā mēnesī?", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "va-025", "pieteikums": "Lūdzu sagatavot 10 klēpjdatorus apmācību zālei uz 15. janvāri.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "va-026", "pieteikums": "Grāmatvedības datorā ir programma AnyDesk, ko neviens nav instalējis, un kāds šobrīd attālināti kustina peli!", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "va-027", "pieteikums": "Mūsu nodaļai no jaunā gada vajag e-pasta adresi 'projekti@' ar piekļuvi 4 cilvēkiem.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "va-028", "pieteikums": "Outlook pēc atjauninājuma vairs neredz arhīva PST failu, kurā ir visi līgumu e-pasti. Stundas laikā jāatrod sarakste klienta strīdā.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "va-029", "pieteikums": "PowerPoint pēc atjauninājuma neatskaņo prezentācijā ievietotos video – rāda melnu kvadrātu. Video var atvērt atsevišķi.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "va-030", "pieteikums": "Vai var iestatīt, lai vietnieks apstiprina manus rēķinus sistēmā, kamēr esmu atvaļinājumā no 20. decembra?", "kategorija": "piekļuve", "prioritāte": "P4"}

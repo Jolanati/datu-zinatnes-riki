@@ -11,7 +11,7 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | Modelis | **TildeOpen 8B** (Tildes saspiestā TildeOpen versija, CC-BY-4.0); 15B, ja izdodas novērst NaN | Desmitnieka prasība: „Tildes atvērtā koda modelis”. 30B nedarbojas uz bezmaksas T4 (sk. logu, posmi 3–4) |
 | GPU | **Bezmaksas Colab T4, 15 GB** | Pasniedzējs neatļauj maksas GPU (13.11.2026) |
 | Metode | QLoRA ar Unsloth (4 bitu bāzes modelis + LoRA adapteri) | Uzdevuma prasība |
-| Dati | Sintētiski IT pieteikumi latviešu valodā: 120 train, 30 test, 30 holdout | Reālu pieteikumu nav; holdout tiek veidots atsevišķi godīgam novērtējumam |
+| Dati | Sintētiski IT pieteikumi latviešu valodā: **210 train, 30 validation, 50 test, 50 holdout** (340) | Uzdevums prasa 40+ apmācības un 10+ testa piemērus; 5–6× vairāk, lai pietiktu prioritāšu kombinācijām un novērtējums būtu ticamāks (1 pieteikums = 2 procentpunkti). Vairāk par ~300 viena autora sintētiskiem piemēriem dod maz jaunas daudzveidības |
 | Iesniegums | Viens galvenais notebook + atsevišķs demo notebook | Bezmaksas T4: modelis tiek ielādēts vienu reizi; pasniedzējam viens fails no sākuma līdz beigām |
 
 ## 2. Izpildes plāns un statuss
@@ -19,8 +19,8 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | # | Solis | Rezultāts | Statuss |
 |---|---|---|---|
 | 1 | Marķēšanas noteikumi: kategorijas, prioritātes, robežgadījumi | [data/README.md](data/README.md) | ✅ |
-| 2 | Datu kopa: train / test / holdout + validācijas skripts | `data/*.jsonl`, `data/validate_data.py` | ⏳ |
-| 3 | `src/common.py` jaunajam uzdevumam | prompts, etiķetes, metrikas | ⬜ |
+| 2 | Datu kopa: train / validation / test / holdout + validācijas skripts | `data/*.jsonl`, `data/validate_data.py` | ✅ |
+| 3 | `src/common.py` jaunajam uzdevumam | prompts, etiķetes, metrikas | ⏳ |
 | 4 | Galvenais notebook, 1. daļa: vide → dati → modelis → **pirms** | `IT_pieteikumu_triaza.ipynb` | ⬜ |
 | 5 | 2. daļa: **apmācība** (QLoRA), adapteris uz Hugging Face | | ⬜ |
 | 6 | 3. daļa: **pēc** (test + holdout), analīze, secinājumi | | ⬜ |
@@ -132,3 +132,11 @@ Piezīmju grāmatiņa: [arhivs/2_bezmaksas_t4_testi/07_tilde_small_check.ipynb](
 - Visi iepriekšējie faili pārvietoti uz [arhivs/](arhivs/), nemainīti.
 - Jaunais biznesa gadījums: **IT atbalsta pieteikumu triāža** (7 kategorijas, prioritāte P1–P4 pēc ITIL).
 - Galīgais iesniegums: viens galvenais notebook (vide → dati → modelis → pirms → apmācība → pēc → analīze → secinājumi) un atsevišķs demo notebook.
+
+## Posms 6: datu kopa (16.11.2026)
+
+- Apjoms izvēlēts 240 / 50 / 50 (apmācība / tests / holdout); apmācības daļa sadalīta 210 train + 30 validation atsevišķos failos.
+- Plānots mācīšanās līknes eksperiments (60 / 120 / 210 apmācības piemēri), lai ar mērījumu pārbaudītu, vai datu pietiek.
+- Marķēšanas noteikumi [data/README.md](data/README.md) papildināti ar 3 robežgadījumiem, kas parādījās, rakstot datus (salūzusi vs. jauna ierīce, pieprasījumu prioritāte, jautājumi par noteikumiem).
+- `data/validate_data.py`: formāts, etiķetes, ID, garums, dublikāti un tuvi dublikāti starp failiem (līdzība > 0,85), minimālais skaits katrā kategorijā, visas prioritātes katrā failā. Rezultāts: OK.
+

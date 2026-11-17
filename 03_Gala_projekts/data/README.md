@@ -18,11 +18,33 @@ Viens JSON objekts katrā rindā (JSON Lines):
 {"id": "tr-001", "pieteikums": "...", "kategorija": "piekļuve", "prioritāte": "P2"}
 ```
 
+ID prefiksi: `tr` (train), `va` (validation), `te` (test), `ho` (holdout).
+
+```text
+Sadalījums (python data/validate_data.py):
+
+kategorija       train  validation  test  holdout
+piekļuve            30           4     7        7
+aparatūra           30           4     7        7
+programmatūra       30           4     7        7
+tīkls               30           4     7        7
+e-pasts             30           4     7        7
+drošība             30           5     7        7
+pieprasījums        30           5     8        8
+
+prioritāte       train  validation  test  holdout
+P1                  27           3     7        7
+P2                  54           6    13       12
+P3                  70          11    15       15
+P4                  59          10    15       16
+```
+
 | Fails | Skaits | Nolūks |
 |---|---|---|
-| `train.jsonl` | 120 | Apmācība (no tiem 14 tiek atdalīti validācijai: 2 no katras kategorijas) |
-| `test.jsonl` | 30 | Novērtēšana pirms un pēc pielāgošanas, apmācībā netiek izmantota |
-| `holdout.jsonl` | 30 | Atsevišķa pārbaudes kopa, rakstīta neatkarīgi no testa kļūdām; godīgam galīgajam novērtējumam |
+| `train.jsonl` | 210 | Apmācība (30 katrā kategorijā) |
+| `validation.jsonl` | 30 | Apmācības laikā: vai modelis vispārina vai tikai iegaumē; pēc tā izvēlas epohu skaitu |
+| `test.jsonl` | 50 | Novērtēšana pirms un pēc pielāgošanas, kļūdu analīze izstrādes laikā |
+| `holdout.jsonl` | 50 | Galīgais novērtējums: tiek izmantots tikai vienu reizi pašās beigās, kad visi lēmumi pieņemti |
 | `validate_data.py` | – | Formāta, etiķešu, dublikātu, pārklāšanās starp failiem un klašu sadalījuma pārbaude |
 
 ## Kategorijas (7)
@@ -31,7 +53,7 @@ Viens JSON objekts katrā rindā (JSON Lines):
 |---|---|---|
 | `piekļuve` | Nevar ielogoties, aizmirsta vai beigusies parole, bloķēts konts, MFA, **tiesības uz esošiem resursiem** (mapes, koplietotā pastkaste, loma sistēmā) | „Konts bloķēts pēc 3 nepareizām parolēm” |
 | `aparatūra` | Fiziskas ierīces: dators, monitors, dokstacija, tastatūra, pele, printeris, skeneris, telefons | „Klēpjdators neieslēdzas” |
-| `programmatūra` | Lietotņu kļūdas un avārijas, licences, Office, Teams, iekšējās sistēmas (CRM, grāmatvedība, dokumentu vadība) | „Excel aizveras, atverot failu” |
+| `programmatūra` | Lietotņu kļūdas un avārijas, esošu licenču problēmas (beidzas, neaktivizējas), Office, Teams, iekšējās sistēmas (CRM, grāmatvedība, dokumentu vadība) | „Excel aizveras, atverot failu” |
 | `tīkls` | Internets, Wi-Fi, VPN, tīkla diski vai iekšējās lapas nav sasniedzamas savienojuma dēļ | „VPN nekonektējas no mājām” |
 | `e-pasts` | Outlook, e-pastu piegāde, kalendārs, sapulču ielūgumi, dalīšanas saraksti | „Ārējiem klientiem e-pasti neaiziet” |
 | `drošība` | Pikšķerēšana, vīrusi, aizdomīga pieteikšanās, pazaudēta vai nozagta ierīce, nejauši nosūtīti konfidenciāli dati | „Uzklikšķināju saitei e-pastā un ievadīju paroli” |
@@ -74,5 +96,6 @@ Lai dati nebūtu pārāk vienkārši, tajos apzināti ir:
 ## Ierobežojumi
 
 - Sintētiski dati: reāli pieteikumi var būt garāki, ar pielikumiem, ekrānšāviņiem un citās valodās (krievu, angļu).
-- Mazas testa kopas (30 + 30): viens pieteikums ir ~3,3 procentpunkti, tāpēc rezultātiem ir liela statistiskā nenoteiktība.
+- Testa kopas ir 50 + 50 pieteikumu: viens pieteikums ir 2 procentpunkti, tāpēc nelielas atšķirības (dažu procentpunktu) nav statistiski drošas.
+- Prioritātes nav līdzsvarotas apzināti (P1 ~13 %), jo arī reālā plūsmā kritisku pieteikumu ir mazāk.
 - Marķējumu veidoja viens autors; robežgadījumos ir iespējama subjektivitāte. Noteikumi augstāk padara lēmumus atkārtojamus.

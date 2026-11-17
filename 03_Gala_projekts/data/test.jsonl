@@ -1,0 +1,50 @@
+{"id": "te-001", "pieteikums": "Ceļojumā pazaudēju darba telefonu ar uzņēmuma e-pastu. Telefons bija bloķēts ar pirkstu nospiedumu.", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "te-002", "pieteikums": "Birojā Wi-Fi bieži pārslēdzas starp piekļuves punktiem, un uz pāris sekundēm pazūd savienojums. Ar kabeli viss stabils.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "te-003", "pieteikums": "Rakstot kolēģim Jānim, Outlook piedāvā viņa veco adresi, kas vairs nestrādā, un vēstule atgriežas. Ierakstot pilnu jauno adresi, iet.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "te-004", "pieteikums": "Vai uzņēmuma klēpjdatoru drīkst lietot ar publisko Wi-Fi kafejnīcā, ja ieslēdzu VPN?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "te-005", "pieteikums": "Strādāju no mājām, VPN pieslēdzas, bet neviena iekšējā sistēma neatveras – visas rāda 'site can't be reached'. Ārējās lapas strādā. Nevaru strādāt.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "te-006", "pieteikums": "Klaviatūrai nodilušas burtu uzlīmes uz Ā, Ē, Ī taustiņiem. Vai var dabūt jaunas uzlīmes vai citu tastatūru?", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "te-007", "pieteikums": "Excel ik pēc 2–3 minūtēm uzkaras ar '(Not responding)' un jāaizver. Strādāju ar finanšu modeli visu dienu, tagad nevaru neko pabeigt.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "te-008", "pieteikums": "No 1. februāra pie mums 3 mēnešus strādās ārpakalpojuma konsultants. Vajag viesa kontu un piekļuvi projektu mapei.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "te-009", "pieteikums": "Neviens birojā nevar nosūtīt e-pastus ārpus uzņēmuma – visi atgriežas ar '550 5.7.1 relay denied'. Iekšējie iet. Šodien jānosūta piedāvājumi 10 klientiem.", "kategorija": "e-pasts", "prioritāte": "P1"}
+{"id": "te-010", "pieteikums": "Konts nobloķējās, laikam telefonā saglabājās vecā parole un tas visu laiku mēģināja pieslēgties e-pastam. Tagad nevaru ielogoties nekur.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "te-011", "pieteikums": "Vai no mājām var piekļūt iekšējam portālam bez VPN, piemēram, no telefona?", "kategorija": "tīkls", "prioritāte": "P4"}
+{"id": "te-012", "pieteikums": "DVS sistēmā nevaru reģistrēt ienākošos dokumentus – pēc 'Saglabāt' parādās 'Error 0x80040154' un viss pazūd. Esmu vienīgā lietvede, un šodien ienāca 40 vēstules.", "kategorija": "programmatūra", "prioritāte": "P2"}
+{"id": "te-013", "pieteikums": "Nevaru rediģēt failus mapē Mārketings/Kampaņas, tikai lasīt. Līdz šim varēju. Pagaidām sūtu labojumus kolēģei, kura tos ieliek.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "te-014", "pieteikums": "Vai var iegādāties uzņēmuma kontu tulkošanas rīkam DeepL?", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "te-015", "pieteikums": "Kur var atrast instrukciju par jauno dokumentu vadības sistēmas versiju? Izskats mainījies, un nevaru atrast arhīvu.", "kategorija": "programmatūra", "prioritāte": "P4"}
+{"id": "te-016", "pieteikums": "Lūdzu atjaunot manas tiesības sistēmā Konts, kad atgriezīšos no atvaļinājuma 5. janvārī – teica, ka uz atvaļinājuma laiku tās tiek apturētas.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "te-017", "pieteikums": "Vajadzētu skeneri mūsu nodaļai, jo pašlaik visi skenē 3. stāvā.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "te-018", "pieteikums": "Teams čatā attēli neielādējas – redzu tikai pelēku kvadrātu. Teksts strādā normāli.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "te-019", "pieteikums": "Datu centrā trauksme uz datu glabātuves – divi diski rāda 'failed', un visām virtuālajām mašīnām ļoti lēna darbība. Jau sūdzas vairākas nodaļas.", "kategorija": "aparatūra", "prioritāte": "P1"}
+{"id": "te-020", "pieteikums": "Klēpjdatora skārienpaliktnis ik pa laikam pats uzklikšķina. Ar peli strādāt var.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "te-021", "pieteikums": "Austiņas sāka šņākt, kad kustinu galvu – laikam vadā kontakts. Ar klēpjdatora iebūvēto mikrofonu var zvanīt.", "kategorija": "aparatūra", "prioritāte": "P3"}
+{"id": "te-022", "pieteikums": "Lūdzu uzinstalēt man draw.io diagrammu zīmēšanai.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "te-023", "pieteikums": "Grāmatvedības printeris (vienīgais, kas drukā uz čeku papīra) rāda 'paper jam', bet iekšā papīra nav. Visas 6 grāmatvedes nevar izdrukāt rēķinus, šodien jānosūta.", "kategorija": "aparatūra", "prioritāte": "P2"}
+{"id": "te-024", "pieteikums": "Viesnīcā Wi-Fi prasa ielogoties caur pārlūka lapu, bet uzņēmuma datorā tā lapa neatveras, tāpēc interneta nav vispār. Rīt no rīta prezentācija.", "kategorija": "tīkls", "prioritāte": "P2"}
+{"id": "te-025", "pieteikums": "Vai Outlook var ieslēgt e-pastu atsaukšanu (recall)? Reiz to vajadzēja.", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "te-026", "pieteikums": "Visā Daugavpils filiālē kopš 13:00 nav savienojuma ar centrālajām sistēmām – CRM, e-pasts, tīkla diski. Ārējās lapas atveras. Klienti stāv rindā pie lodziņiem.", "kategorija": "tīkls", "prioritāte": "P1"}
+{"id": "te-027", "pieteikums": "Kad atbildu uz e-pastu, oriģinālā vēstule vairs netiek iekļauta atbildē, lai gan agrāk bija. Klientiem grūti saprast, uz ko atbildu.", "kategorija": "e-pasts", "prioritāte": "P3"}
+{"id": "te-028", "pieteikums": "Rīt sāk jauna kolēģe klientu apkalpošanā, vēl nav ne datora, ne kontu. Vadītājs pieteikumu aizmirsa.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "te-029", "pieteikums": "Nevienam no noliktavas darbiniekiem (ap 25) neļauj ielogoties kopš maiņas sākuma – ne datoros, ne noliktavas sistēmā, raksta 'Konts nav atrasts direktorijā'. Krava stāv, mašīnas gaida.", "kategorija": "piekļuve", "prioritāte": "P1"}
+{"id": "te-030", "pieteikums": "Jaunā valdes locekle sāka strādāt šodien, rīt no rīta viņai jāvada sanāksme, bet nav ne klēpjdatora, ne e-pasta. Vai vēl šodien var sagatavot?", "kategorija": "pieprasījums", "prioritāte": "P2"}
+{"id": "te-031", "pieteikums": "Telefona austiņām nolūzis viens auss spilventiņš. Vai var dabūt rezerves?", "kategorija": "aparatūra", "prioritāte": "P4"}
+{"id": "te-032", "pieteikums": "Ceturtdien pie mums 2 dienas strādās ārējais auditors – vajag viesa kontu ar lasīšanas piekļuvi grāmatvedības arhīvam.", "kategorija": "pieprasījums", "prioritāte": "P3"}
+{"id": "te-033", "pieteikums": "Kopš vakardienas nevaru atvērt kolēģes kalendāru, kuram man bija pilnas tiesības – rāda 'You do not have permission'. Sapulces pagaidām saskaņoju, rakstot viņai.", "kategorija": "piekļuve", "prioritāte": "P3"}
+{"id": "te-034", "pieteikums": "Labrīt! Windows saka 'The trust relationship between this workstation and the primary domain failed'. Nevaru ielogoties savā datorā vispār.", "kategorija": "piekļuve", "prioritāte": "P2"}
+{"id": "te-035", "pieteikums": "Acrobat Reader pēc atjaunināšanas neļauj parakstīt PDF ar eParakstu, poga pelēka. Var parakstīt caur eparaksts.lv portālu, tikai ilgāk.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "te-036", "pieteikums": "Kopš rīta manā Outlook nepienāk neviens jauns e-pasts – pēdējais 7:52. Kolēģi saka, ka ir man rakstījuši. Esmu klientu atbalstā, viss darbs caur e-pastu.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "te-037", "pieteikums": "Kā iestatīt, lai Outlook kalendārā rāda arī Latvijas svētku dienas?", "kategorija": "e-pasts", "prioritāte": "P4"}
+{"id": "te-038", "pieteikums": "Mūsu Facebook lapā un uzņēmuma LinkedIn kontā kāds publicē ziņas par 'naudas loteriju' ar saiti. Paroles zināja tikai 2 cilvēki, neviens nav publicējis.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "te-039", "pieteikums": "Darba telefonā saņēmu SMS it kā no bankas ar saiti. Neklikšķināju. Vai jāziņo?", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "te-040", "pieteikums": "Sapulču telpā 'Lielupe' nestrādā tīkla rozete pie projektora, jāizmanto Wi-Fi. Prezentācijas iet, tikai video raustās.", "kategorija": "tīkls", "prioritāte": "P3"}
+{"id": "te-041", "pieteikums": "Steidzami! Grāmatvede samaksāja 18 000 EUR pēc e-pasta 'no piegādātāja' ar jaunu konta numuru. Tagad piegādātājs saka, ka neko tādu nav sūtījis. E-pasts joprojām mūsu pastkastē.", "kategorija": "drošība", "prioritāte": "P1"}
+{"id": "te-042", "pieteikums": "Vai ChatGPT drīkst iekopēt klientu e-pastu tekstu, lai uzrakstītu atbildi? Gribu ievērot noteikumus.", "kategorija": "drošība", "prioritāte": "P4"}
+{"id": "te-043", "pieteikums": "Pēc PDF pārveidotāja lejupielādes no interneta dators strādā lēnāk, un pārlūkā mainījās sākumlapa. Antivīruss klusē.", "kategorija": "drošība", "prioritāte": "P3"}
+{"id": "te-044", "pieteikums": "Algu sistēma Alga24 neatveras nevienam personāla daļā – rāda 'Database connection failed'. Rīt jāizmaksā algas visam uzņēmumam.", "kategorija": "programmatūra", "prioritāte": "P1"}
+{"id": "te-045", "pieteikums": "Lūdzu piešķirt man tiesības rediģēt intraneta jaunumu sadaļu, jo no janvāra būšu atbildīga par iekšējo komunikāciju.", "kategorija": "piekļuve", "prioritāte": "P4"}
+{"id": "te-046", "pieteikums": "Kolēģe pa kļūdu nosūtīja ārējo partneru paroļu sarakstu (Excel) uz manu personīgo e-pastu, nevis darba. Ko darīt?", "kategorija": "drošība", "prioritāte": "P2"}
+{"id": "te-047", "pieteikums": "Pēc 3 nedēļām aiziet mūsu ilggadējā kolēģe – lūdzu ieplānot konta slēgšanu un datu pārnešanu.", "kategorija": "pieprasījums", "prioritāte": "P4"}
+{"id": "te-048", "pieteikums": "Visi e-pasti, ko saņemu, ir tukši – redzu sūtītāju un tēmu, bet saturs balts. Gan Outlook, gan telefonā. Kolēģiem normāli.", "kategorija": "e-pasts", "prioritāte": "P2"}
+{"id": "te-049", "pieteikums": "Pēc pārinstalēšanas datorā nav latviešu tastatūras izkārtojuma, un pievienot to nevaru – iestatījumi raksta 'managed by your organization'. Rakstīt bez garumzīmēm var, bet līgumiem tas neder.", "kategorija": "programmatūra", "prioritāte": "P3"}
+{"id": "te-050", "pieteikums": "Monitors pēkšņi palika melns un vairs neieslēdzas, lampiņa mirgo oranžā. Strādāju pie galddatora, otra ekrāna nav. Nevaru neko izdarīt.", "kategorija": "aparatūra", "prioritāte": "P2"}

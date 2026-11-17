@@ -82,7 +82,13 @@ P4                  59          10    15       16
 
 ## Kā dati tika izveidoti
 
-Visi pieteikumi ir **sintētiski**, sarakstīti šim projektam; reālu organizāciju vai darbinieku dati netika izmantoti. Vārdi, sistēmu nosaukumi un numuri ir izdomāti.
+Visi pieteikumi ir **sintētiski**; reālu organizāciju vai darbinieku dati netika izmantoti. Vārdi, sistēmu nosaukumi un numuri ir izdomāti.
+
+**Kā tie tapa:**
+1. Autore izvēlējās biznesa gadījumu, apstiprināja kategorijas, prioritātes un robežgadījumu noteikumus (šis fails) un datu apjomu (240 / 50 / 50).
+2. Pieteikumus ģenerēja **MI asistents (Claude)** pēc šiem noteikumiem un iepriekš noteikta sadalījuma plāna (cik pieteikumu katrā kategorijā, prioritātē un kopā), rakstot katras kategorijas pieteikumus visām kopām vienlaikus, lai testa un holdout kopā nebūtu apmācības pieteikumu pārfrāzējumu.
+3. `validate_data.py` automātiski pārbauda formātu, etiķetes, dublikātus un tuvus dublikātus starp kopām.
+4. Autore pārskata pieteikumus un etiķetes; labojumi tiek veikti tieši `*.jsonl` failos.
 
 Lai dati nebūtu pārāk vienkārši, tajos apzināti ir:
 - latviešu un angļu IT žargons („VPN nekonektējas”, „Teams iebremzē”, „reboot”);
@@ -98,4 +104,4 @@ Lai dati nebūtu pārāk vienkārši, tajos apzināti ir:
 - Sintētiski dati: reāli pieteikumi var būt garāki, ar pielikumiem, ekrānšāviņiem un citās valodās (krievu, angļu).
 - Testa kopas ir 50 + 50 pieteikumu: viens pieteikums ir 2 procentpunkti, tāpēc nelielas atšķirības (dažu procentpunktu) nav statistiski drošas.
 - Prioritātes nav līdzsvarotas apzināti (P1 ~13 %), jo arī reālā plūsmā kritisku pieteikumu ir mazāk.
-- Marķējumu veidoja viens autors; robežgadījumos ir iespējama subjektivitāte. Noteikumi augstāk padara lēmumus atkārtojamus.
+- Pieteikumus ģenerēja viens avots (MI asistents) pēc vieniem noteikumiem, tāpēc stils ir viendabīgāks nekā reālos pieteikumos, un robežgadījumos marķējums var būt subjektīvs. Noteikumi augstāk padara lēmumus atkārtojamus.

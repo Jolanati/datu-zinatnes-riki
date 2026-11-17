@@ -28,7 +28,7 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3E | 6. Apmācība, adapteris uz Hugging Face (palaiž uz T4) | `tokenize_example()`, `collate()` | ⬜ |
 | 3F | 7. **Pēc** (test + holdout), 8. Analīze un secinājumi | kļūdu matrica, P1 un drošības atsaukums | ⬜ |
 | 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
-| 5 | README (biznesa pamatojums, dokumentācija), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
+| 5 | README (biznesa pamatojums, dokumentācija, sadaļa **„MI rīku izmantošana”**: kam izmantots asistents un kādi lēmumi bija autores), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
 
 ## 3. Vērtēšanas kritēriji (B iespēja) un kur tie izpildīti
 

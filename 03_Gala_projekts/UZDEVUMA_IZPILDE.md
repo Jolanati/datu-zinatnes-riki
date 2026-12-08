@@ -28,8 +28,8 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3E | 6. Apmācība (palaists: 6,4 min, 10,1 GB), adapteris uz Hugging Face | `tokenize_example()`, `collate()` | ✅ |
 | 3F | 7. **Pēc** uz testa kopas (palaists: 70 % abi pareizi) | | ✅ |
 | 3G | 8. Analīze, holdout (palaists: 28 % → 64 % abi pareizi), 9. Secinājumi | | ✅ |
-| 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⏳ uzrakstīts, jāpalaiž |
-| 5 | README (biznesa pamatojums, dokumentācija, sadaļa **„MI rīku izmantošana”**: kam izmantots asistents un kādi lēmumi bija autores), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
+| 4 | Demo notebook (Gradio, pielāgots izkārtojums ar prioritātes kartīti) | `IT_pieteikumu_triaza_demo.ipynb` | ✅ |
+| 5 | README (biznesa pamatojums, dokumentācija, sadaļa **„MI rīku izmantošana”**: kam izmantots asistents un kādi lēmumi bija autores), prezentācija, ieraksts | `README.md` ✅, `prezentacija/` ⬜ |
 
 ## 3. Vērtēšanas kritēriji (B iespēja) un kur tie izpildīti
 

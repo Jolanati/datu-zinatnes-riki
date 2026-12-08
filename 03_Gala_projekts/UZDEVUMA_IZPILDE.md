@@ -25,8 +25,9 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3B | 3. Modelis un tokenizators (palaists: 4,9 GB GPU, modelis runā latviski) | `SPTokenizer`, `load_model()`, `generate_text()` | ✅ |
 | 3C | 4. Prompts (zero-shot ~165 tokeni, few-shot ar 4 piemēriem ~435) | `INSTRUCTION`, `FEW_SHOT_IDS`, `build_prompt()`, `format_answer()` | ✅ |
 | 3D | 5. **Pirms:** bāzes modelis (palaists: zero-shot 0 %, few-shot 22 % abi pareizi) | `parse_answer()`, `predict()`, `compute_metrics()` | ✅ |
-| 3E | 6. Apmācība, adapteris uz Hugging Face (palaiž uz T4) | `tokenize_example()`, `collate()` | ⬜ |
-| 3F | 7. **Pēc** (test + holdout), 8. Analīze un secinājumi | kļūdu matrica, P1 un drošības atsaukums | ⬜ |
+| 3E | 6. Apmācība (palaists: 6,4 min, 10,1 GB), adapteris uz Hugging Face | `tokenize_example()`, `collate()` | ✅ |
+| 3F | 7. **Pēc** uz testa kopas (palaists: 70 % abi pareizi) | | ✅ |
+| 3G | 8. Analīze (kļūdu matrica, kļūdu piemēri), holdout, secinājumi | | ⬜ |
 | 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
 | 5 | README (biznesa pamatojums, dokumentācija, sadaļa **„MI rīku izmantošana”**: kam izmantots asistents un kādi lēmumi bija autores), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
 
@@ -161,4 +162,30 @@ TildeOpen 8B, Unsloth 4 biti, bezmaksas T4 (4,9 GB GPU). 50 testa pieteikumi, pa
 - Zero-shot modelis uzdevumu nesaprot: atbild kā atbalsta darbinieks („Paldies par jūsu ziņojumu…”), dod padomus vai atkārto instrukciju.
 - Few-shot modelis formātu ievēro vienmēr, bet **kopē pirmo piemēru** („drošība / P1”): ~20 no 50 pieteikumiem atzīmēti kā P1, arī e-pasta problēma, Wi-Fi jautājums un bloķēts konts. P1 un drošības atsaukums 100 % ir šīs pārmērīgās trauksmes sekas, nevis izpratne.
 - Secinājums: piemēri promptā iemāca formātu, bet ne organizācijas noteikumus. Tas ir atskaites punkts apmācībai.
+
+## Posms 8: apmācība un rezultāts uz testa kopas (8.12.2026)
+
+QLoRA ar Unsloth uz bezmaksas T4: LoRA r=16 visiem 7 projekcijas slāņiem (61 milj. apmācāmo parametru, 0,74 %), 3 epohas, 81 solis, batch 4 × 2, learning rate 2e-4, fp16.
+
+- Apmācība ilga **6,4 min**, maksimālā GPU atmiņa **10,1 GB** no 14,6 GB.
+- Loss beigās: train 0,014, validation 0,054.
+- Adapteris (233 MB) saglabāts privātā Hugging Face repozitorijā `Jolanati/tildeopen8b-it-triaza-lora`.
+
+| Metrika | Bāzes zero-shot | Bāzes few-shot | **Pielāgots (zero-shot)** | Pret few-shot |
+|---|---|---|---|---|
+| JSON derīgs | 0 % | 100 % | **100 %** | 0 |
+| Kategorija | 0 % | 52 % | **86 %** | +34 |
+| Kategorija macro-F1 | 0 % | 45,6 % | **86,5 %** | +41 |
+| Prioritāte | 0 % | 44 % | **82 %** | +38 |
+| **Abi pareizi** | 0 % | 22 % | **70 %** | **+48** |
+| P1 atsaukums | 0 % | 100 % | **85,7 %** (6 no 7) | −14 |
+| P1 precizitāte | 0 % | 35 % | **66,7 %** | +32 |
+| Drošības atsaukums | 0 % | 100 % | **100 %** | 0 |
+| Laiks 50 pieteikumiem | 25 s | 31 s | 22 s | |
+
+**Novērojumi:**
+- Pielāgotais modelis bez piemēriem promptā ir krietni labāks par bāzes modeli ar piemēriem: abi pareizi 22 % → 70 %.
+- Pazudusi „pirmā piemēra kopēšana”: e-pasta problēma, bloķēts konts un e-pastu piegādes incidents tagad ir pareizajās kategorijās.
+- P1 atsaukums samazinājās no 100 % uz 85,7 %, jo viens kritisks pieteikums palaists garām. Bāzes modeļa 100 % bija tikai tāpēc, ka P1 tika liekts gandrīz pusei pieteikumu (precizitāte 35 %). Tagad P1 precizitāte ir 66,7 %.
+- Validation loss (0,054) ir zems, bet augstāks par train loss (0,014), tātad nedaudz pārmācīšanās ir, tomēr testa rezultāts liecina, ka modelis vispārina.
 

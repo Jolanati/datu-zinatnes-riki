@@ -8,6 +8,7 @@ Funkcijas tiek pievienotas pa soļiem tajā secībā, kādā tās vajag notebook
   2. Modelis un tokenizators
   3. Prompts
   4. Novērtēšana: atbildes nolasīšana, klasificēšana, metrikas
+  5. Apmācība: piemēru sagatavošana
 """
 import json
 from pathlib import Path
@@ -271,3 +272,46 @@ def compute_metrics(rows, preds):
         "Drošības atsaukums %": pct(sum(p["kategorija"] == "drošība" for p in true_sec), len(true_sec)),
     }
 
+
+
+# ============================================================================
+# 5. Apmācība
+# ============================================================================
+
+def tokenize_example(tokenizer, row, max_len=MAX_SEQ_LEN):
+    """Sagatavo vienu train pieteikumu apmācībai: prompts + pareizā atbilde + beigu zīme.
+
+    Atgriež divus vienāda garuma sarakstus:
+    - input_ids: viss teksts tokenos (ko modelis redz);
+    - labels: ko modelim jāiemācās uzminēt. Prompta tokeniem tur ir -100, kas nozīmē "šo nevērtēt",
+      tāpēc modelis mācās tikai atbildi (~20 tokenu), nevis atkārtot pieteikumu.
+    Beigu zīme <|endoftext|> pēc atbildes iemāca modelim apstāties.
+    """
+    prompt_ids = tokenizer.encode(build_prompt(row["pieteikums"]))
+    full_ids = tokenizer.encode(build_prompt(row["pieteikums"]) + format_answer(row)) + [tokenizer.eos_token_id]
+    # Kopā tokenizētajam tekstam sākumā jābūt tieši tiem pašiem tokeniem kā promptam, citādi -100 maska nobīdītos
+    if full_ids[:len(prompt_ids)] != prompt_ids:
+        raise ValueError(f"{row['id']}: prompt tokens change when the answer is appended")
+    if len(full_ids) > max_len:
+        raise ValueError(f"{row['id']}: {len(full_ids)} tokens > max_len {max_len}")
+    return {"input_ids": full_ids, "labels": [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]}
+
+
+def collate(batch, pad_id=EOS_ID):
+    """Saliek vairākus piemērus vienā partijā (tenzorā), papildinot īsākos līdz garākā garumam.
+
+    Papildinājums ir labajā pusē: input_ids ar pad_id, labels ar -100 (nevērtē),
+    attention_mask ar 0 (modelis tos neskata).
+    """
+    import torch
+
+    width = max(len(ex["input_ids"]) for ex in batch)
+
+    def pad(seq, value):
+        return seq + [value] * (width - len(seq))
+
+    return {
+        "input_ids": torch.tensor([pad(ex["input_ids"], pad_id) for ex in batch]),
+        "labels": torch.tensor([pad(ex["labels"], -100) for ex in batch]),
+        "attention_mask": torch.tensor([pad([1] * len(ex["input_ids"]), 0) for ex in batch]),
+    }

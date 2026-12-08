@@ -27,8 +27,8 @@ Uzdevuma teksts: [uzdevums.pdf](uzdevums.pdf).
 | 3D | 5. **Pirms:** bāzes modelis (palaists: zero-shot 0 %, few-shot 22 % abi pareizi) | `parse_answer()`, `predict()`, `compute_metrics()` | ✅ |
 | 3E | 6. Apmācība (palaists: 6,4 min, 10,1 GB), adapteris uz Hugging Face | `tokenize_example()`, `collate()` | ✅ |
 | 3F | 7. **Pēc** uz testa kopas (palaists: 70 % abi pareizi) | | ✅ |
-| 3G | 8. Analīze (kļūdu matrica, kļūdu piemēri), holdout, secinājumi | | ⬜ |
-| 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⬜ |
+| 3G | 8. Analīze, holdout (palaists: 28 % → 64 % abi pareizi), 9. Secinājumi | | ✅ |
+| 4 | Demo notebook (Gradio) | `IT_pieteikumu_triaza_demo.ipynb` | ⏳ uzrakstīts, jāpalaiž |
 | 5 | README (biznesa pamatojums, dokumentācija, sadaļa **„MI rīku izmantošana”**: kam izmantots asistents un kādi lēmumi bija autores), prezentācija, ieraksts | `README.md`, `prezentacija/` | ⬜ |
 
 ## 3. Vērtēšanas kritēriji (B iespēja) un kur tie izpildīti
@@ -188,4 +188,20 @@ QLoRA ar Unsloth uz bezmaksas T4: LoRA r=16 visiem 7 projekcijas slāņiem (61 m
 - Pazudusi „pirmā piemēra kopēšana”: e-pasta problēma, bloķēts konts un e-pastu piegādes incidents tagad ir pareizajās kategorijās.
 - P1 atsaukums samazinājās no 100 % uz 85,7 %, jo viens kritisks pieteikums palaists garām. Bāzes modeļa 100 % bija tikai tāpēc, ka P1 tika liekts gandrīz pusei pieteikumu (precizitāte 35 %). Tagad P1 precizitāte ir 66,7 %.
 - Validation loss (0,054) ir zems, bet augstāks par train loss (0,014), tātad nedaudz pārmācīšanās ir, tomēr testa rezultāts liecina, ka modelis vispārina.
+
+## Posms 9: analīze un holdout (8.12.2026)
+
+Holdout kopa (50 pieteikumi, nav izmantota nevienā lēmumā), bāzes modelis ar 4 piemēriem pret pielāgoto modeli bez piemēriem:
+
+| Metrika | Pirms | Pēc |
+|---|---|---|
+| Kategorija | 58 % | 84 % |
+| Prioritāte | 52 % | 80 % |
+| **Abi pareizi** | **28 %** | **64 %** |
+| P1 atsaukums / precizitāte | 100 / 37 % | 100 / 78 % |
+| Drošības atsaukums | 86 % | 86 % |
+
+Testa kopā 15 kļūdas no 50 (kategorija 7, prioritāte 9). Galvenās: `pieprasījums` sajaukts ar `piekļuve` (4 no 8, pieprasījumi par kontiem), prioritātes kļūdas viena līmeņa attālumā, viens palaists garām P1 (uzlauzti sociālo tīklu konti → P3).
+
+Problēma ar demo: abi notebook vienā Colab serverī dala vienu T4, un galvenais notebook ar apmācīto modeli aizņēma ~10 GB, tāpēc demo modelis neielādējās. Risinājums: pirms demo apturēt galvenā notebook kernel.
 

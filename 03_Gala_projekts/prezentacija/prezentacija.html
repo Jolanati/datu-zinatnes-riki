@@ -2,352 +2,332 @@
 <html lang="lv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IT pieteikumu triāža</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
 <style>
-  :root {
-    --dark: #1b2430; --dark-card: #2a3544; --ink: #262f3b; --muted: #5f6875; --soft: #c9cfd8;
-    --carmine: #9e3039; --carmine-soft: #f2c6ca; --rose: #f7e9ea; --card: #f2f4f7; --white: #ffffff;
-    --green: #067647; --green-bg: #ecfdf3; --grey-bar: #a8adb4; --grid: #e3e6ea; --blue: #256abf;
-    --stage: #0f141b;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--stage); font-family: Calibri, "Segoe UI", Arial, sans-serif; color: var(--ink); overflow: hidden; }
-  h1, h2, .big, .serif { font-family: Cambria, Georgia, "Times New Roman", serif; }
+  :root { --accent: #b22222; --accent-dark: #e05252; --ink: #222222; --muted: #666666; --card: #f2f2f2; --line: #888888; --good: #2e7d4f; }
+  .reveal { font-size: 30px; }
+  .reveal h1, .reveal h2 { text-transform: none; font-weight: 700; letter-spacing: 0; }
+  .reveal h2 { font-size: 1.45em; margin-bottom: 0.7em; }
+  .reveal .accent { color: var(--accent); }
+  .reveal section[data-background-color] .accent { color: var(--accent-dark); }
+  .reveal .kicker { color: #bbbbbb; font-size: 1.1em; margin-top: 0.6em; display: block; }
+  .reveal .note-small { font-size: 0.8em; color: var(--muted); }
+  .reveal .title-block .subtitle { font-size: 1.1em; color: var(--muted); margin-top: 0.4em; }
+  .reveal .title-block .author { font-size: 0.75em; color: var(--muted); margin-top: 1.6em; }
+  .reveal code.json { display: inline-block; background: #f2f2f2; border: 1px solid #ddd; border-radius: 4px; padding: 0.35em 0.6em; font-size: 0.8em; color: var(--accent); }
 
-  /* stage: 1280 x 720 slide scaled to the window; notes panel below when open */
-  #stage { position: absolute; inset: 0 0 var(--notes-h, 0px) 0; display: flex; align-items: center; justify-content: center; }
-  #frame { width: 1280px; height: 720px; position: relative; transform-origin: center center; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
-  .slide { position: absolute; inset: 0; background: var(--white); padding: 44px 58px 0; display: none; overflow: hidden; }
-  .slide.active { display: block; }
-  .slide.dark { background: var(--dark); color: var(--white); }
-  .slide > aside { display: none; }
-  .body { position: absolute; left: 58px; right: 58px; top: 158px; bottom: 66px; display: flex; flex-direction: column; justify-content: center; }
-  .body.notitle-sub { top: 120px; }
-  .body > :first-child { margin-top: 0 !important; }
-  .slide.dark.active { display: flex; flex-direction: column; justify-content: center; padding-bottom: 30px; }
+  /* cards, steps, columns */
+  .reveal .cards { display: flex; gap: 0.7em; margin-top: 0.9em; }
+  .reveal .card { flex: 1; background: var(--card); border-radius: 6px; padding: 0.8em 0.9em; text-align: left; font-size: 0.9em; line-height: 1.4; }
+  .reveal .card b.big { display: block; font-size: 2.2em; color: var(--accent); line-height: 1.1; margin-bottom: 0.15em; }
+  .reveal .card.good { background: #eaf5ee; }
+  .reveal .card.bad b.mark { color: var(--muted); }
+  .reveal .card.good b.mark { color: var(--good); }
+  .reveal .card b.mark { float: right; font-size: 1.4em; }
+  .reveal .pipeline { display: flex; align-items: stretch; gap: 0.3em; margin: 1em 0; font-size: 0.85em; line-height: 1.3; }
+  .reveal .pipeline .step { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; background: #f2f2f2; border: 1px solid var(--line); border-radius: 4px; padding: 0.9em 0.4em; }
+  .reveal .pipeline .step.key { background: #fbeaea; border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .reveal .pipeline .arrow { align-self: center; color: var(--line); }
+  .reveal .columns { display: flex; gap: 1.2em; text-align: left; }
+  .reveal .column { flex: 1; }
+  .reveal .column ul, .reveal .column ol { font-size: 0.85em; }
+  .reveal .column li { margin-bottom: 0.5em; }
+  .reveal .callout { border-radius: 6px; padding: 0.55em 0.8em; background: #fbeaea; font-size: 0.9em; text-align: left; margin-top: 1.2em; }
+  .reveal table { font-size: 0.78em; }
+  .reveal table th { border-bottom: 2px solid #444; }
 
-  .title { font-size: 37px; font-weight: 700; color: var(--dark); line-height: 1.15; }
-  .sub { font-size: 19px; color: var(--muted); margin-top: 8px; }
-  .footer { position: absolute; left: 58px; right: 58px; bottom: 22px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-  .dark .footer { display: none; }
-
-  .card { background: var(--card); border-radius: 14px; padding: 24px 26px; }
-  .rose { background: var(--rose); }
-  .greenbg { background: var(--green-bg); }
-  .row { display: flex; gap: 22px; }
-  .col { display: flex; flex-direction: column; gap: 16px; }
-  .badge { width: 44px; height: 44px; border-radius: 50%; background: var(--carmine); color: var(--white); display: flex; align-items: center; justify-content: center; font: 700 18px Cambria, Georgia, serif; flex: none; }
-  .badge.green { background: var(--green); }
-  .h { font-size: 21px; font-weight: 700; color: var(--ink); }
-  .d { font-size: 17px; color: var(--muted); line-height: 1.38; margin-top: 6px; }
-  .big { font-size: 58px; font-weight: 700; color: var(--carmine); line-height: 1; }
-  .mono { font-family: "Courier New", monospace; color: var(--carmine); font-size: 16px; white-space: pre-line; }
-  .arrow { align-self: center; color: var(--grey-bar); font-size: 26px; flex: none; }
-  .kicker { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-
-  /* bar charts (CSS) */
-  .bars { display: flex; align-items: flex-end; gap: 34px; height: 330px; border-bottom: 1px solid #c9ced4; padding: 0 10px; position: relative;
-          background-image: linear-gradient(to top, var(--grid) 1px, transparent 1px); background-size: 100% 25%; }
-  .group { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 100%; }
-  .bar { width: 58px; border-radius: 5px 5px 0 0; position: relative; }
-  .bar span { position: absolute; top: -24px; left: 0; right: 0; text-align: center; font-size: 15px; color: var(--ink); font-weight: 600; }
-  .bar-labels { display: flex; gap: 34px; padding: 8px 10px 0; }
-  .bar-labels div { flex: 1; text-align: center; font-size: 16px; color: var(--ink); }
-  .legend { display: flex; gap: 22px; font-size: 15px; color: var(--muted); margin-top: 12px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-
-  /* notes panel */
-  #notes { position: fixed; left: 0; right: 0; bottom: 0; height: var(--notes-h, 0px); background: #f6f7f9; border-top: 3px solid var(--carmine);
-           padding: 14px 26px; overflow: auto; font-size: 19px; line-height: 1.5; color: var(--ink); display: none; }
-  body.show-notes #notes { display: block; }
-  #notes .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
-
-  /* controls */
-  #controls { position: fixed; right: 14px; top: 12px; display: flex; gap: 6px; z-index: 5; opacity: 0; transition: opacity .3s; }
-  body.ui #controls, body.ui #help { opacity: 1; }
-  #controls:hover { opacity: 1; }
-  #controls button { background: #ffffff; border: 0; border-radius: 8px; padding: 7px 11px; font: 600 13px Calibri, Arial, sans-serif; color: var(--ink); cursor: pointer; }
-  #help { position: fixed; left: 14px; top: 12px; color: #8a93a0; font-size: 12px; opacity: 0; transition: opacity .3s; }
-
-  @media print {
-    html, body { overflow: visible; background: #fff; }
-    #controls, #help, #notes { display: none !important; }
-    #stage { position: static; display: block; }
-    #frame { transform: none !important; box-shadow: none; width: 1280px; height: auto; }
-    .slide { display: block !important; position: relative; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
-    @page { size: 1280px 720px; margin: 0; }
-  }
+  /* bar charts */
+  .reveal .chart { display: flex; flex-direction: column; }
+  .reveal .bars { display: flex; align-items: flex-end; gap: 1.1em; height: 360px; border-bottom: 1px solid #bbb; padding: 0 0.4em;
+                  background-image: linear-gradient(to top, #e6e6e6 1px, transparent 1px); background-size: 100% 25%; }
+  .reveal .group { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 100%; }
+  .reveal .bar { width: 60px; position: relative; border-radius: 3px 3px 0 0; }
+  .reveal .bar span { position: absolute; top: -1.4em; left: -10px; right: -10px; text-align: center; font-size: 0.75em; font-weight: 700; color: var(--ink); }
+  .reveal .bar-labels { display: flex; gap: 1.1em; padding: 0.3em 0.4em 0; }
+  .reveal .bar-labels div { flex: 1; text-align: center; font-size: 0.7em; }
+  .reveal .legend { display: flex; gap: 1.2em; font-size: 0.62em; color: var(--muted); margin-top: 0.6em; justify-content: center; }
+  .reveal .legend i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; margin-right: 0.35em; vertical-align: -0.1em; }
+  .grey { background: #a8a8a8; } .red { background: var(--accent); } .blue { background: #2f6db5; }
 </style>
 </head>
 <body>
-<div id="help">← → slaidi · N piezīmes · F pilnekrāns</div>
-<div id="controls">
-  <button onclick="go(-1)" aria-label="Iepriekšējais slaids">←</button>
-  <button onclick="go(1)" aria-label="Nākamais slaids">→</button>
-  <button onclick="toggleNotes()">Piezīmes (N)</button>
-  <button onclick="toggleFull()">Pilnekrāns (F)</button>
-</div>
+<div class="reveal"><div class="slides">
 
-<div id="stage"><div id="frame">
-
-<!-- 1 ----------------------------------------------------------------->
-<section class="slide dark">
-  <div>
-    <div style="font-size:16px;color:var(--soft)">RSU · Datu zinātnes rīki · noslēguma projekts (B iespēja)</div>
-    <h1 style="font-size:46px;line-height:1.12;margin-top:26px;max-width:1080px">IT atbalsta pieteikumu triāža ar lokālu Tildes valodas modeli</h1>
-    <div style="font-size:21px;color:#e6e9ee;margin-top:26px">TildeOpen 8B, pielāgots ar QLoRA uz bezmaksas Google Colab T4 GPU</div>
-    <div style="background:var(--dark-card);border-radius:14px;padding:22px 26px;margin-top:40px;width:760px;font:18px 'Courier New',monospace;color:var(--carmine-soft)">{"kategorija": "drošība", "prioritāte": "P1"}</div>
-    <div style="font-size:15px;color:var(--soft);margin-top:60px">2026</div>
-  </div>
-  <aside>Labdien! Mans noslēguma projekts ir B iespēja: lokāla valodas modeļa pielāgošana konkrētam biznesa uzdevumam. Es pielāgoju Tildes atvērto latviešu valodas modeli TildeOpen, lai tas automātiski šķirotu IT atbalsta pieteikumus: katram pieteikumam noteiktu kategoriju, tas ir, kurai komandai to nodot, un prioritāti, tas ir, cik ātri jāreaģē. Viss darbojas uz bezmaksas Google Colab GPU. Prezentācijā parādīšu problēmu, datus, ceļu līdz modelim, rezultātus pirms un pēc apmācības un demo.</aside>
+<!-- ================================================================ Titulslaids -->
+<section class="center title-block">
+  <h1>IT atbalsta pieteikumu triāža ar lokālu Tildes valodas modeli</h1>
+  <p class="subtitle">TildeOpen 8B + QLoRA uz bezmaksas Google Colab T4 GPU</p>
+  <p class="author">Jolanta Stutane · Datu zinātnes rīki, noslēguma projekts (B iespēja)</p>
+  <aside class="notes">
+    <p>(0:00) Labdien! Mans noslēguma projekts ir B iespēja: lokāla valodas modeļa pielāgošana konkrētam biznesa uzdevumam. Es pielāgoju Tildes atvērto latviešu valodas modeli TildeOpen, lai tas automātiski šķirotu IT atbalsta pieteikumus: katram pieteikumam noteiktu kategoriju, tas ir, kurai komandai to nodot, un prioritāti, tas ir, cik ātri jāreaģē. Viss darbojas uz bezmaksas Google Colab GPU.</p>
+  </aside>
 </section>
 
-<!-- 2 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Problēma: kritisks pieteikums gaida rindā</div>
-  <div class="sub">IT atbalsta dienests organizācijai ar ~1000 darbiniekiem; pieteikumi latviešu valodā e-pastā un portālā</div>
-  <div class="body">
-  <div class="row" style="margin-top:34px">
-    <div class="card" style="flex:1;height:260px"><div class="big">~150</div><div class="h" style="margin-top:18px">pieteikumu dienā</div><div class="d">pieņēmums šāda izmēra organizācijai</div></div>
-    <div class="card" style="flex:1;height:260px"><div class="big">~1 min</div><div class="h" style="margin-top:18px">katra pieteikuma šķirošana</div><div class="d">izlasīt, noteikt kategoriju un prioritāti, pārsūtīt</div></div>
-    <div class="card" style="flex:1;height:260px"><div class="big">≈2,5 h</div><div class="h" style="margin-top:18px">dispečera darbs dienā</div><div class="d">150 × 1 min, tikai šķirošanai</div></div>
-  </div>
-  <div class="card rose" style="margin-top:26px">
-    <div class="h" style="color:var(--carmine)">Galvenais risks nav laiks, bet ātrums</div>
-    <div style="font-size:16px;margin-top:8px;line-height:1.4">Aktīvs drošības incidents vai visai nodaļai nestrādājoša sistēma var gaidīt rindā starp jautājumiem par jaunu peli, un nepareizi novirzīts pieteikums zaudē laiku, līdz atgriežas pie dispečera.</div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>2 / 10</span></div>
-  <aside>Iedomāsimies IT atbalsta dienestu organizācijā ar apmēram tūkstoš darbiniekiem. Pieteikumi pienāk e-pastā vai portālā latviešu valodā. Dispečers katru pieteikumu izlasa, nosaka, par ko tas ir un cik steidzams, un nodod atbildīgajai komandai. Ja pieņemam 150 pieteikumus dienā un minūti katram, tās ir divarpus stundas darba dienā tikai šķirošanai. Šie skaitļi ir pieņēmumi. Bet vēl svarīgāks ir ātrums: aktīvs drošības incidents var gaidīt rindā starp jautājumiem par jaunu peli.</aside>
-</section>
-
-<!-- 3 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Risinājums: modelis piešķir kategoriju un prioritāti</div>
-  <div class="sub">Sistēma pēc kategorijas izvēlas komandu, pēc prioritātes reakcijas laiku; dispečers pārbauda ieteikumu</div>
-  <div class="body">
-  <div class="row" style="margin-top:34px;gap:12px">
-    <div class="card" style="flex:1;height:300px"><div class="badge">1</div><div class="h" style="margin-top:16px">Pieteikums</div><div class="d">„Saņēmu e-pastu no 'bankas', uzklikšķināju un ievadīju darba paroli…”</div></div>
-    <div class="arrow">➜</div>
-    <div class="card" style="flex:1;height:300px"><div class="badge">2</div><div class="h" style="margin-top:16px">TildeOpen 8B + LoRA</div><div class="d">lokāls modelis, 4 biti, bezmaksas T4 GPU</div></div>
-    <div class="arrow">➜</div>
-    <div class="card" style="flex:1;height:300px"><div class="badge">3</div><div class="h" style="margin-top:16px">JSON atbilde</div><div class="mono" style="margin-top:8px">{"kategorija": "drošība",
-"prioritāte": "P1"}</div></div>
-    <div class="arrow">➜</div>
-    <div class="card" style="flex:1;height:300px"><div class="badge">4</div><div class="h" style="margin-top:16px">Rinda</div><div class="d">Drošības incidentu komanda · reakcija 15 minūtēs</div></div>
-  </div>
-  <div class="row" style="margin-top:30px">
-    <div style="flex:1"><div class="h" style="font-size:16px">7 kategorijas</div><div class="d">piekļuve · aparatūra · programmatūra · tīkls · e-pasts · drošība · pieprasījums</div></div>
-    <div style="flex:1"><div class="h" style="font-size:16px">4 prioritātes (ITIL)</div><div class="d"><b style="color:var(--carmine)">P1</b> kritiska · <b>P2</b> augsta · <b>P3</b> vidēja · <b>P4</b> zema</div></div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>3 / 10</span></div>
-  <aside>Risinājums ir šāds. Pieteikums tiek nodots modelim, modelis atgriež JSON ar kategoriju un prioritāti, un sistēma pēc kategorijas izvēlas komandu, bet pēc prioritātes reakcijas laiku. Ir septiņas kategorijas, no piekļuves līdz pieprasījumiem, un četras prioritātes pēc ITIL principa: ietekme reiz steidzamība. Šajā piemērā darbinieks ievadījis paroli krāpnieciskā lapā, tātad tas ir aktīvs drošības incidents ar augstāko prioritāti, un pieteikums nonāk pie drošības komandas ar reakciju piecpadsmit minūtēs. Modelis ir ieteikums: dispečers to pārbauda.</aside>
-</section>
-
-<!-- 4 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Kāpēc lokāls modelis, nevis mākoņa AI</div>
-  <div class="body notitle-sub">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px">
-    <div class="card" style="display:flex;gap:20px;height:225px"><div class="badge" style="width:58px;height:58px;font-size:22px">§</div><div><div class="h" style="font-size:20px">Konfidencialitāte un GDPR</div><div class="d">Pieteikumos ir sistēmu nosaukumi, darbinieku vārdi, klientu dati, pat paroles. Lokāls modelis tos apstrādā organizācijas infrastruktūrā.</div></div></div>
-    <div class="card" style="display:flex;gap:20px;height:225px"><div class="badge" style="width:58px;height:58px;font-size:18px">LV</div><div><div class="h" style="font-size:20px">Latviešu valoda</div><div class="d">TildeOpen ir apmācīts Eiropas valodām: latviešu valodas perplexity ir tikpat zema kā angļu, vācu un čehu.</div></div></div>
-    <div class="card" style="display:flex;gap:20px;height:225px"><div class="badge" style="width:58px;height:58px;font-size:22px">✓</div><div><div class="h" style="font-size:20px">Organizācijas noteikumi</div><div class="d">Kas ir P1, nosaka organizācija. Pielāgošana tos iemāca modelim; piemēri promptā to nespēja.</div></div></div>
-    <div class="card" style="display:flex;gap:20px;height:225px"><div class="badge" style="width:58px;height:58px;font-size:22px">€</div><div><div class="h" style="font-size:20px">Izmaksas un kontrole</div><div class="d">Atvērta licence CC-BY-4.0, nav maksas par pieprasījumu, modelis nemainās bez brīdinājuma. Pietiek ar 15 GB GPU.</div></div></div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>4 / 10</span></div>
-  <aside>Kāpēc lokāls modelis, nevis, piemēram, ChatGPT? Pirmkārt, konfidencialitāte: IT pieteikumos ir iekšējā informācija, sistēmu nosaukumi, darbinieku vārdi un reizēm pat paroles. Tos nedrīkst sūtīt ārējam pakalpojumam. Otrkārt, latviešu valoda: Tildes modelis ir veidots Eiropas valodām, un es izmērīju, ka latviešu tekstu tas saprot tikpat labi kā angļu. Treškārt, prioritāti nosaka organizācijas noteikumi, un tos var iemācīt tikai ar pielāgošanu. Un ceturtkārt, atvērta licence un nekādas maksas par katru pieprasījumu.</aside>
-</section>
-
-<!-- 5 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Dati: 340 sintētiski IT pieteikumi latviešu valodā</div>
-  <div class="sub">Ģenerēja MI asistents pēc maniem marķēšanas noteikumiem; reālu organizāciju dati netika izmantoti</div>
-  <div class="body">
-  <div class="row" style="margin-top:30px;gap:40px">
-    <div class="col" style="width:520px;gap:14px">
-      <div class="card" style="display:flex;align-items:center;gap:24px;padding:14px 22px"><div class="big" style="font-size:34px;color:var(--ink);width:70px">210</div><div><div class="h" style="font-size:17px">train</div><div class="d" style="margin-top:2px">modelis mācās no šiem piemēriem</div></div></div>
-      <div class="card" style="display:flex;align-items:center;gap:24px;padding:14px 22px"><div class="big" style="font-size:34px;color:var(--ink);width:70px">30</div><div><div class="h" style="font-size:17px">validation</div><div class="d" style="margin-top:2px">zaudējuma mērīšana apmācības laikā</div></div></div>
-      <div class="card" style="display:flex;align-items:center;gap:24px;padding:14px 22px"><div class="big" style="font-size:34px;color:var(--ink);width:70px">50</div><div><div class="h" style="font-size:17px">test</div><div class="d" style="margin-top:2px">novērtēšana pirms un pēc, kļūdu analīze</div></div></div>
-      <div class="card rose" style="display:flex;align-items:center;gap:24px;padding:14px 22px"><div class="big" style="font-size:34px;width:70px">50</div><div><div class="h" style="font-size:17px">holdout</div><div class="d" style="margin-top:2px">galīgais novērtējums, izmantots vienu reizi</div></div></div>
+<!-- ================================================================ 1 · Problēma -->
+<section>
+  <section class="center" data-background-color="#1a1a1a">
+    <h1>1 · Problēma</h1>
+    <div style="color:white; margin-top:40px;">
+      <p><span class="accent" style="font-size:3.2em; font-weight:bold;">≈2,5 stundas</span></p>
+      <p style="font-size:1.1em;">dienā dispečers pavada, tikai šķirojot IT pieteikumus.</p>
     </div>
-    <div style="flex:1">
-      <div class="h" style="font-size:16px;margin-bottom:34px">Prioritātes train kopā: kritisku ir apzināti maz</div>
-      <div class="bars" style="height:230px;gap:22px">
-        <div class="group"><div class="bar" style="height:38.6%;background:var(--carmine)"><span>27</span></div></div>
-        <div class="group"><div class="bar" style="height:77.1%;background:var(--carmine)"><span>54</span></div></div>
-        <div class="group"><div class="bar" style="height:100%;background:var(--carmine)"><span>70</span></div></div>
-        <div class="group"><div class="bar" style="height:84.3%;background:var(--carmine)"><span>59</span></div></div>
+    <aside class="notes">
+      <p>(0:20) Iedomāsimies IT atbalsta dienestu organizācijā ar apmēram tūkstoš darbiniekiem. Pieteikumi pienāk e-pastā vai portālā latviešu valodā. Dispečers katru pieteikumu izlasa, nosaka, par ko tas ir un cik steidzams, un nodod atbildīgajai komandai. 150 pieteikumi dienā, apmēram minūte katram: divarpus stundas tikai šķirošanai. Tie ir pieņēmumi, nevis mērījumi.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Problēma: kritisks pieteikums gaida rindā</h2>
+    <div class="cards">
+      <div class="card"><b class="big">~150</b><b>pieteikumu dienā</b><br>organizācija ar ~1000 darbiniekiem</div>
+      <div class="card"><b class="big">~1 min</b><b>katra šķirošana</b><br>izlasīt, noteikt kategoriju un prioritāti, pārsūtīt</div>
+      <div class="card"><b class="big">≈2,5 h</b><b>dispečera darbs dienā</b><br>150 × 1 min (pieņēmums)</div>
+    </div>
+    <div class="callout"><b class="accent">Galvenais risks nav laiks, bet ātrums:</b> aktīvs drošības incidents vai visai nodaļai nestrādājoša sistēma var gaidīt rindā starp jautājumiem par jaunu peli.</div>
+    <aside class="notes">
+      <p>(0:40) Bet vēl svarīgāks par laiku ir ātrums. Ja kāds ir ievadījis paroli krāpnieciskā lapā vai visai grāmatvedībai algu dienā nestrādā sistēma, šis pieteikums nedrīkst gaidīt rindā starp jautājumiem par jaunu peli. Un nepareizi novirzīts pieteikums zaudē laiku, līdz atgriežas pie dispečera.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Risinājums: modelis piešķir kategoriju un prioritāti</h2>
+    <div class="pipeline">
+      <span class="step">pieteikums<br>latviešu valodā</span><span class="arrow">→</span>
+      <span class="step">prompts:<br>uzdevums + pieteikums</span><span class="arrow">→</span>
+      <span class="step">TildeOpen 8B<br>(4 biti) + LoRA</span><span class="arrow">→</span>
+      <span class="step">JSON:<br>kategorija, prioritāte</span><span class="arrow">→</span>
+      <span class="step key">komanda +<br>reakcijas laiks</span>
+    </div>
+    <p style="margin-top:0.7em;"><code class="json" style="font-size:0.95em;">{"kategorija": "drošība", "prioritāte": "P1"}</code></p>
+    <div class="columns" style="margin-top:0.6em;">
+      <div class="column"><p style="font-size:0.9em;"><b>7 kategorijas:</b> piekļuve · aparatūra · programmatūra · tīkls · e-pasts · drošība · pieprasījums</p></div>
+      <div class="column"><p style="font-size:0.9em;"><b>4 prioritātes (ITIL):</b> <span class="accent"><b>P1</b></span> kritiska · <b>P2</b> augsta · <b>P3</b> vidēja · <b>P4</b> zema</p></div>
+    </div>
+    <aside class="notes">
+      <p>(1:10) Risinājums: pieteikums kopā ar uzdevumu tiek nodots modelim, modelis atgriež JSON ar kategoriju un prioritāti, un sistēma pēc kategorijas izvēlas komandu, bet pēc prioritātes reakcijas laiku. Ir septiņas kategorijas un četras prioritātes pēc ITIL principa: ietekme reiz steidzamība. Piemēram, ievadīta parole krāpnieciskā lapā ir drošība un P1, un tā nonāk pie drošības komandas ar reakciju piecpadsmit minūtēs. Modelis ir ieteikums: dispečers to pārbauda.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Kāpēc lokāls modelis, nevis mākoņa AI</h2>
+    <div class="cards" style="flex-wrap:wrap;">
+      <div class="card" style="flex:1 1 45%;"><b class="accent">§ Konfidencialitāte un GDPR</b><br>Pieteikumos ir sistēmu nosaukumi, darbinieku vārdi, klientu dati, pat paroles. Lokāls modelis tos apstrādā organizācijas infrastruktūrā.</div>
+      <div class="card" style="flex:1 1 45%;"><b class="accent">LV Latviešu valoda</b><br>TildeOpen ir apmācīts Eiropas valodām: latviešu teksta perplexity ir tikpat zema kā angļu, vācu un čehu.</div>
+      <div class="card" style="flex:1 1 45%;"><b class="accent">✓ Organizācijas noteikumi</b><br>Kas ir P1, nosaka organizācija. Pielāgošana tos iemāca modelim; piemēri promptā to nespēja.</div>
+      <div class="card" style="flex:1 1 45%;"><b class="accent">€ Izmaksas un kontrole</b><br>Atvērta licence CC-BY-4.0, nav maksas par pieprasījumu, pietiek ar vienu 15 GB GPU.</div>
+    </div>
+    <aside class="notes">
+      <p>(1:50) Kāpēc lokāls modelis, nevis, piemēram, ChatGPT? Pirmkārt, konfidencialitāte: IT pieteikumos ir iekšējā informācija un reizēm pat paroles, tos nedrīkst sūtīt ārējam pakalpojumam. Otrkārt, latviešu valoda: es izmērīju, ka Tildes modelis latviešu tekstu saprot tikpat labi kā angļu. Treškārt, prioritāti nosaka organizācijas noteikumi, un tos var iemācīt tikai ar pielāgošanu. Un ceturtkārt, atvērta licence un nekādas maksas par katru pieprasījumu.</p>
+    </aside>
+  </section>
+</section>
+
+<!-- ================================================================ 2 · Dati -->
+<section>
+  <section class="center" data-background-color="#1a1a1a">
+    <h1>2 · Dati</h1>
+    <span class="kicker">340 sintētiski IT pieteikumi latviešu valodā</span>
+    <aside class="notes"><p>(2:30) Tagad par datiem.</p></aside>
+  </section>
+
+  <section>
+    <h2>Četras kopas, katrai sava loma</h2>
+    <div class="columns">
+      <div class="column">
+        <table>
+          <thead><tr><th>Kopa</th><th>Pieteikumi</th><th>Kam izmanto</th></tr></thead>
+          <tbody>
+            <tr><td>train</td><td>210</td><td>modelis mācās no šiem</td></tr>
+            <tr><td>validation</td><td>30</td><td>zaudējums apmācības laikā</td></tr>
+            <tr><td>test</td><td>50</td><td>pirms un pēc, kļūdu analīze</td></tr>
+            <tr><td><b class="accent">holdout</b></td><td><b class="accent">50</b></td><td><b class="accent">galīgais novērtējums, vienu reizi</b></td></tr>
+          </tbody>
+        </table>
+        <p class="note-small" style="margin-top:0.8em;">Pieteikumus ģenerēja MI asistents pēc maniem marķēšanas noteikumiem (7 kategorijas, P1–P4, 9 robežgadījumu noteikumi); es tos pārskatīju. Reālu organizāciju dati netika izmantoti.</p>
       </div>
-      <div class="bar-labels" style="gap:22px"><div>P1 kritiska</div><div>P2 augsta</div><div>P3 vidēja</div><div>P4 zema</div></div>
-      <div class="d" style="margin-top:20px">• 7 kategorijas, 30 katrā train kopā; 9 robežgadījumu noteikumi<br>• Grūtības: IT žargons („VPN nekonektējas”), bez garumzīmēm, ietekme no konteksta („visam stāvam”)<br>• Validācijas skripts: formāts, dublikāti, tuvi dublikāti starp kopām</div>
-    </div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>5 / 10</span></div>
-  <aside>Dati. Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. Kopā ir 340 pieteikumi: 210 apmācībai, 30 validācijai, 50 testam un 50 atsevišķai holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē. Lai dati nebūtu pārāk vienkārši, tajos ir IT žargons, teksti bez garumzīmēm un situācijas, kur ietekme jāsaprot no konteksta.</aside>
-</section>
-
-<!-- 6 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Ceļš līdz modelim: no 30B uz Tildes 8B</div>
-  <div class="sub">Pasniedzējs neatļāva maksas GPU, tāpēc viss jādara uz bezmaksas Colab T4 ar 15 GB atmiņas</div>
-  <div class="body">
-  <div class="row" style="margin-top:32px;gap:12px">
-    <div class="card" style="flex:1;height:310px"><div style="display:flex;justify-content:space-between"><div class="badge">1</div><div style="font-size:28px;color:var(--muted)">✗</div></div><div class="h" style="margin-top:16px">TildeOpen-30b uz maksas L4</div><div class="d">strādāja (80 % pareizi), bet maksas GPU nav atļauts</div></div>
-    <div class="arrow">➜</div>
-    <div class="card" style="flex:1;height:310px"><div style="display:flex;justify-content:space-between"><div class="badge">2</div><div style="font-size:28px;color:var(--muted)">✗</div></div><div class="h" style="margin-top:16px">30B uz bezmaksas T4, 4 biti</div><div class="d">17 GB > 15 GB: neietilpst atmiņā</div></div>
-    <div class="arrow">➜</div>
-    <div class="card" style="flex:1;height:310px"><div style="display:flex;justify-content:space-between"><div class="badge">3</div><div style="font-size:28px;color:var(--muted)">✗</div></div><div class="h" style="margin-top:16px">30B, saspiests līdz 2 bitiem</div><div class="d">ietilpst, bet perplexity 143 un NaN: modelis „salūzis”</div></div>
-    <div class="arrow">➜</div>
-    <div class="card greenbg" style="flex:1;height:310px"><div style="display:flex;justify-content:space-between"><div class="badge green">4</div><div style="font-size:28px;color:var(--green);font-weight:700">✓</div></div><div class="h" style="margin-top:16px">Tildes saspiestais TildeOpen 8B</div><div class="d">4,9 GB, latviešu valodu saprot labi, apmācība stabila</div></div>
-  </div>
-  <div class="card rose" style="margin-top:26px;font-size:16px;line-height:1.4"><b style="color:var(--carmine)">Mācība:</b> uzdevums prasa „Tildes atvērtā koda modeli”, nevis konkrēti 30B. Visi neveiksmīgie mēģinājumi ar mērījumiem ir dokumentēti logā (UZDEVUMA_IZPILDE.md).</div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>6 / 10</span></div>
-  <aside>Šis bija interesantākais projekta posms. Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B modelis pat saspiests līdz četriem bitiem aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: tā aizņem nepilnus 5 gigabaitus un latviešu valodu saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.</aside>
-</section>
-
-<!-- 7 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Apmācība: QLoRA uz bezmaksas T4</div>
-  <div class="sub">Bāzes modelis 4 bitos paliek nemainīts; mācās tikai mazi LoRA adapteri</div>
-  <div class="body">
-  <div class="row" style="margin-top:30px;gap:40px">
-    <div class="col" style="width:560px;gap:26px">
-      <div style="display:flex;gap:22px;align-items:baseline"><div class="big" style="font-size:34px;width:190px;flex:none">6,4 min</div><div style="font-size:18px">apmācība: 210 piemēri × 3 epohas, 81 solis, Unsloth</div></div>
-      <div style="display:flex;gap:22px;align-items:baseline"><div class="big" style="font-size:34px;width:190px;flex:none">0,74 %</div><div style="font-size:18px">apmācāmo parametru (61 milj. no 8,2 mljrd.), LoRA r&nbsp;=&nbsp;16</div></div>
-      <div style="display:flex;gap:22px;align-items:baseline"><div class="big" style="font-size:34px;width:190px;flex:none">10,1 GB</div><div style="font-size:18px">maksimālā GPU atmiņa no 15 GB</div></div>
-      <div style="display:flex;gap:22px;align-items:baseline"><div class="big" style="font-size:34px;width:190px;flex:none">233 MB</div><div style="font-size:18px">adapteris, privātā Hugging Face repozitorijā</div></div>
-    </div>
-    <div style="flex:1">
-      <svg viewBox="0 0 560 330" width="600" height="354" role="img" aria-label="Zaudējuma grafiks">
-        <g stroke="#e3e6ea" stroke-width="1">
-          <line x1="50" y1="20" x2="545" y2="20"/><line x1="50" y1="85" x2="545" y2="85"/><line x1="50" y1="150" x2="545" y2="150"/>
-          <line x1="50" y1="215" x2="545" y2="215"/><line x1="50" y1="280" x2="545" y2="280" stroke="#c9ced4"/>
-        </g>
-        <g font-size="12" fill="#5f6875" text-anchor="end"><text x="42" y="24">0,16</text><text x="42" y="89">0,12</text><text x="42" y="154">0,08</text><text x="42" y="219">0,04</text><text x="42" y="284">0</text></g>
-        <!-- x: steps 9..81 -> 60..535; y: value v -> 280 - v/0.16*260 -->
-        <polyline fill="none" stroke="#256abf" stroke-width="2.5" points="60,23.3 119.4,111 178.8,62.3 238.1,182.5 297.5,232.9 356.9,260.5 416.3,247.5 475.6,258.9 535,257.3"/>
-        <polyline fill="none" stroke="#9e3039" stroke-width="2.5" points="60,39.5 119.4,94.8 178.8,112.6 238.1,171.1 297.5,146.8 356.9,167.9 416.3,184.1 475.6,187.4 535,192.2"/>
-        <g fill="#9e3039"><circle cx="60" cy="39.5" r="4"/><circle cx="119.4" cy="94.8" r="4"/><circle cx="178.8" cy="112.6" r="4"/><circle cx="238.1" cy="171.1" r="4"/><circle cx="297.5" cy="146.8" r="4"/><circle cx="356.9" cy="167.9" r="4"/><circle cx="416.3" cy="184.1" r="4"/><circle cx="475.6" cy="187.4" r="4"/><circle cx="535" cy="192.2" r="4"/></g>
-        <g font-size="12" fill="#5f6875" text-anchor="middle"><text x="60" y="300">9</text><text x="178.8" y="300">27</text><text x="297.5" y="300">45</text><text x="416.3" y="300">63</text><text x="535" y="300">81</text><text x="297" y="322">apmācības solis</text></g>
-      </svg>
-      <div class="legend"><span><i style="background:var(--blue)"></i>train loss</span><span><i style="background:var(--carmine)"></i>validation loss (dati, ko modelis neredz)</span></div>
-    </div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>7 / 10</span></div>
-  <aside>Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie: 61 miljons parametru jeb 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes un aizņēma 10 gigabaitus atmiņas. Grafikā redzams, ka zaudējums krīt gan apmācības, gan validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus. Gatavais adapteris ir 233 megabaiti un glabājas privātā Hugging Face repozitorijā.</aside>
-</section>
-
-<!-- 8 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Rezultāts: pareizi divreiz biežāk nekā pirms apmācības</div>
-  <div class="sub">Holdout kopa: 50 pieteikumi, ko modelis neredzēja un kas netika izmantoti nevienā lēmumā</div>
-  <div class="body">
-  <div class="row" style="margin-top:44px;gap:44px">
-    <div style="flex:1">
-      <div class="bars" style="height:380px">
-        <div class="group"><div class="bar" style="height:58%;background:var(--grey-bar)"><span>58</span></div><div class="bar" style="height:84%;background:var(--carmine)"><span>84</span></div></div>
-        <div class="group"><div class="bar" style="height:52%;background:var(--grey-bar)"><span>52</span></div><div class="bar" style="height:80%;background:var(--carmine)"><span>80</span></div></div>
-        <div class="group"><div class="bar" style="height:28%;background:var(--grey-bar)"><span>28</span></div><div class="bar" style="height:64%;background:var(--carmine)"><span>64</span></div></div>
-        <div class="group"><div class="bar" style="height:37%;background:var(--grey-bar)"><span>37</span></div><div class="bar" style="height:78%;background:var(--carmine)"><span>78</span></div></div>
+      <div class="column chart">
+        <p style="font-size:0.75em; font-weight:700; margin:0 0 1.6em;">Prioritātes train kopā: kritisku ir apzināti maz</p>
+        <div class="bars" style="height:280px;">
+          <div class="group"><div class="bar red" style="height:38.6%"><span>27</span></div></div>
+          <div class="group"><div class="bar red" style="height:77.1%"><span>54</span></div></div>
+          <div class="group"><div class="bar red" style="height:100%"><span>70</span></div></div>
+          <div class="group"><div class="bar red" style="height:84.3%"><span>59</span></div></div>
+        </div>
+        <div class="bar-labels"><div>P1</div><div>P2</div><div>P3</div><div>P4</div></div>
       </div>
-      <div class="bar-labels"><div>Kategorija %</div><div>Prioritāte %</div><div>Abi pareizi %</div><div>P1 precizitāte %</div></div>
-      <div class="legend"><span><i style="background:var(--grey-bar)"></i>pirms: bāzes modelis + 4 piemēri promptā</span><span><i style="background:var(--carmine)"></i>pēc: pielāgotais modelis, bez piemēriem</span></div>
     </div>
-    <div class="col" style="width:330px;gap:20px">
-      <div class="card rose"><div class="big" style="font-size:38px">28 % → 64 %</div><div style="font-size:15px;margin-top:10px">gan kategorija, gan prioritāte pareiza (testa kopā 22 % → 70 %)</div></div>
-      <div class="card"><div class="big" style="font-size:38px;color:var(--ink)">7 no 7</div><div class="d" style="margin-top:10px">kritiskie (P1) atpazīti; P1 piešķirts 9 pieteikumiem, nevis 19</div></div>
-    </div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>8 / 10</span></div>
-  <aside>Rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm. Tagad parādīšu, kā tas izskatās demo. [Pārslēdzies uz Gradio demo.]</aside>
+    <aside class="notes">
+      <p>(2:35) Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Kā izskatās pieteikumi</h2>
+    <table>
+      <thead><tr><th style="width:62%;">pieteikums</th><th>kategorija</th><th>prioritāte</th></tr></thead>
+      <tbody>
+        <tr><td>nav interneta tikai manam datoram, telefonam caur to pašu wifi viss ok. restartēju, nepalīdz. nevaru strādāt</td><td>tīkls</td><td>P2</td></tr>
+        <tr><td>Dators pēkšņi parādīja ziņu, ka visi faili ir šifrēti un jāmaksā bitkoinos…</td><td>drošība</td><td class="accent"><b>P1</b></td></tr>
+        <tr><td>Outlook kalendārā atkārtotās sapulces pēc laika maiņas rāda par stundu agrāk. Kolēģiem pareizi.</td><td>e-pasts</td><td>P3</td></tr>
+        <tr><td>Mūsu nodaļai vajadzētu kopīgu kalendāru 'Atvaļinājumi', lai visi var redzēt un pievienot.</td><td>pieprasījums</td><td>P4</td></tr>
+      </tbody>
+    </table>
+    <p class="note-small" style="margin-top:0.8em;">Grūtības: IT žargons („VPN nekonektējas”), teksti bez garumzīmēm, ietekme no konteksta („visam stāvam”, „kolēģiem strādā”). Validācijas skripts pārbauda formātu, dublikātus un tuvus dublikātus starp kopām.</p>
+    <aside class="notes">
+      <p>(3:05) Šādi izskatās pieteikumi. Daži ir rakstīti bez garumzīmēm, kā cilvēki raksta steigā. Ietekme bieži jāsaprot no konteksta: "tikai manam datoram" ir P2, bet "visai nodaļai" būtu P1. Validācijas skripts pārbauda, lai testa kopā nebūtu gandrīz tādi paši pieteikumi kā apmācībā, citādi rezultāts būtu pārāk optimistisks.</p>
+    </aside>
+  </section>
 </section>
 
-<!-- 9 ----------------------------------------------------------------->
-<section class="slide">
-  <div class="title">Kur modelis kļūdās un kā mazināt risku</div>
-  <div class="body notitle-sub">
-  <div class="row" style="margin-top:30px;gap:36px">
-    <div class="col" style="flex:1;gap:14px">
-      <div class="h">Biežākās kļūdas (testa kopa, 15 no 50)</div>
-      <div class="card"><div class="h" style="color:var(--carmine);font-size:16px">pieprasījums → piekļuve (4 no 8)</div><div class="d">„…vajag viesa kontu ar lasīšanas piekļuvi arhīvam” – vārdi „konts” un „piekļuve” maldina</div></div>
-      <div class="card"><div class="h" style="color:var(--carmine);font-size:16px">prioritāte par vienu līmeni</div><div class="d">P2 → P1 vai P2 → P3; sajaukumu P1 ↔ P4 nav</div></div>
-      <div class="card"><div class="h" style="color:var(--carmine);font-size:16px">1 kritisks palaists garām</div><div class="d">uzlauzti uzņēmuma sociālo tīklu konti nosaukti par P3</div></div>
+<!-- ================================================================ 3 · Modelis -->
+<section>
+  <section class="center" data-background-color="#1a1a1a">
+    <h1>3 · Modelis</h1>
+    <span class="kicker">No 30B uz Tildes 8B, un apmācība uz bezmaksas GPU</span>
+    <aside class="notes"><p>(3:30) Tagad par modeli, un tas bija interesantākais projekta posms.</p></aside>
+  </section>
+
+  <section>
+    <h2>Ceļš līdz modelim</h2>
+    <div class="cards">
+      <div class="card bad"><b class="mark">✗</b><b>1. TildeOpen-30b, maksas L4</b><br>strādāja (80 % pareizi), bet maksas GPU nav atļauts</div>
+      <div class="card bad"><b class="mark">✗</b><b>2. 30B uz bezmaksas T4, 4 biti</b><br>17 GB &gt; 15 GB: neietilpst</div>
+      <div class="card bad"><b class="mark">✗</b><b>3. 30B, 2 biti</b><br>ietilpst, bet perplexity 143 un NaN: „salūzis”</div>
+      <div class="card good"><b class="mark">✓</b><b>4. Tildes TildeOpen 8B</b><br>4,9 GB, latviešu valodu saprot labi, apmācība stabila</div>
     </div>
-    <div class="col" style="flex:1;gap:14px">
-      <div class="h">Riski un mazināšana</div>
-      <div class="card greenbg"><div class="h" style="color:var(--green);font-size:16px">Modelis ir ieteikums</div><div class="d" style="color:var(--ink)">dispečers pārbauda P2 un P3; neskaidras atbildes nonāk pie cilvēka</div></div>
-      <div class="card greenbg"><div class="h" style="color:var(--green);font-size:16px">Sintētiski dati</div><div class="d" style="color:var(--ink)">pirms ieviešanas pārbaude uz reāliem, anonimizētiem pieteikumiem</div></div>
-      <div class="card greenbg"><div class="h" style="color:var(--green);font-size:16px">Robežgadījumi</div><div class="d" style="color:var(--ink)">vairāk piemēru „pieprasījums pret piekļuvi” un P1 incidentiem</div></div>
+    <div class="callout"><b class="accent">Mācība:</b> uzdevums prasa „Tildes atvērtā koda modeli”, nevis konkrēti 30B. Visi neveiksmīgie mēģinājumi ar mērījumiem ir dokumentēti logā (<code>UZDEVUMA_IZPILDE.md</code>).</div>
+    <aside class="notes">
+      <p>(3:35) Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B pat četros bitos aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti, un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: nepilni 5 gigabaiti, un latviešu valodu tā saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Apmācība: QLoRA uz bezmaksas T4</h2>
+    <div class="columns" style="align-items:center;">
+      <div class="column" style="flex:0 0 40%;">
+        <p style="font-size:0.9em; line-height:1.5;"><b class="accent" style="font-size:1.5em;">6,4 min</b><br>210 piemēri × 3 epohas, Unsloth</p>
+        <p style="font-size:0.9em; line-height:1.5;"><b class="accent" style="font-size:1.5em;">0,74 %</b><br>apmācāmo parametru (LoRA, 61 milj.)</p>
+        <p style="font-size:0.9em; line-height:1.5;"><b class="accent" style="font-size:1.5em;">10,1 GB</b><br>maksimālā GPU atmiņa no 15 GB</p>
+      </div>
+      <div class="column">
+        <svg viewBox="0 0 560 330" width="600" height="354" role="img" aria-label="Zaudējums pa apmācības soļiem">
+          <g stroke="#e6e6e6" stroke-width="1"><line x1="50" y1="20" x2="545" y2="20"/><line x1="50" y1="85" x2="545" y2="85"/><line x1="50" y1="150" x2="545" y2="150"/><line x1="50" y1="215" x2="545" y2="215"/><line x1="50" y1="280" x2="545" y2="280" stroke="#bbbbbb"/></g>
+          <g font-size="13" fill="#666" text-anchor="end"><text x="42" y="24">0,16</text><text x="42" y="89">0,12</text><text x="42" y="154">0,08</text><text x="42" y="219">0,04</text><text x="42" y="284">0</text></g>
+          <polyline fill="none" stroke="#2f6db5" stroke-width="2.5" points="60,23.3 119.4,111 178.8,62.3 238.1,182.5 297.5,232.9 356.9,260.5 416.3,247.5 475.6,258.9 535,257.3"/>
+          <polyline fill="none" stroke="#b22222" stroke-width="2.5" points="60,39.5 119.4,94.8 178.8,112.6 238.1,171.1 297.5,146.8 356.9,167.9 416.3,184.1 475.6,187.4 535,192.2"/>
+          <g fill="#b22222"><circle cx="60" cy="39.5" r="4"/><circle cx="119.4" cy="94.8" r="4"/><circle cx="178.8" cy="112.6" r="4"/><circle cx="238.1" cy="171.1" r="4"/><circle cx="297.5" cy="146.8" r="4"/><circle cx="356.9" cy="167.9" r="4"/><circle cx="416.3" cy="184.1" r="4"/><circle cx="475.6" cy="187.4" r="4"/><circle cx="535" cy="192.2" r="4"/></g>
+          <g font-size="13" fill="#666" text-anchor="middle"><text x="60" y="300">9</text><text x="178.8" y="300">27</text><text x="297.5" y="300">45</text><text x="416.3" y="300">63</text><text x="535" y="300">81</text><text x="297" y="322">apmācības solis</text></g>
+        </svg>
+        <div class="legend"><span><i class="blue"></i>train loss</span><span><i class="red"></i>validation loss (dati, ko modelis neredz)</span></div>
+      </div>
     </div>
-  </div>
-  </div>
-  <div class="footer"><span>TildeOpen 8B + QLoRA · IT atbalsta pieteikumu triāža</span><span>9 / 10</span></div>
-  <aside>Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums, uzlauzti sociālo tīklu konti, tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums: dispečers pārbauda vidējās prioritātes, un atbildes, ko nevar nolasīt, nonāk pie cilvēka. Pirms ieviešanas modelis būtu jāpārbauda uz reāliem pieteikumiem.</aside>
+    <aside class="notes">
+      <p>(4:35) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.</p>
+    </aside>
+  </section>
 </section>
 
-<!-- 10 ---------------------------------------------------------------->
-<section class="slide dark">
-  <h1 style="font-size:40px;margin-top:10px">Secinājumi</h1>
-  <div class="col" style="margin-top:36px;gap:28px">
-    <div style="display:flex;gap:24px"><div class="badge" style="width:52px;height:52px;font-size:20px">1</div><div><div style="font-size:21px;font-weight:700">Lokāls Tildes modelis strādā uz bezmaksas GPU</div><div style="font-size:16px;color:var(--soft);margin-top:6px">TildeOpen 8B, apmācība 6,4 min uz Colab T4, dati paliek organizācijā</div></div></div>
-    <div style="display:flex;gap:24px"><div class="badge" style="width:52px;height:52px;font-size:20px">2</div><div><div style="font-size:21px;font-weight:700">Pielāgošana pārspēj piemērus promptā</div><div style="font-size:16px;color:var(--soft);margin-top:6px">holdout: abi pareizi 28 % → 64 %, visi kritiskie atpazīti</div></div></div>
-    <div style="display:flex;gap:24px"><div class="badge" style="width:52px;height:52px;font-size:20px">3</div><div><div style="font-size:21px;font-weight:700">Ierobežojumi ir daļa no rezultāta</div><div style="font-size:16px;color:var(--soft);margin-top:6px">30B uz T4 nav izmantojams; neveiksmes ar mērījumiem dokumentētas</div></div></div>
+<!-- ================================================================ 4 · Rezultāti -->
+<section>
+  <section class="center" data-background-color="#1a1a1a">
+    <h1>4 · Rezultāti</h1>
+    <div style="color:white; margin-top:40px;">
+      <p><span class="accent" style="font-size:3.2em; font-weight:bold;">28 % → 64 %</span></p>
+      <p style="font-size:1.1em;">pilnīgi pareizu atbilžu uz pieteikumiem, ko modelis nekad neredzēja</p>
+    </div>
+    <aside class="notes"><p>(5:20) Un tagad rezultāti.</p></aside>
+  </section>
+
+  <section>
+    <h2>Pirms un pēc apmācības (holdout, 50 pieteikumi)</h2>
+    <div class="columns" style="align-items:flex-end;">
+      <div class="column chart" style="flex:0 0 66%;">
+        <div class="bars">
+          <div class="group"><div class="bar grey" style="height:58%"><span>58</span></div><div class="bar red" style="height:84%"><span>84</span></div></div>
+          <div class="group"><div class="bar grey" style="height:52%"><span>52</span></div><div class="bar red" style="height:80%"><span>80</span></div></div>
+          <div class="group"><div class="bar grey" style="height:28%"><span>28</span></div><div class="bar red" style="height:64%"><span>64</span></div></div>
+          <div class="group"><div class="bar grey" style="height:37%"><span>37</span></div><div class="bar red" style="height:78%"><span>78</span></div></div>
+        </div>
+        <div class="bar-labels"><div>Kategorija %</div><div>Prioritāte %</div><div>Abi pareizi %</div><div>P1 precizitāte %</div></div>
+        <div class="legend"><span><i class="grey"></i>pirms: bāzes modelis + 4 piemēri promptā</span><span><i class="red"></i>pēc: pielāgotais modelis, bez piemēriem</span></div>
+      </div>
+      <div class="column">
+        <div class="card" style="background:#fbeaea;"><b class="big">7 no 7</b>kritiskie (P1) atpazīti; P1 piešķirts 9 pieteikumiem, nevis 19</div>
+        <p class="note-small" style="margin-top:0.8em;">Testa kopā: 22 % → 70 %. Bez piemēriem promptā bāzes modelis: 0 %.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>(5:25) Rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.</p>
+    </aside>
+  </section>
+
+  <section class="center" data-background-color="#1a1a1a">
+    <h1>Demo</h1>
+    <span class="kicker">Gradio lapa uz bezmaksas Colab T4: trīs pieteikumi, ko modelis redz pirmo reizi</span>
+    <aside class="notes">
+      <p>(6:05) Tagad parādīšu, kā tas izskatās. [Pārslēdzies uz Gradio lapu.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.</p>
+      <p>1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.</p>
+      <p>2. "VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē." Modelis: tīkls, P3: traucējums, bet var strādāt.</p>
+      <p>3. "Vai varētu man uzinstalēt Miro tāfeles rīku?" Modelis: pieprasījums, P4: tā nav problēma, bet pieprasījums ar laika rezervi.</p>
+      <p>Viena pieteikuma apstrāde aizņem apmēram sekundi. [Atgriezies pie slaidiem.]</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Kur modelis kļūdās un kā mazināt risku</h2>
+    <div class="columns">
+      <div class="column">
+        <p style="font-size:0.9em;"><b>Biežākās kļūdas (testa kopa, 15 no 50)</b></p>
+        <ul>
+          <li><b class="accent">pieprasījums → piekļuve</b> (4 no 8): „vajag viesa kontu ar piekļuvi arhīvam” – vārdi „konts” un „piekļuve” maldina</li>
+          <li><b class="accent">prioritāte par vienu līmeni</b>: P2 → P1 vai P3; P1 ↔ P4 nav</li>
+          <li><b class="accent">1 kritisks palaists garām</b>: uzlauzti sociālo tīklu konti → P3</li>
+        </ul>
+      </div>
+      <div class="column">
+        <p style="font-size:0.9em;"><b>Riski un mazināšana</b></p>
+        <ul>
+          <li><b>Modelis ir ieteikums</b>: dispečers pārbauda P2 un P3; neskaidras atbildes nonāk pie cilvēka</li>
+          <li><b>Sintētiski dati</b>: pirms ieviešanas pārbaude uz reāliem, anonimizētiem pieteikumiem</li>
+          <li><b>Robežgadījumi</b>: vairāk piemēru „pieprasījums pret piekļuvi” un P1 incidentiem</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>(8:05) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.</p>
+    </aside>
+  </section>
+</section>
+
+<!-- ================================================================ 5 · Secinājumi -->
+<section class="center" data-background-color="#1a1a1a">
+  <h1>5 · Secinājumi</h1>
+  <div style="color:white; text-align:left; font-size:0.85em; margin-top:1em;">
+    <p><span class="accent"><b>1.</b></span> Lokāls Tildes modelis strādā uz bezmaksas GPU: apmācība 6,4 min, dati paliek organizācijā.</p>
+    <p><span class="accent"><b>2.</b></span> Pielāgošana pārspēj piemērus promptā: holdout 28 % → 64 %, visi kritiskie atpazīti.</p>
+    <p><span class="accent"><b>3.</b></span> Ierobežojumi ir daļa no rezultāta: 30B uz T4 nav izmantojams, un tas ir izmērīts.</p>
+    <p class="kicker" style="font-size:0.8em; margin-top:1.4em;">Tālāk: reāli anonimizēti pieteikumi · vairāk robežgadījumu · mērījums, cik daudz laika tas ietaupa</p>
   </div>
-  <div style="margin-top:48px;font-size:16px;font-weight:700;color:var(--carmine-soft)">Nākamie soļi</div>
-  <div style="font-size:16px;margin-top:8px">Reāli anonimizēti pieteikumi · vairāk robežgadījumu piemēru · mērījums, cik daudz dispečera laika ietaupa</div>
-  <aside>Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem: apmācība ilga nepilnas septiņas minūtes, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās, un visi kritiskie tika atpazīti. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi, vairāk robežgadījumu piemēru un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</aside>
+  <aside class="notes">
+    <p>(8:50) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
+  </aside>
 </section>
 
 </div></div>
 
-<div id="notes"><div class="label" id="notes-label">Piezīmes</div><div id="notes-text"></div></div>
-
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
 <script>
-  const slides = [...document.querySelectorAll(".slide")];
-  let i = 0;
-  try { i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1); } catch (e) {}
-
-  function fit() {
-    const stage = document.getElementById("stage").getBoundingClientRect();
-    const k = Math.min(stage.width / 1280, stage.height / 720) * 0.96;
-    document.getElementById("frame").style.transform = `scale(${k})`;
-  }
-  function show() {
-    slides.forEach((s, n) => s.classList.toggle("active", n === i));
-    const note = slides[i].querySelector("aside");
-    document.getElementById("notes-label").textContent = `Piezīmes · ${i + 1} / ${slides.length}`;
-    document.getElementById("notes-text").textContent = note ? note.textContent : "";
-    history.replaceState(null, "", `#${i + 1}`);
-  }
-  function go(d) { i = Math.min(Math.max(i + d, 0), slides.length - 1); show(); }
-  function toggleNotes() {
-    const on = document.body.classList.toggle("show-notes");
-    document.documentElement.style.setProperty("--notes-h", on ? "30vh" : "0px");
-    fit();
-  }
-  function toggleFull() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
-  }
-  document.addEventListener("keydown", e => {
-    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
-    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
-    else if (e.key === "Home") { i = 0; show(); }
-    else if (e.key === "End") { i = slides.length - 1; show(); }
-    else if (e.key.toLowerCase() === "n") toggleNotes();
-    else if (e.key.toLowerCase() === "f") toggleFull();
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.06,
+    hash: true, slideNumber: "c/t", controls: false, progress: true,
+    transition: "none", center: false,
+    plugins: [RevealNotes],
   });
-  document.getElementById("stage").addEventListener("click", e => { if (!e.target.closest("button")) go(e.clientX > innerWidth / 2 ? 1 : -1); });
-  let uiTimer;
-  addEventListener("mousemove", () => { document.body.classList.add("ui"); clearTimeout(uiTimer); uiTimer = setTimeout(() => document.body.classList.remove("ui"), 2000); });
-  addEventListener("resize", fit);
-  fit(); show();
 </script>
 </body>
 </html>

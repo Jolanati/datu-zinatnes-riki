@@ -1,4 +1,4 @@
-"""Builds prezentacija.pptx (10 slides, speaker notes) and runas_teksts.md.
+"""Builds prezentacija.pptx (10 slides, speaker notes). runas_teksts.md comes from prezentacija.html via notes_to_md.py.
 
 Usage: python make_deck.py   (run from any folder; writes next to this file)
 """
@@ -448,32 +448,4 @@ notes(s, "Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbo
 assert count[0] == TOTAL, count[0]
 prs.save(OUT)
 
-# ---------------------------------------------------------------- runas teksts
-titles = ["Titulslaids", "Problēma", "Risinājums", "Kāpēc lokāls modelis", "Dati", "Ceļš līdz modelim",
-          "Apmācība", "Rezultāts", "Kļūdas un riski", "Secinājumi"]
-times = ["0:30", "0:45", "0:50", "0:50", "0:50", "1:10", "0:50", "0:50", "0:50", "0:40"]
-md = ["# Prezentācijas ieraksts: plāns un runas teksts", "",
-      "Slaidi: [prezentacija.html](prezentacija.html) (galvenā versija: atver pārlūkā, ← → pārslēdz slaidus, **N** atver piezīmes ar šo tekstu, **F** pilnekrāns) "
-      "un [prezentacija.pptx](prezentacija.pptx) (tas pats saturs PowerPoint formātā, teksts slaidu piezīmēs).",
-      "Kopā ~9–10 min: slaidi ~8 min + demo ~2 min (pēc 8. slaida).", "",
-      "## Pirms ieraksta", "",
-      "1. Palaid [IT_pieteikumu_triaza_demo.ipynb](../IT_pieteikumu_triaza_demo.ipynb) uz Colab T4 (Run All, ~10 min) un pārliecinies, ka Gradio lapa atveras.",
-      "2. Izmēģini 3 demo pieteikumus (zemāk) un pārbaudi, ka rezultāts ir tāds, kā gaidīts.",
-      "3. Ierakstā nerādi tokenus un Gradio publisko saiti (adreses joslā); lapa ir redzama arī notebook izvadē.",
-      "4. Pēc ieraksta palaid `demo.close()` šūnu un izslēdz Colab serveri.", "",
-      "## Runas teksts", ""]
-for i, (t, m, n) in enumerate(zip(titles, times, NOTES), 1):
-    md += [f"### {i}. {t} (~{m})", "", n, ""]
-    if i == 8:
-        md += ["### Demo (~2 min, pēc 8. slaida)", "",
-               "„Šī ir Gradio lapa, kas darbojas uz bezmaksas Colab GPU. Ierakstīšu trīs pieteikumus.”", "",
-               "| # | Pieteikums | Gaidāms |",
-               "|---|---|---|",
-               "| 1 | Saņēmu e-pastu no 'bankas' ar saiti, uzklikšķināju un ievadīju darba paroli, tagad saprotu, ka tas bija krāpnieciski! | drošība, 🔴 P1 → Drošības incidentu komanda |",
-               "| 2 | VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē. | tīkls, 🟡 P3 → Tīkla komanda |",
-               "| 3 | Vai varētu man uzinstalēt Miro tāfeles rīku? Nākamnedēļ vadu darbnīcu ar partneriem. | pieprasījums, 🟢 P4 → Pakalpojumu pieprasījumu komanda |", "",
-               "Pie katra: „Modelis noteica kategoriju … un prioritāti …, un sistēma to nosūta komandai … ar reakcijas laiku …”. "
-               "Pie 1. piemēra: „Tas ir aktīvs drošības incidents, tāpēc augstākā prioritāte.” Pie 3.: „Tā nav problēma, bet pieprasījums ar laika rezervi.”", "",
-               "Ja gribi, pievieno arī vienu savu pieteikumu no darba pieredzes. Ja modelis kļūdās, tas ir labs brīdis pateikt: „Lūk, robežgadījums, ko parādīšu nākamajā slaidā.”", ""]
-(HERE / "runas_teksts.md").write_text("\n".join(md), encoding="utf-8")
-print("saved", OUT, "and runas_teksts.md")
+print("saved", OUT, "(speech script: python notes_to_md.py, from prezentacija.html)")

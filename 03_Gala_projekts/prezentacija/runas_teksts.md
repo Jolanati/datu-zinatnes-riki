@@ -1,67 +1,97 @@
-# Prezentācijas ieraksts: plāns un runas teksts
+# Prezentācijas ieraksts: runas teksts
 
-Slaidi: [prezentacija.html](prezentacija.html) (galvenā versija: atver pārlūkā, ← → pārslēdz slaidus, **N** atver piezīmes ar šo tekstu, **F** pilnekrāns) un [prezentacija.pptx](prezentacija.pptx) (tas pats saturs PowerPoint formātā, teksts slaidu piezīmēs).
-Kopā ~9–10 min: slaidi ~8 min + demo ~2 min (pēc 8. slaida).
+Ģenerēts no [prezentacija.html](prezentacija.html) runātāja piezīmēm (`python notes_to_md.py`). Laika atzīmes iekavās ir aptuvenas, kopā ~9–10 min.
+
+## Kā lietot prezentāciju
+
+Atver `prezentacija.html` pārlūkā (vajag interneta savienojumu, jo reveal.js tiek ielādēts no CDN).
+
+| Taustiņš | Darbība |
+|---|---|
+| → vai Space | nākamais slaids (iet cauri arī sadaļu apakšslaidiem) |
+| **S** | runātāja skats atsevišķā logā: piezīmes, taimeris, nākamais slaids |
+| F | pilnekrāns |
+| Esc | visu slaidu pārskats |
+
+Ierakstam: galveno logu (slaidi) rādi Loom ierakstā, runātāja skatu turi uz otra ekrāna vai blakus.
 
 ## Pirms ieraksta
 
 1. Palaid [IT_pieteikumu_triaza_demo.ipynb](../IT_pieteikumu_triaza_demo.ipynb) uz Colab T4 (Run All, ~10 min) un pārliecinies, ka Gradio lapa atveras.
-2. Izmēģini 3 demo pieteikumus (zemāk) un pārbaudi, ka rezultāts ir tāds, kā gaidīts.
-3. Ierakstā nerādi tokenus un Gradio publisko saiti (adreses joslā); lapa ir redzama arī notebook izvadē.
+2. Izmēģini 3 demo pieteikumus (slaids „Demo”) un pārbaudi, ka rezultāts ir tāds, kā gaidīts.
+3. Ierakstā nerādi tokenus un Gradio publisko saiti adreses joslā; lapa ir redzama arī notebook izvadē.
 4. Pēc ieraksta palaid `demo.close()` šūnu un izslēdz Colab serveri.
 
 ## Runas teksts
 
-### 1. Titulslaids (~0:30)
+### 1. IT atbalsta pieteikumu triāža ar lokālu Tildes valodas modeli
 
-Labdien! Mans noslēguma projekts ir B iespēja: lokāla valodas modeļa pielāgošana konkrētam biznesa uzdevumam. Es pielāgoju Tildes atvērto latviešu valodas modeli TildeOpen, lai tas automātiski šķirotu IT atbalsta pieteikumus: katram pieteikumam noteiktu kategoriju, tas ir, kurai komandai to nodot, un prioritāti, tas ir, cik ātri jāreaģē. Viss darbojas uz bezmaksas Google Colab GPU. Prezentācijā parādīšu problēmu, datus, ceļu līdz modelim, rezultātus pirms un pēc apmācības un demo.
+(0:00) Labdien! Mans noslēguma projekts ir B iespēja: lokāla valodas modeļa pielāgošana konkrētam biznesa uzdevumam. Es pielāgoju Tildes atvērto latviešu valodas modeli TildeOpen, lai tas automātiski šķirotu IT atbalsta pieteikumus: katram pieteikumam noteiktu kategoriju, tas ir, kurai komandai to nodot, un prioritāti, tas ir, cik ātri jāreaģē. Viss darbojas uz bezmaksas Google Colab GPU.
 
-### 2. Problēma (~0:45)
+### 2. 1 · Problēma
 
-Iedomāsimies IT atbalsta dienestu organizācijā ar apmēram tūkstoš darbiniekiem. Pieteikumi pienāk e-pastā vai portālā latviešu valodā. Dispečers katru pieteikumu izlasa, nosaka, par ko tas ir un cik steidzams, un nodod atbildīgajai komandai. Ja pieņemam 150 pieteikumus dienā un minūti katram, tās ir divarpus stundas darba dienā tikai šķirošanai. Šie skaitļi ir pieņēmumi. Bet vēl svarīgāks ir ātrums: aktīvs drošības incidents var gaidīt rindā starp jautājumiem par jaunu peli.
+(0:20) Iedomāsimies IT atbalsta dienestu organizācijā ar apmēram tūkstoš darbiniekiem. Pieteikumi pienāk e-pastā vai portālā latviešu valodā. Dispečers katru pieteikumu izlasa, nosaka, par ko tas ir un cik steidzams, un nodod atbildīgajai komandai. 150 pieteikumi dienā, apmēram minūte katram: divarpus stundas tikai šķirošanai. Tie ir pieņēmumi, nevis mērījumi.
 
-### 3. Risinājums (~0:50)
+### 3. Problēma: kritisks pieteikums gaida rindā
 
-Risinājums ir šāds. Pieteikums tiek nodots modelim, modelis atgriež JSON ar kategoriju un prioritāti, un sistēma pēc kategorijas izvēlas komandu, bet pēc prioritātes reakcijas laiku. Ir septiņas kategorijas, no piekļuves līdz pieprasījumiem, un četras prioritātes pēc ITIL principa: ietekme reiz steidzamība. Šajā piemērā darbinieks ievadījis paroli krāpnieciskā lapā, tātad tas ir aktīvs drošības incidents ar augstāko prioritāti, un pieteikums nonāk pie drošības komandas ar reakciju piecpadsmit minūtēs. Modelis ir ieteikums: dispečers to pārbauda.
+(0:40) Bet vēl svarīgāks par laiku ir ātrums. Ja kāds ir ievadījis paroli krāpnieciskā lapā vai visai grāmatvedībai algu dienā nestrādā sistēma, šis pieteikums nedrīkst gaidīt rindā starp jautājumiem par jaunu peli. Un nepareizi novirzīts pieteikums zaudē laiku, līdz atgriežas pie dispečera.
 
-### 4. Kāpēc lokāls modelis (~0:50)
+### 4. Risinājums: modelis piešķir kategoriju un prioritāti
 
-Kāpēc lokāls modelis, nevis, piemēram, ChatGPT? Pirmkārt, konfidencialitāte: IT pieteikumos ir iekšējā informācija, sistēmu nosaukumi, darbinieku vārdi un reizēm pat paroles. Tos nedrīkst sūtīt ārējam pakalpojumam. Otrkārt, latviešu valoda: Tildes modelis ir veidots Eiropas valodām, un es izmērīju, ka latviešu tekstu tas saprot tikpat labi kā angļu. Treškārt, prioritāti nosaka organizācijas noteikumi, un tos var iemācīt tikai ar pielāgošanu. Un ceturtkārt, atvērta licence un nekādas maksas par katru pieprasījumu.
+(1:10) Risinājums: pieteikums kopā ar uzdevumu tiek nodots modelim, modelis atgriež JSON ar kategoriju un prioritāti, un sistēma pēc kategorijas izvēlas komandu, bet pēc prioritātes reakcijas laiku. Ir septiņas kategorijas un četras prioritātes pēc ITIL principa: ietekme reiz steidzamība. Piemēram, ievadīta parole krāpnieciskā lapā ir drošība un P1, un tā nonāk pie drošības komandas ar reakciju piecpadsmit minūtēs. Modelis ir ieteikums: dispečers to pārbauda.
 
-### 5. Dati (~0:50)
+### 5. Kāpēc lokāls modelis, nevis mākoņa AI
 
-Dati. Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. Kopā ir 340 pieteikumi: 210 apmācībai, 30 validācijai, 50 testam un 50 atsevišķai holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē. Lai dati nebūtu pārāk vienkārši, tajos ir IT žargons, teksti bez garumzīmēm un situācijas, kur ietekme jāsaprot no konteksta.
+(1:50) Kāpēc lokāls modelis, nevis, piemēram, ChatGPT? Pirmkārt, konfidencialitāte: IT pieteikumos ir iekšējā informācija un reizēm pat paroles, tos nedrīkst sūtīt ārējam pakalpojumam. Otrkārt, latviešu valoda: es izmērīju, ka Tildes modelis latviešu tekstu saprot tikpat labi kā angļu. Treškārt, prioritāti nosaka organizācijas noteikumi, un tos var iemācīt tikai ar pielāgošanu. Un ceturtkārt, atvērta licence un nekādas maksas par katru pieprasījumu.
 
-### 6. Ceļš līdz modelim (~1:10)
+### 6. 2 · Dati
 
-Šis bija interesantākais projekta posms. Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B modelis pat saspiests līdz četriem bitiem aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: tā aizņem nepilnus 5 gigabaitus un latviešu valodu saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.
+(2:30) Tagad par datiem.
 
-### 7. Apmācība (~0:50)
+### 7. Četras kopas, katrai sava loma
 
-Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie: 61 miljons parametru jeb 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes un aizņēma 10 gigabaitus atmiņas. Grafikā redzams, ka zaudējums krīt gan apmācības, gan validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus. Gatavais adapteris ir 233 megabaiti un glabājas privātā Hugging Face repozitorijā.
+(2:35) Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.
 
-### 8. Rezultāts (~0:50)
+### 8. Kā izskatās pieteikumi
 
-Rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm. Tagad parādīšu, kā tas izskatās demo. [Pārslēdzies uz Gradio demo.]
+(3:05) Šādi izskatās pieteikumi. Daži ir rakstīti bez garumzīmēm, kā cilvēki raksta steigā. Ietekme bieži jāsaprot no konteksta: "tikai manam datoram" ir P2, bet "visai nodaļai" būtu P1. Validācijas skripts pārbauda, lai testa kopā nebūtu gandrīz tādi paši pieteikumi kā apmācībā, citādi rezultāts būtu pārāk optimistisks.
 
-### Demo (~2 min, pēc 8. slaida)
+### 9. 3 · Modelis
 
-„Šī ir Gradio lapa, kas darbojas uz bezmaksas Colab GPU. Ierakstīšu trīs pieteikumus.”
+(3:30) Tagad par modeli, un tas bija interesantākais projekta posms.
 
-| # | Pieteikums | Gaidāms |
-|---|---|---|
-| 1 | Saņēmu e-pastu no 'bankas' ar saiti, uzklikšķināju un ievadīju darba paroli, tagad saprotu, ka tas bija krāpnieciski! | drošība, 🔴 P1 → Drošības incidentu komanda |
-| 2 | VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē. | tīkls, 🟡 P3 → Tīkla komanda |
-| 3 | Vai varētu man uzinstalēt Miro tāfeles rīku? Nākamnedēļ vadu darbnīcu ar partneriem. | pieprasījums, 🟢 P4 → Pakalpojumu pieprasījumu komanda |
+### 10. Ceļš līdz modelim
 
-Pie katra: „Modelis noteica kategoriju … un prioritāti …, un sistēma to nosūta komandai … ar reakcijas laiku …”. Pie 1. piemēra: „Tas ir aktīvs drošības incidents, tāpēc augstākā prioritāte.” Pie 3.: „Tā nav problēma, bet pieprasījums ar laika rezervi.”
+(3:35) Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B pat četros bitos aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti, un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: nepilni 5 gigabaiti, un latviešu valodu tā saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.
 
-Ja gribi, pievieno arī vienu savu pieteikumu no darba pieredzes. Ja modelis kļūdās, tas ir labs brīdis pateikt: „Lūk, robežgadījums, ko parādīšu nākamajā slaidā.”
+### 11. Apmācība: QLoRA uz bezmaksas T4
 
-### 9. Kļūdas un riski (~0:50)
+(4:35) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.
 
-Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums, uzlauzti sociālo tīklu konti, tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums: dispečers pārbauda vidējās prioritātes, un atbildes, ko nevar nolasīt, nonāk pie cilvēka. Pirms ieviešanas modelis būtu jāpārbauda uz reāliem pieteikumiem.
+### 12. 4 · Rezultāti
 
-### 10. Secinājumi (~0:40)
+(5:20) Un tagad rezultāti.
 
-Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem: apmācība ilga nepilnas septiņas minūtes, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās, un visi kritiskie tika atpazīti. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi, vairāk robežgadījumu piemēru un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!
+### 13. Pirms un pēc apmācības (holdout, 50 pieteikumi)
+
+(5:25) Rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.
+
+### 14. Demo
+
+(6:05) Tagad parādīšu, kā tas izskatās. [Pārslēdzies uz Gradio lapu.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.
+
+1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.
+
+2. "VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē." Modelis: tīkls, P3: traucējums, bet var strādāt.
+
+3. "Vai varētu man uzinstalēt Miro tāfeles rīku?" Modelis: pieprasījums, P4: tā nav problēma, bet pieprasījums ar laika rezervi.
+
+Viena pieteikuma apstrāde aizņem apmēram sekundi. [Atgriezies pie slaidiem.]
+
+### 15. Kur modelis kļūdās un kā mazināt risku
+
+(8:05) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
+
+### 16. 5 · Secinājumi
+
+(8:50) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!

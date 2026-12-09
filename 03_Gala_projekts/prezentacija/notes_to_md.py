@@ -21,7 +21,7 @@ md = [
     "",
     "| Taustiņš | Darbība |",
     "|---|---|",
-    "| → vai Space | nākamais slaids (iet cauri arī sadaļu apakšslaidiem) |",
+    "| → vai Space | nākamais slaids |",
     "| **S** | runātāja skats atsevišķā logā: piezīmes, taimeris, nākamais slaids |",
     "| F | pilnekrāns |",
     "| Esc | visu slaidu pārskats |",
@@ -43,7 +43,7 @@ for sec in re.findall(r"<section[^>]*>(?:(?!<section).)*?</aside>", slides_html,
     title = re.search(r"<h[12][^>]*>(.*?)</h[12]>", sec, re.S)
     notes = re.search(r'<aside class="notes">(.*?)</aside>', sec, re.S)
     n += 1
-    t = html.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip() if title else f"Slaids {n}"
+    t = html.unescape(re.sub(r"<[^>]+>", "", title.group(1).replace("<br>", " "))).strip() if title else f"Slaids {n}"
     md += [f"### {n}. {t}", ""]
     for p in re.findall(r"<p>(.*?)</p>", notes.group(1), re.S):
         md += [html.unescape(re.sub(r"<[^>]+>", "", p)).strip(), ""]

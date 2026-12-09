@@ -103,7 +103,7 @@ QLoRA ar Unsloth: bāzes modelis 4 bitos (NF4), apmācīti tikai LoRA adapteri. 
 | Max seq length | 512 (pieteikums ar promptu: 166–212 tokeni) |
 | Seed | 3407 |
 
-Apmācība: 6,4 min, maksimālā GPU atmiņa 10,1 GB. Zaudējums beigās: train 0,014, validation 0,054 (sākumā validation 0,148). Adapteris (233 MB) saglabāts privātā Hugging Face repozitorijā `Jolanati/tildeopen8b-it-triaza-lora`.
+Apmācība: 6,4 min, maksimālā GPU atmiņa 10,1 GB. Zaudējums beigās: train 0,014, validation 0,054 (sākumā validation 0,148). Adapteris (233 MB) ir publiski pieejams Hugging Face: [Jolanati/tildeopen8b-it-triaza-lora](https://huggingface.co/Jolanati/tildeopen8b-it-triaza-lora).
 
 ## Novērtēšana
 

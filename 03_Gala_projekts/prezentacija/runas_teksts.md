@@ -50,21 +50,35 @@ Bet vēl svarīgāks par laiku ir ātrums. Ja kāds ir ievadījis paroli krāpni
 
 (3:05) Šādi izskatās pieteikumi. Daži ir rakstīti bez garumzīmēm, kā cilvēki raksta steigā. Ietekme bieži jāsaprot no konteksta: "tikai manam datoram" ir P2, bet "visai nodaļai" būtu P1. Validācijas skripts pārbauda, lai testa kopā nebūtu gandrīz tādi paši pieteikumi kā apmācībā, citādi rezultāts būtu pārāk optimistisks.
 
-### 7. Ceļš līdz modelim: no 30B uz Tildes 8B
+### 7. Ceļš līdz risinājumam (1/3): 30B uz maksas GPU strādāja
 
-(3:30) Tagad par modeli, un tas bija interesantākais projekta posms. Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B pat četros bitos aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti, un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: nepilni 5 gigabaiti, un latviešu valodu tā saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.
+(3:30) Tagad par to, kā es nonācu līdz šim risinājumam, jo tas bija interesantākais projekta posms. Pirmajā versijā es izmantoju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas Colab GPU, un uzdevums bija interneta veikala klientu ziņu šķirošana. Bez piemēriem modelis atbildēja pareizi 30 procentos, ar trim piemēriem promptā 55, bet pēc pielāgošanas 80 procentos. Tātad pieeja strādāja.
 
-### 8. Apmācība: QLoRA uz bezmaksas T4
+Svarīga mācība bija otrajā versijā: es pievienoju datus, kas bija izvēlēti pēc testa kļūdām. Testā rezultāts pieauga līdz 85 procentiem, bet jaunos datos kritās. Modelis bija pielāgots testam, nevis uzdevumam. Tāpēc tagad man ir atsevišķa holdout kopa, ko izmantoju tikai vienu reizi. Un tad pasniedzējs noteica, ka maksas GPU nav atļauts, tikai bezmaksas T4.
 
-(4:35) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.
+### 8. Ceļš līdz risinājumam (2/3): vai 30B var saspiest līdz T4?
 
-### 9. Rezultāti: 28 % → 64 % uz jauniem pieteikumiem
+(4:15) Pirmais jautājums bija: vai 30 miljardu modeli var saspiest tā, lai tas ietilptu bezmaksas GPU? Četros bitos tas aizņem 17 gigabaitus, bet T4 ir tikai 15. Trīs bitos tas ietilpst, bet nepaliek vietas apmācībai. Tāpēc mēģināju saspiest lielāko daļu modeļa līdz diviem bitiem.
 
-(5:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.
+Tas prasīja vienpadsmit mēģinājumus: standarta rīki ielādes laikā pārsniedza atmiņu, tāpēc uzrakstīju pati savu ielādētāju, un modelis beidzot ielādējās. Bet tad mērījumi parādīja, ka modelis ir “salūzis”: perplexity, tas ir, cik ļoti modelis ir pārsteigts par parastu latviešu tekstu, bija 143, normāli ap 3. Neviena derīga atbilde, un apmācībā NaN vērtības, jo T4 neatbalsta skaitļu formātu, kurā modelis apmācīts. Secinājums: divi biti šim modelim ir par daudz.
 
-### 10. Demo: Gradio lapa uz bezmaksas Colab T4
+### 9. Ceļš līdz risinājumam (3/3): Tildes saspiestie modeļi
 
-(6:05) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.
+(5:00) Tad es pārlasīju uzdevumu: tajā prasīts Tildes atvērtā koda modelis, nevis konkrēti 30 miljardu. Tildei ir saspiestas TildeOpen versijas ar 15 un 8 miljardiem parametru. Es abas izmērīju uz T4. Latviešu valodu abas saprot tikpat labi kā lielais modelis: perplexity ap 3. Bet 15B apmācībā deva to pašu NaN problēmu. 8B aizņem tikai 5 gigabaitus, vienmēr atbild derīgā formātā, un apmācība ir stabila un ātra. Tāpēc izvēlējos 8B.
+
+Paralēli nomainīju arī biznesa gadījumu uz interesantāku: IT atbalsta pieteikumu triāžu. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.
+
+### 10. Apmācība: QLoRA uz bezmaksas T4
+
+(5:40) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.
+
+### 11. Rezultāti: 28 % → 64 % uz jauniem pieteikumiem
+
+(6:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.
+
+### 12. Demo: Gradio lapa uz bezmaksas Colab T4
+
+(7:00) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.
 
 1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.
 
@@ -74,10 +88,10 @@ Bet vēl svarīgāks par laiku ir ātrums. Ja kāds ir ievadījis paroli krāpni
 
 Viena pieteikuma apstrāde aizņem apmēram sekundi. [Atgriezies pie slaidiem.]
 
-### 11. Kur modelis kļūdās un kā mazināt risku
+### 13. Kur modelis kļūdās un kā mazināt risku
 
-(8:05) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
+(8:50) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
 
-### 12. Secinājumi
+### 14. Secinājumi
 
-(8:50) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!
+(9:30) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!

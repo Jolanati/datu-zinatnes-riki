@@ -74,6 +74,17 @@
   .reveal .bar-labels div { flex: 1; text-align: center; font-size: 0.7em; }
   .reveal .legend { display: flex; gap: 1.2em; font-size: 0.62em; color: var(--muted); margin-top: 0.6em; justify-content: center; }
   .reveal .legend i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; margin-right: 0.35em; vertical-align: -0.1em; }
+  /* horizontal bars (GPU memory) */
+  .reveal .hbars { display: flex; flex-direction: column; gap: 0.55em; }
+  .reveal .hrow { display: flex; align-items: center; gap: 0.5em; font-size: 0.75em; }
+  .reveal .hrow .hl { flex: 0 0 9.2em; }
+  .reveal .hrow .hv { flex: 0 0 9.5em; font-size: 0.85em; color: var(--muted); }
+  .reveal .hrow .hv.ok { color: var(--good); font-weight: 700; }
+  .reveal .htrack { flex: 1; position: relative; height: 1.7em; background: #f3f3f3; border-radius: 3px; }
+  .reveal .htrack::after { content: ""; position: absolute; left: 75%; top: -5px; bottom: -5px; border-left: 3px dashed var(--accent); }
+  .reveal .hbar { height: 100%; border-radius: 3px; position: relative; }
+  .reveal .hbar b { position: absolute; right: 0.35em; top: 50%; transform: translateY(-50%); color: #fff; font-size: 0.9em; }
+  .green { background: var(--good); }
   .grey { background: #a8a8a8; } .red { background: var(--accent); } .blue { background: #2f6db5; }
 </style>
 </head>
@@ -217,23 +228,92 @@
   </aside>
 </section>
 
-<!-- 7 ============================================================ Ceļš līdz modelim -->
+<!-- 7 ============================================================ Ceļš 1: 30B uz maksas GPU -->
 <section>
   <div class="slide">
-    <h2>Ceļš līdz modelim: no 30B uz Tildes 8B</h2>
+    <h2>Ceļš līdz risinājumam (1/3): 30B uz maksas GPU strādāja</h2>
     <div class="body">
-      <div class="cards">
-        <div class="card bad"><b class="mark">✗</b><b>1. TildeOpen-30b, maksas L4</b><br>strādāja (80 % pareizi), bet maksas GPU nav atļauts</div>
-        <div class="card bad"><b class="mark">✗</b><b>2. 30B uz bezmaksas T4, 4 biti</b><br>17 GB &gt; 15 GB: neietilpst</div>
-        <div class="card bad"><b class="mark">✗</b><b>3. 30B, 2 biti</b><br>ietilpst, bet perplexity 143 un NaN: „salūzis”</div>
-        <div class="card good"><b class="mark">✓</b><b>4. Tildes TildeOpen 8B</b><br>4,9 GB, latviešu valodu saprot labi, apmācība stabila</div>
+      <div class="columns" style="align-items:center;">
+        <div class="column chart" style="flex:0 0 52%;">
+          <p style="font-size:0.72em; font-weight:700; margin-bottom:1.6em;">TildeOpen-30b, interneta veikala ziņas, abi pareizi %</p>
+          <div class="bars" style="height:260px;">
+            <div class="group"><div class="bar grey" style="height:30%"><span>30</span></div></div>
+            <div class="group"><div class="bar grey" style="height:55%"><span>55</span></div></div>
+            <div class="group"><div class="bar red" style="height:80%"><span>80</span></div></div>
+          </div>
+          <div class="bar-labels"><div>bez piemēriem</div><div>3 piemēri promptā</div><div>QLoRA, 8,6 min</div></div>
+        </div>
+        <div class="column" style="display:flex; flex-direction:column; gap:0.6em;">
+          <div class="card"><b>Pirmā versija:</b> lielākais Tildes modelis (30 mljrd. parametru) uz maksas Colab L4 GPU. Pielāgošana strādāja.</div>
+          <div class="card"><b>Mācība no v2:</b> pievienoju datus, kas izvēlēti pēc testa kļūdām: testā 85 %, bet jaunos datos 65 % (v1: 77 %). Tāpēc tagad ir atsevišķa holdout kopa.</div>
+          <div class="callout"><b class="accent">13.11. jauns noteikums:</b> maksas GPU nav atļauts („pay to win”). Atļauts tikai bezmaksas T4 ar 15 GB atmiņas.</div>
+        </div>
       </div>
-      <div class="callout"><b class="accent">Mācība:</b> uzdevums prasa „Tildes atvērtā koda modeli”, nevis konkrēti 30B. Visi neveiksmīgie mēģinājumi ar mērījumiem ir dokumentēti logā (<code>UZDEVUMA_IZPILDE.md</code>).</div>
     </div>
-    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Modelis</span></div>
+    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Ceļš līdz risinājumam</span></div>
   </div>
   <aside class="notes">
-    <p>(3:30) Tagad par modeli, un tas bija interesantākais projekta posms. Sākumā es apmācīju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas GPU, un tas strādāja. Bet pasniedzējs maksas GPU neatļāva, tāpēc bija jāstrādā ar bezmaksas T4, kam ir 15 gigabaiti atmiņas. 30B pat četros bitos aizņem 17 gigabaitus, tātad neietilpst. Saspiežot līdz diviem bitiem, tas ietilpa, bet zaudēja kvalitāti, un aprēķinos radās NaN vērtības. Tad atradu Tildes pašas saspiestu 8 miljardu parametru versiju: nepilni 5 gigabaiti, un latviešu valodu tā saprot labi. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.</p>
+    <p>(3:30) Tagad par to, kā es nonācu līdz šim risinājumam, jo tas bija interesantākais projekta posms. Pirmajā versijā es izmantoju lielāko Tildes modeli ar 30 miljardiem parametru uz maksas Colab GPU, un uzdevums bija interneta veikala klientu ziņu šķirošana. Bez piemēriem modelis atbildēja pareizi 30 procentos, ar trim piemēriem promptā 55, bet pēc pielāgošanas 80 procentos. Tātad pieeja strādāja.</p>
+    <p>Svarīga mācība bija otrajā versijā: es pievienoju datus, kas bija izvēlēti pēc testa kļūdām. Testā rezultāts pieauga līdz 85 procentiem, bet jaunos datos kritās. Modelis bija pielāgots testam, nevis uzdevumam. Tāpēc tagad man ir atsevišķa holdout kopa, ko izmantoju tikai vienu reizi. Un tad pasniedzējs noteica, ka maksas GPU nav atļauts, tikai bezmaksas T4.</p>
+  </aside>
+</section>
+
+<!-- 8 ============================================================ Ceļš 2: 30B uz T4 -->
+<section>
+  <div class="slide">
+    <h2>Ceļš līdz risinājumam (2/3): vai 30B var saspiest līdz T4?</h2>
+    <div class="body">
+      <div class="columns" style="align-items:center;">
+        <div class="column" style="flex:0 0 58%;">
+          <p style="font-size:0.72em; font-weight:700; margin-bottom:0.6em;">GPU atmiņa, GB (bezmaksas T4: 15 GB)</p>
+          <div class="hbars">
+            <div class="hrow"><span class="hl">30B, 4 biti</span><div class="htrack"><div class="hbar red" style="width:85%"><b>17,0</b></div></div><span class="hv">✗ neietilpst</span></div>
+            <div class="hrow"><span class="hl">30B, 3 biti</span><div class="htrack"><div class="hbar grey" style="width:67%"><b>13,4</b></div></div><span class="hv">✗ nav vietas apmācībai</span></div>
+            <div class="hrow"><span class="hl">30B, 2 biti, apmācībā</span><div class="htrack"><div class="hbar grey" style="width:61%"><b>12,2</b></div></div><span class="hv">✗ ietilpst, bet „salūzis”</span></div>
+            <div class="hrow"><span class="hl"><b>Tildes 8B, 4 biti</b></span><div class="htrack"><div class="hbar green" style="width:24.5%"><b>4,9</b></div></div><span class="hv ok">✓ der</span></div>
+          </div>
+          <p class="small" style="margin-top:0.5em; font-size:0.6em;">Sarkanā raustītā līnija: 15 GB robeža. Skala 0–20 GB.</p>
+        </div>
+        <div class="column" style="display:flex; flex-direction:column; gap:0.6em;">
+          <div class="card"><b>11 mēģinājumi ar 2 bitiem:</b> pašas rakstīts ielādētājs, lai pārvarētu atmiņas pīķi ielādes laikā. Modelis ielādējās.</div>
+          <div class="card hot"><b>Bet kvalitāte zuda:</b> perplexity <b class="accent">143</b> (normāli ~3), 0 % derīga JSON, apmācībā <b class="accent">NaN</b>, jo T4 neatbalsta bf16.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Ceļš līdz risinājumam</span></div>
+  </div>
+  <aside class="notes">
+    <p>(4:15) Pirmais jautājums bija: vai 30 miljardu modeli var saspiest tā, lai tas ietilptu bezmaksas GPU? Četros bitos tas aizņem 17 gigabaitus, bet T4 ir tikai 15. Trīs bitos tas ietilpst, bet nepaliek vietas apmācībai. Tāpēc mēģināju saspiest lielāko daļu modeļa līdz diviem bitiem.</p>
+    <p>Tas prasīja vienpadsmit mēģinājumus: standarta rīki ielādes laikā pārsniedza atmiņu, tāpēc uzrakstīju pati savu ielādētāju, un modelis beidzot ielādējās. Bet tad mērījumi parādīja, ka modelis ir “salūzis”: perplexity, tas ir, cik ļoti modelis ir pārsteigts par parastu latviešu tekstu, bija 143, normāli ap 3. Neviena derīga atbilde, un apmācībā NaN vērtības, jo T4 neatbalsta skaitļu formātu, kurā modelis apmācīts. Secinājums: divi biti šim modelim ir par daudz.</p>
+  </aside>
+</section>
+
+<!-- 9 ============================================================ Ceļš 3: 15B vs 8B -->
+<section>
+  <div class="slide">
+    <h2>Ceļš līdz risinājumam (3/3): Tildes saspiestie modeļi</h2>
+    <div class="body">
+      <p class="muted" style="font-size:0.85em;">Uzdevums prasa „Tildes atvērtā koda modeli”, nevis konkrēti 30B. Tildei ir saspiestas TildeOpen versijas: tie paši 60 slāņi un vārdnīca, bet šaurāki slāņi.</p>
+      <table>
+        <thead><tr><th>Mērījums uz T4</th><th>TildeOpen 15B</th><th>TildeOpen 8B</th></tr></thead>
+        <tbody>
+          <tr><td>GPU atmiņa (4 biti)</td><td>8,8 GB</td><td><b>4,9 GB</b></td></tr>
+          <tr><td>Latviešu perplexity (30B 2 biti: 143)</td><td>3,0</td><td><b>2,9</b></td></tr>
+          <tr><td>Derīgs JSON ar 3 piemēriem</td><td class="accent">15 %</td><td><b>100 %</b></td></tr>
+          <tr><td>Apmācības tests: loss</td><td class="accent">NaN</td><td><b>0,65 → 0,18</b></td></tr>
+          <tr><td>Ātrums apmācībā</td><td>3,3 s / piemērs</td><td><b>1,2 s / piemērs</b></td></tr>
+        </tbody>
+      </table>
+      <div class="cards">
+        <div class="card good"><b class="mark">✓</b><b>Izvēle: TildeOpen 8B</b><br>latviešu valoda saspiešanā nav cietusi, apmācība stabila un ātra</div>
+        <div class="card"><b>Paralēli: jauns biznesa gadījums</b><br>veikala ziņu vietā IT pieteikumu triāža ar 7 kategorijām un P1–P4</div>
+      </div>
+    </div>
+    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Ceļš līdz risinājumam</span></div>
+  </div>
+  <aside class="notes">
+    <p>(5:00) Tad es pārlasīju uzdevumu: tajā prasīts Tildes atvērtā koda modelis, nevis konkrēti 30 miljardu. Tildei ir saspiestas TildeOpen versijas ar 15 un 8 miljardiem parametru. Es abas izmērīju uz T4. Latviešu valodu abas saprot tikpat labi kā lielais modelis: perplexity ap 3. Bet 15B apmācībā deva to pašu NaN problēmu. 8B aizņem tikai 5 gigabaitus, vienmēr atbild derīgā formātā, un apmācība ir stabila un ātra. Tāpēc izvēlējos 8B.</p>
+    <p>Paralēli nomainīju arī biznesa gadījumu uz interesantāku: IT atbalsta pieteikumu triāžu. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.</p>
   </aside>
 </section>
 
@@ -264,7 +344,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Apmācība</span></div>
   </div>
   <aside class="notes">
-    <p>(4:35) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.</p>
+    <p>(5:40) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.</p>
   </aside>
 </section>
 
@@ -293,7 +373,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Rezultāti</span></div>
   </div>
   <aside class="notes">
-    <p>(5:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.</p>
+    <p>(6:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.</p>
   </aside>
 </section>
 
@@ -317,7 +397,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Demo</span></div>
   </div>
   <aside class="notes">
-    <p>(6:05) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.</p>
+    <p>(7:00) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.</p>
     <p>1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.</p>
     <p>2. "VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē." Modelis: tīkls, P3: traucējums, bet var strādāt.</p>
     <p>3. "Vai varētu man uzinstalēt Miro tāfeles rīku?" Modelis: pieprasījums, P4: tā nav problēma, bet pieprasījums ar laika rezervi.</p>
@@ -352,7 +432,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Kļūdas un riski</span></div>
   </div>
   <aside class="notes">
-    <p>(8:05) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.</p>
+    <p>(8:50) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.</p>
   </aside>
 </section>
 
@@ -372,7 +452,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Secinājumi</span></div>
   </div>
   <aside class="notes">
-    <p>(8:50) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
+    <p>(9:30) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
   </aside>
 </section>
 

@@ -187,7 +187,8 @@
               <tr><td><b class="accent">holdout</b></td><td><b class="accent">50</b></td><td><b class="accent">galīgais novērtējums, vienu reizi</b></td></tr>
             </tbody>
           </table>
-          <p class="small" style="margin-top:0.9em;">Pieteikumus ģenerēja MI asistents pēc maniem marķēšanas noteikumiem (7 kategorijas, P1–P4, 9 robežgadījumu noteikumi); es tos pārskatīju. Reālu organizāciju dati netika izmantoti.</p>
+          <p class="small" style="margin-top:0.9em;">Pieteikumus ģenerēja MI asistents pēc maniem marķēšanas noteikumiem (7 kategorijas, P1–P4, 9 robežgadījumu noteikumi); es tos pārskatīju.</p>
+          <div class="callout" style="margin-top:0.6em; font-size:0.72em;"><b class="accent">Kāpēc ne reāli dati?</b> Izvērtēju LU latviešu klientu atbalsta tvītus (679 ziņas): noraidīti, jo pat cilvēki marķējumā vienojās tikai ~52&nbsp;% gadījumu.</div>
         </div>
         <div class="column chart">
           <p style="font-size:0.72em; font-weight:700; margin-bottom:1.6em;">Prioritātes train kopā: kritisku ir apzināti maz</p>
@@ -204,7 +205,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Dati</span></div>
   </div>
   <aside class="notes">
-    <p>(2:30) Tagad par datiem. Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.</p>
+    <p>(2:30) Tagad par datiem. Reālu IT pieteikumu latviešu valodā publiski nav. Tuvākais, ko atradu, bija LU pētnieku latviešu klientu atbalsta tvīti, bet tajos pat cilvēki, kas tos marķēja, vienojās tikai pusē gadījumu. No tādiem datiem modelis nevar iemācīties skaidrus noteikumus. Tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.</p>
   </aside>
 </section>
 
@@ -320,7 +321,32 @@
   </aside>
 </section>
 
-<!-- 8 ============================================================ Apmācība -->
+<!-- 10 =========================================================== Kas ir QLoRA -->
+<section>
+  <div class="slide">
+    <h2>Kas ir QLoRA?</h2>
+    <div class="body">
+      <div class="pipeline" style="font-size:0.8em;">
+        <span class="step" style="flex:1.3; flex-direction:column;"><b>Bāzes modelis TildeOpen 8B</b><span>8,2 mljrd. parametru</span><span><b class="accent">Q</b> = saspiests līdz 4 bitiem</span><span class="muted">iesaldēts: netiek mainīts</span></span>
+        <span class="arrow" style="font-size:1.6em;">+</span>
+        <span class="step key" style="flex:1.3; flex-direction:column; font-weight:400; color:var(--ink);"><b class="accent">LoRA adapteri</b><span>mazi papildu slāņi</span><span>61 milj. parametru (0,74&nbsp;%)</span><b>tikai tie mācās</b></span>
+        <span class="arrow" style="font-size:1.6em;">=</span>
+        <span class="step" style="flex:1; flex-direction:column;"><b>Pielāgots modelis</b><span>zina organizācijas noteikumus</span><span class="muted">adapteris: 233 MB</span></span>
+      </div>
+      <div class="columns">
+        <div class="column card"><b>Kāpēc ne pilna apmācība?</b><br>Mainīt visus 8 mljrd. parametrus vajadzētu <b class="accent">&gt; 100 GB</b> GPU atmiņas. QLoRA: <b class="accent">10,1 GB</b>, ietilpst bezmaksas T4.</div>
+        <div class="column card"><b>Kā to iedomāties</b><br>Mācību grāmatu nepārraksta: tai pieliek piezīmju lapiņas ar organizācijas noteikumiem. Grāmata ir bāzes modelis, lapiņas ir LoRA.</div>
+      </div>
+    </div>
+    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Metode</span></div>
+  </div>
+  <aside class="notes">
+    <p>(5:40) Kā es modeli pielāgoju? Metode saucas QLoRA. Burts Q nozīmē, ka bāzes modelis tiek saspiests līdz četriem bitiem, lai tas aizņemtu maz atmiņas, un tas netiek mainīts. LoRA nozīmē, ka modelim pievieno mazus papildu slāņus, adapterus, un apmācībā mācās tikai tie: 61 miljons parametru, mazāk nekā viens procents no modeļa.</p>
+    <p>Kāpēc tā? Ja mainītu visus astoņus miljardus parametru, vajadzētu vairāk nekā simts gigabaitu GPU atmiņas. Ar QLoRA pietiek ar desmit, un tas ietilpst bezmaksas GPU. Var iedomāties mācību grāmatu: mēs to nepārrakstām, bet pieliekam piezīmju lapiņas ar organizācijas noteikumiem. Rezultāts ir tikai 233 megabaitus liels adapteris, ko var glabāt un koplietot atsevišķi no modeļa.</p>
+  </aside>
+</section>
+
+<!-- 11 =========================================================== Apmācība -->
 <section>
   <div class="slide">
     <h2>Apmācība: QLoRA uz bezmaksas T4</h2>
@@ -347,7 +373,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Apmācība</span></div>
   </div>
   <aside class="notes">
-    <p>(5:40) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.</p>
+    <p>(6:25) Pati apmācība: 210 piemēri, trīs reizes cauri visiem datiem. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.</p>
   </aside>
 </section>
 
@@ -376,7 +402,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Rezultāti</span></div>
   </div>
   <aside class="notes">
-    <p>(6:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.</p>
+    <p>(7:00) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.</p>
   </aside>
 </section>
 
@@ -400,7 +426,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Demo</span></div>
   </div>
   <aside class="notes">
-    <p>(7:00) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.</p>
+    <p>(7:40) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.</p>
     <p>1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.</p>
     <p>2. "VPN no mājām pieslēdzas, bet ik pēc 10 minūtēm atslēdzas. Strādāt var, bet traucē." Modelis: tīkls, P3: traucējums, bet var strādāt.</p>
     <p>3. "Vai varētu man uzinstalēt Miro tāfeles rīku?" Modelis: pieprasījums, P4: tā nav problēma, bet pieprasījums ar laika rezervi.</p>
@@ -435,7 +461,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Kļūdas un riski</span></div>
   </div>
   <aside class="notes">
-    <p>(8:50) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.</p>
+    <p>(9:30) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.</p>
   </aside>
 </section>
 
@@ -459,7 +485,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Ko iemācījos</span></div>
   </div>
   <aside class="notes">
-    <p>(9:30) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.</p>
+    <p>(10:10) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.</p>
     <p>Pirmkārt, testa kopu nedrīkst izmantot lēmumiem: kad pievienoju datus pēc testa kļūdām, testā rezultāts uzlabojās, bet jaunos datos pasliktinājās. Tāpēc galīgo rezultātu mēru uz holdout kopas. Otrkārt, modeļa ielādes laikā atmiņas vajag vairāk nekā gatavajam modelim. Treškārt, zem trim četriem bitiem kvalitāte sabrūk, tāpēc mazāks modelis ir labāks nekā pārāk saspiests liels. Ceturtkārt, aparatūra nosaka skaitļu formātu: bezmaksas GPU neatbalsta formātu, kurā modelis apmācīts, un tas rada NaN. Piektkārt, piemēri promptā nemāca organizācijas noteikumus, pielāgošana māca. Un visbeidzot: pārlasīt prasības. Es pieņēmu, ka vajag lielāko modeli, bet vajadzēja Tildes modeli.</p>
   </aside>
 </section>
@@ -480,7 +506,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Secinājumi</span></div>
   </div>
   <aside class="notes">
-    <p>(10:20) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
+    <p>(11:00) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
   </aside>
 </section>
 

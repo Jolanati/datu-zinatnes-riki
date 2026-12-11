@@ -44,7 +44,7 @@ Bet vēl svarīgāks par laiku ir ātrums. Ja kāds ir ievadījis paroli krāpni
 
 ### 5. Dati: 340 sintētiski pieteikumi, četras kopas
 
-(2:30) Tagad par datiem. Reālu IT pieteikumu latviešu valodā publiski nav, tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.
+(2:30) Tagad par datiem. Reālu IT pieteikumu latviešu valodā publiski nav. Tuvākais, ko atradu, bija LU pētnieku latviešu klientu atbalsta tvīti, bet tajos pat cilvēki, kas tos marķēja, vienojās tikai pusē gadījumu. No tādiem datiem modelis nevar iemācīties skaidrus noteikumus. Tāpēc es izveidoju sintētisku datu kopu: noteikumus, kategorijas un prioritātes noteicu es, bet pašus pieteikumus pēc šiem noteikumiem ģenerēja MI asistents, un es tos pārskatīju. 210 apmācībai, 30 validācijai, 50 testam un 50 holdout kopai, kuru izmantoju tikai vienu reizi pašās beigās, lai rezultāts būtu godīgs. Kritisku pieteikumu ir apzināti maz, tāpat kā realitātē.
 
 ### 6. Kā izskatās pieteikumi
 
@@ -68,17 +68,23 @@ Tas prasīja vienpadsmit mēģinājumus: standarta rīki ielādes laikā pārsni
 
 Paralēli nomainīju arī biznesa gadījumu uz interesantāku: IT atbalsta pieteikumu triāžu. Visi mēģinājumi ar mērījumiem ir dokumentēti logā.
 
-### 10. Apmācība: QLoRA uz bezmaksas T4
+### 10. Kas ir QLoRA?
 
-(5:40) Metode ir QLoRA. Bāzes modelis tiek ielādēts četros bitos un netiek mainīts; tam pievieno mazus LoRA adapterus, un mācās tikai tie, 0,74 procenti no modeļa. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.
+(5:40) Kā es modeli pielāgoju? Metode saucas QLoRA. Burts Q nozīmē, ka bāzes modelis tiek saspiests līdz četriem bitiem, lai tas aizņemtu maz atmiņas, un tas netiek mainīts. LoRA nozīmē, ka modelim pievieno mazus papildu slāņus, adapterus, un apmācībā mācās tikai tie: 61 miljons parametru, mazāk nekā viens procents no modeļa.
 
-### 11. Rezultāti: 28 % → 64 % uz jauniem pieteikumiem
+Kāpēc tā? Ja mainītu visus astoņus miljardus parametru, vajadzētu vairāk nekā simts gigabaitu GPU atmiņas. Ar QLoRA pietiek ar desmit, un tas ietilpst bezmaksas GPU. Var iedomāties mācību grāmatu: mēs to nepārrakstām, bet pieliekam piezīmju lapiņas ar organizācijas noteikumiem. Rezultāts ir tikai 233 megabaitus liels adapteris, ko var glabāt un koplietot atsevišķi no modeļa.
 
-(6:20) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.
+### 11. Apmācība: QLoRA uz bezmaksas T4
 
-### 12. Demo: Gradio lapa uz bezmaksas Colab T4
+(6:25) Pati apmācība: 210 piemēri, trīs reizes cauri visiem datiem. Modelis mācās tikai atbildi, nevis atkārtot pieteikumu. Apmācība ar Unsloth uz bezmaksas T4 ilga tikai 6,4 minūtes. Grafikā zaudējums krīt arī validācijas datos, ko modelis neredz, tātad tas mācās noteikumus, nevis tikai iegaumē piemērus.
 
-(7:00) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.
+### 12. Rezultāti: 28 % → 64 % uz jauniem pieteikumiem
+
+(7:00) Un tagad rezultāti uz holdout kopas, ko modelis nekad neredzēja. Bāzes modelis bez piemēriem vispār nesaprata uzdevumu, nulle procentu. Ar četriem piemēriem promptā tas sasniedza 28 procentus, bet kopēja pirmo piemēru: gandrīz katram otrajam pieteikumam lika drošība un P1. Pielāgotais modelis bez neviena piemēra sasniedz 64 procentus, kad gan kategorija, gan prioritāte ir pareiza, tātad divreiz vairāk, un visi septiņi kritiskie pieteikumi ir atpazīti ar daudz mazāk viltus trauksmēm.
+
+### 13. Demo: Gradio lapa uz bezmaksas Colab T4
+
+(7:40) Tagad parādīšu, kā tas izskatās. [Nospied „Atvērt demo”: Gradio lapa atveras jaunā cilnē.] Šī lapa darbojas uz bezmaksas Colab GPU ar to pašu apmācīto adapteri.
 
 1. "Saņēmu e-pastu no bankas ar saiti, uzklikšķināju un ievadīju darba paroli…" Modelis: drošība, P1, drošības incidentu komanda, reakcija 15 minūtēs. Tas ir aktīvs incidents, tāpēc augstākā prioritāte.
 
@@ -88,16 +94,16 @@ Paralēli nomainīju arī biznesa gadījumu uz interesantāku: IT atbalsta piete
 
 Viena pieteikuma apstrāde aizņem apmēram sekundi. [Atgriezies pie slaidiem.]
 
-### 13. Kur modelis kļūdās un kā mazināt risku
+### 14. Kur modelis kļūdās un kā mazināt risku
 
-(8:50) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
+(9:30) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
 
-### 14. Ko iemācījos ceļā
+### 15. Ko iemācījos ceļā
 
-(9:30) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.
+(10:10) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.
 
 Pirmkārt, testa kopu nedrīkst izmantot lēmumiem: kad pievienoju datus pēc testa kļūdām, testā rezultāts uzlabojās, bet jaunos datos pasliktinājās. Tāpēc galīgo rezultātu mēru uz holdout kopas. Otrkārt, modeļa ielādes laikā atmiņas vajag vairāk nekā gatavajam modelim. Treškārt, zem trim četriem bitiem kvalitāte sabrūk, tāpēc mazāks modelis ir labāks nekā pārāk saspiests liels. Ceturtkārt, aparatūra nosaka skaitļu formātu: bezmaksas GPU neatbalsta formātu, kurā modelis apmācīts, un tas rada NaN. Piektkārt, piemēri promptā nemāca organizācijas noteikumus, pielāgošana māca. Un visbeidzot: pārlasīt prasības. Es pieņēmu, ka vajag lielāko modeli, bet vajadzēja Tildes modeli.
 
-### 15. Secinājumi
+### 16. Secinājumi
 
-(10:20) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!
+(11:00) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!

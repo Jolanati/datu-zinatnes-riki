@@ -133,7 +133,7 @@ Bāzes modelis un pielāgotais modelis saņem **vienu un to pašu promptu**, tā
 
 [IT_pieteikumu_triaza_demo.ipynb](IT_pieteikumu_triaza_demo.ipynb) ielādē bāzes modeli un apmācīto adapteri no Hugging Face (bez apmācības), pārbauda rezultātu uz testa kopas (68 %, vienu pieteikumu atšķirība no galvenā notebook fp16 noapaļošanas dēļ) un atver Gradio lapu: ievada pieteikumu, un redz prioritāti ar reakcijas laiku, kategoriju un komandu, kurai to nodot.
 
-**Video ieraksts (prezentācija + demo):** [Google Drive](https://drive.google.com/file/d/1UI2Wxg6OIz0C46khiNKj98EQFoF4B7AB/view?usp=drive_link)
+**Video ieraksts (prezentācija + demo):** [Google Drive](https://drive.google.com/file/d/1UI2Wxg6OIz0C46khiNKj98EQFoF4B7AB/view?usp=sharing)
 
 ## Kā palaist
 

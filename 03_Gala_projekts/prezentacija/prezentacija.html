@@ -54,6 +54,9 @@
   .reveal .callout { border-radius: 8px; padding: 0.6em 0.9em; background: #fbeaea; font-size: 0.9em; }
   .reveal table { font-size: 0.8em; margin: 0; width: 100%; }
   .reveal table th { border-bottom: 2px solid #444; }
+  .reveal table.lessons { font-size: 0.74em; }
+  .reveal table.lessons td { vertical-align: top; padding: 0.4em 0.5em; }
+  .reveal table.lessons td:first-child { color: var(--muted); }
   .reveal .big-number { font-size: 3em; font-weight: 700; color: var(--accent); line-height: 1; }
   .reveal .tickets { counter-reset: t; }
   .reveal .ticket { background: var(--card); border-left: 6px solid var(--line); border-radius: 6px; padding: 0.55em 0.9em; font-size: 0.85em; margin-bottom: 0.5em; display: flex; justify-content: space-between; gap: 1em; align-items: center; }
@@ -436,7 +439,32 @@
   </aside>
 </section>
 
-<!-- 12 =========================================================== Secinājumi -->
+<!-- 13 =========================================================== Ko iemācījos -->
+<section>
+  <div class="slide">
+    <h2>Ko iemācījos ceļā</h2>
+    <div class="body">
+      <table class="lessons">
+        <thead><tr><th style="width:40%;">Mēģinājums</th><th>Mācība</th></tr></thead>
+        <tbody>
+          <tr><td>v2: dati izvēlēti pēc testa kļūdām (testā 85 %, jaunos datos 65 %)</td><td><b>Testa kopu nedrīkst izmantot lēmumiem.</b> Tāpēc galīgais rezultāts ir uz holdout, ko izmantoju vienu reizi.</td></tr>
+          <tr><td>30B ielāde T4: atmiņa beidzās, lai gan modelis „ietilpa”</td><td><b>Ielādes pīķis ir lielāks nekā gatavais modelis</b> (kvantizācijas pagaidu kopijas).</td></tr>
+          <tr><td>30B 2 bitos: perplexity 143, 0 % derīga JSON</td><td><b>Zem 3–4 bitiem kvalitāte sabrūk strauji.</b> Mazāks modelis ir labāks nekā pārāk saspiests liels.</td></tr>
+          <tr><td>30B un 15B apmācībā: NaN</td><td><b>Aparatūra nosaka skaitļu formātu:</b> T4 nav bf16, un fp16 pārplūst.</td></tr>
+          <tr><td>Bāzes modelis ar 4 piemēriem: kopē pirmo piemēru</td><td><b>Piemēri promptā nemāca noteikumus,</b> pielāgošana māca (28 % → 64 %).</td></tr>
+          <tr><td>Pieņēmums „jābūt 30B”</td><td><b>Pārlasīt prasības:</b> vajadzēja Tildes modeli, nevis lielāko.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Ko iemācījos</span></div>
+  </div>
+  <aside class="notes">
+    <p>(9:30) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.</p>
+    <p>Pirmkārt, testa kopu nedrīkst izmantot lēmumiem: kad pievienoju datus pēc testa kļūdām, testā rezultāts uzlabojās, bet jaunos datos pasliktinājās. Tāpēc galīgo rezultātu mēru uz holdout kopas. Otrkārt, modeļa ielādes laikā atmiņas vajag vairāk nekā gatavajam modelim. Treškārt, zem trim četriem bitiem kvalitāte sabrūk, tāpēc mazāks modelis ir labāks nekā pārāk saspiests liels. Ceturtkārt, aparatūra nosaka skaitļu formātu: bezmaksas GPU neatbalsta formātu, kurā modelis apmācīts, un tas rada NaN. Piektkārt, piemēri promptā nemāca organizācijas noteikumus, pielāgošana māca. Un visbeidzot: pārlasīt prasības. Es pieņēmu, ka vajag lielāko modeli, bet vajadzēja Tildes modeli.</p>
+  </aside>
+</section>
+
+<!-- 14 =========================================================== Secinājumi -->
 <section>
   <div class="slide">
     <h2>Secinājumi</h2>
@@ -452,7 +480,7 @@
     <div class="footer"><span>IT pieteikumu triāža · TildeOpen 8B</span><span>Secinājumi</span></div>
   </div>
   <aside class="notes">
-    <p>(9:30) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
+    <p>(10:20) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!</p>
   </aside>
 </section>
 

@@ -92,6 +92,12 @@ Viena pieteikuma apstrāde aizņem apmēram sekundi. [Atgriezies pie slaidiem.]
 
 (8:50) Modelis nav perfekts, un analīze parāda, kur tas kļūdās. Biežākā kļūda: pieprasījumus par jauniem kontiem tas nosauc par piekļuves problēmu, jo tajos ir vārdi konts un piekļuve. Prioritātes kļūdas parasti ir tikai par vienu līmeni, un kritiskais nekad netiek sajaukts ar zemo. Testa kopā viens kritisks pieteikums tika novērtēts par zemu. Tāpēc modelis ir ieteikums, nevis gala lēmums, un pirms ieviešanas tas būtu jāpārbauda uz reāliem pieteikumiem.
 
-### 14. Secinājumi
+### 14. Ko iemācījos ceļā
 
-(9:30) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!
+(9:30) Pirms secinājumiem gribu apkopot, ko iemācījos no mēģinājumiem, jo tas ir tikpat svarīgi kā rezultāts.
+
+Pirmkārt, testa kopu nedrīkst izmantot lēmumiem: kad pievienoju datus pēc testa kļūdām, testā rezultāts uzlabojās, bet jaunos datos pasliktinājās. Tāpēc galīgo rezultātu mēru uz holdout kopas. Otrkārt, modeļa ielādes laikā atmiņas vajag vairāk nekā gatavajam modelim. Treškārt, zem trim četriem bitiem kvalitāte sabrūk, tāpēc mazāks modelis ir labāks nekā pārāk saspiests liels. Ceturtkārt, aparatūra nosaka skaitļu formātu: bezmaksas GPU neatbalsta formātu, kurā modelis apmācīts, un tas rada NaN. Piektkārt, piemēri promptā nemāca organizācijas noteikumus, pielāgošana māca. Un visbeidzot: pārlasīt prasības. Es pieņēmu, ka vajag lielāko modeli, bet vajadzēja Tildes modeli.
+
+### 15. Secinājumi
+
+(10:20) Noslēgumā trīs secinājumi. Pirmkārt, lokāls Tildes modelis darbojas uz bezmaksas resursiem, un dati neatstāj organizāciju. Otrkārt, pielāgošana dod daudz vairāk nekā piemēri promptā: uz pilnīgi jauniem pieteikumiem pareizo atbilžu skaits divkāršojās. Treškārt, ierobežojumi arī ir rezultāts: 30 miljardu modelis uz bezmaksas GPU nav izmantojams, un tas ir pierādīts ar mērījumiem. Nākamie soļi būtu reāli anonimizēti pieteikumi un mērījums, cik daudz laika tas ietaupa dispečeram. Paldies par uzmanību!
